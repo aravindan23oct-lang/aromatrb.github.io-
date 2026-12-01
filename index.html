@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AROMA TRB Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, confident and exam-focused, AROMA TRB brand
+   IDEA a chemistry lab bench: the periodic table on the wall, a video bench of animated experiments, a calculator beside it
+   PICTURE the interactive periodic table with a live Bohr atom in its empty centre, then a video player of lab animations
+   COLOUR AROMA navy #1F3864 fields, gold #B8860B accent, element-family tints as working colours
+   TYPE Sora display + Inter text
+   LAYOUT navy hero band with title and actions; full-width table; lab player with chapter list beside it; tools and quiz in two columns; stack below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1322);--ink:light-dark(#141a26,#e9edf5);--mut:light-dark(#566079,#a3aec4);--navy:#1F3864;--navy2:light-dark(#1F3864,#2b4a80);--gold:#B8860B;--gold2:light-dark(#9a6f07,#e0b44a);--card:light-dark(#f4f6fb,#121d31);--line:light-dark(#d9dfeb,#26344f);--am:light-dark(#ffd6d1,#5a2420);--ae:light-dark(#ffe4bd,#5a3d14);--tm:light-dark(#d8e4ff,#1e3356);--pt:light-dark(#d3ece2,#173f33);--md:light-dark(#e4efc4,#3a4417);--nm:light-dark(#fff0a6,#4d4513);--hg:light-dark(#c6eef2,#14454a);--ng:light-dark(#e8dbff,#3b2a5c);--ln:light-dark(#ffd7ea,#5a1f3d);--ac:light-dark(#f3d6cd,#4f2a22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:66ch;margin-top:10px}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--gold);font-style:normal;font-size:17px}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{background:rgba(255,255,255,.12)}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero h1 span{display:block;color:#f3d27a;font-size:.55em;margin-top:10px;font-weight:700}
+.hero p{color:#d5def0;margin-top:16px;max-width:56ch;font-size:17px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.exams{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.exams b{font-weight:600;font-size:14px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.flask{width:100%;max-height:340px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.flask{max-height:220px}}
+/* periodic table */
+.ptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px}
+.ptools input{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-size:14px;color:var(--ink)}
+.chip[aria-pressed=true]{outline:2px solid var(--gold2);font-weight:600}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(50px,1fr));gap:4px;min-width:960px;padding-bottom:6px}
+.el{position:relative;aspect-ratio:1/1.12;border-radius:7px;border:1px solid transparent;padding:4px 5px;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s,opacity .2s}
+.el small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.el b{font:700 clamp(15px,1.6vw,20px) Sora,sans-serif}
+.el:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.el.sel{border-color:var(--navy2);outline:2.5px solid var(--gold);z-index:3}
+.el.dim{opacity:.18}
+.ph{border:1.5px dashed var(--line);border-radius:7px;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.gap{grid-column:1/-1;height:10px}
+.am{background:var(--am)}.ae{background:var(--ae)}.tm{background:var(--tm)}.pt-{background:var(--pt)}.md{background:var(--md)}.nm{background:var(--nm)}.hg{background:var(--hg)}.ng{background:var(--ng)}.ln{background:var(--ln)}.ac{background:var(--ac)}
+.info{grid-column:3/13;grid-row:1/4;display:grid;grid-template-columns:auto minmax(0,1fr) 170px;gap:14px;align-items:center;padding:4px 10px}
+.big{width:104px;height:118px;border-radius:10px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--navy2)}
+.big b{font:800 40px Sora,sans-serif;line-height:1}
+.big small{font-size:13px}
+.info h3{font-size:24px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:14px}
+.info dt{color:var(--mut)}
+.info dd{margin:0;font-weight:500}
+.bohr{width:170px;height:170px}
+.bohr .orb{transform-origin:85px 85px;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* lab */
+.lab{background:var(--card)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;margin-top:24px}
+.screen{background:var(--bg);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.cv{position:relative;aspect-ratio:16/9}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:12px 16px;min-height:56px;font-size:16px;border-top:1px solid var(--line);background:var(--card)}
+.ctrl{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--navy);color:#fff}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#fff;cursor:pointer;font-size:18px;flex:none}
+.ctrl input{flex:1;accent-color:var(--gold);height:28px}
+.ctrl span{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.chap{display:flex;flex-direction:column;gap:10px}
+.chap button{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.chap button b{display:block;font-family:Sora,sans-serif;font-size:16px}
+.chap button span{font-size:14px;color:var(--mut)}
+.chap button[aria-current=true]{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+@media(max-width:860px){.player{grid-template-columns:1fr}.chap{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.chap button{flex:0 0 220px;scroll-snap-align:start}}
+/* tools */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--bg)}
+.mm{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mm input{flex:1 1 220px;min-height:48px;padding:0 14px;font-size:18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pre button{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.res{font:800 clamp(30px,4vw,44px) Sora,sans-serif;margin:16px 0 4px;color:var(--navy2)}
+:root[data-theme=dark] .res{color:#f3d27a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .res{color:#f3d27a}}
+.res small{font-size:16px;font-weight:600;color:var(--mut)}
+.err{color:#c0392b;font-weight:600;min-height:24px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--gold);min-width:2px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q p{font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.opts button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;padding:8px 12px}
+.opts button.ok{background:#1e8449;border-color:#1e8449;color:#fff}
+.opts button.no{background:#b03a2e;border-color:#b03a2e;color:#fff}
+.why{font-size:15px;color:var(--mut);margin-top:8px}
+.score{font:700 18px Sora,sans-serif;color:var(--gold2)}
+/* courses */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.course{border-radius:14px;padding:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.course em{font-style:normal;font-weight:700;font-size:13px;color:var(--gold2)}
+.course p{color:var(--mut);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}}
+.mode{border-radius:14px;padding:20px;background:var(--navy);color:#fff}
+.mode p{color:#d5def0;font-size:15px;margin-top:6px}
+.mats{columns:2 300px;column-gap:40px;margin-top:20px}
+.mats div{break-inside:avoid;margin-bottom:22px}
+.mats ul{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+.mats li{margin:3px 0}
+.contact{background:var(--navy);color:#fff}
+.contact .lead{color:#d5def0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+.cline{display:flex;flex-direction:column;gap:16px;font-size:17px}
+.cline b{display:block;color:#f3d27a;font-size:14px;font-weight:600}
+form{display:grid;gap:12px}
+form label{font-size:14px;color:#d5def0;display:grid;gap:4px}
+form input,form select{min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-size:16px}
+form select option{color:#000}
+footer{background:#14264a;color:#c8d2e6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%}nav .links a{flex:none}}
+@media(prefers-reduced-motion:reduce){.bohr .orb{animation:none}.el{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>Ar</i>AROMA TRB</a>
+<div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Tools</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+<div>
+<h1>AROMA TRB Chemistry Coaching Centre<span>Dharmapuri · classroom and online</span></h1>
+<p>Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.</p>
+<div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
+<div class="exams"><b>PG-TRB</b><b>UG-TRB</b><b>CSIR-NET</b><b>SET</b><b>GATE</b><b>NEET</b><b>JEE</b></div>
+</div>
+<svg class="flask" viewBox="0 0 400 340" role="img" aria-label="Conical flask with a bubbling gold solution beside a hexagon molecule">
+<defs><linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#B8860B"/></linearGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+<ellipse cx="190" cy="318" rx="130" ry="12" fill="#0e1d38"/>
+<path d="M160 40h60v90l90 170q6 16-12 18H82q-18-2-12-18l90-170z" fill="url(#gl)" stroke="#dfe7f5" stroke-width="4" stroke-linejoin="round"/>
+<path d="M114 220h152l40 78q4 12-10 13H84q-14-1-10-13z" fill="url(#liq)"/>
+<rect x="150" y="28" width="80" height="16" rx="5" fill="#dfe7f5"/>
+<g fill="#fff" opacity=".85" id="bub"><circle cx="150" cy="260" r="6"/><circle cx="200" cy="280" r="9"/><circle cx="240" cy="250" r="5"/><circle cx="175" cy="235" r="4"/></g>
+<path d="M140 200h100" stroke="#dfe7f5" stroke-width="2" opacity=".5"/><path d="M128 180h50" stroke="#dfe7f5" stroke-width="2" opacity=".5"/>
+<g transform="translate(320 90)" stroke="#f3d27a" stroke-width="4" fill="none"><path d="M0-46 40-23v46L0 46-40 23v-46z"/><path d="M-26-13v26M0 33 26 17M0-33 26-17" opacity=".7"/></g>
+<g font-family="Sora" font-weight="800" fill="#f3d27a"><text x="30" y="80" font-size="30">H₂O</text><text x="290" y="200" font-size="26">pH</text></g>
+</svg>
+</div></header>
+
+<section class="band" id="table"><div class="wrap">
+<h2>Interactive periodic table</h2>
+<p class="lead">Tap any element for its atomic mass, electron configuration, block and a live Bohr model. Search by name, symbol or atomic number, or highlight a family.</p>
+<div class="ptools"><input id="q" type="search" placeholder="Search: Fe, gold, 29…" aria-label="Search elements"><div class="chips" id="chips"></div></div>
+<div class="scroll"><div class="pt" id="pt"></div></div>
+</div></section>
+
+<section class="band lab" id="lab"><div class="wrap">
+<h2>Virtual lab videos</h2>
+<p class="lead">Animated lessons drawn live from real equations, from titration to crystal field theory. Play, pause or drag the timeline to any moment; captions explain each step.</p>
+<div class="player">
+<div class="screen">
+<div class="cv"><canvas id="cv" aria-label="Lesson animation"></canvas></div>
+<div class="ctrl"><button id="play" aria-label="Play">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline"><span id="time">0:00 / 0:30</span></div>
+<p class="cap" id="cap"></p>
+</div>
+<div class="chap" id="chap"></div>
+</div>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap two">
+<div class="panel">
+<h2>Molar mass calculator</h2>
+<p class="lead">Handles brackets and hydrates, such as K4[Fe(CN)6] or CuSO4·5H2O.</p>
+<div class="mm"><input id="f" value="CuSO4·5H2O" aria-label="Chemical formula" autocomplete="off" spellcheck="false"></div>
+<div class="pre" id="pre"></div>
+<p class="res" id="mres"></p>
+<p class="err" id="merr"></p>
+<div class="scroll"><table><thead><tr><th>Element</th><th class="n">Atoms</th><th class="n">Mass</th><th class="n">%</th><th style="width:30%">Share</th></tr></thead><tbody id="mtab"></tbody></table></div>
+</div>
+<div class="panel" id="quiz">
+<h2>Quick practice</h2>
+<p class="lead">Six exam-style questions. <span class="score" id="score">0 / 6</span></p>
+<div id="qs"></div>
+<button class="btn" id="qreset" style="margin-top:14px">Try again</button>
+</div>
+</div></section>
+
+<section class="band" id="courses" style="background:var(--card)"><div class="wrap">
+<h2>Courses</h2>
+<p class="lead">Chemistry coaching for teacher-recruitment, research-fellowship and entrance exams, with part tests, unit tests and full-length model papers.</p>
+<div class="grid3" id="clist"></div>
+<div class="modes">
+<div class="mode"><h3>Classroom coaching</h3><p>Regular batches at our centre in Dharmapuri, Tamil Nadu, with printed notes and OMR-pattern tests.</p></div>
+<div class="mode"><h3>Online live classes</h3><p>Live classes on Teachmint from anywhere, with recorded sessions for revision and the same test series.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="materials"><div class="wrap">
+<h2>Study materials</h2>
+<p class="lead">Prepared at AROMA TRB in Tamil and English medium, and given to enrolled students.</p>
+<div class="mats">
+<div><h3>Notes booklets</h3><ul><li>Atomic structure and periodic classification</li><li>Chemical bonding and molecular structure</li><li>p-block, d-block and f-block elements</li><li>Gaseous state, solid state, thermodynamics</li><li>Chemical kinetics, electrochemistry, surface chemistry</li><li>Nuclear chemistry, stereochemistry, aromatic substitution</li></ul></div>
+<div><h3>MCQ workbooks</h3><ul><li>150-question workbooks with explained answer keys</li><li>Spectroscopy, group theory, quantum chemistry, phase rule</li><li>Organic transformations, named reactions, pericyclic reactions</li><li>Bilingual numerical-problem workbooks</li></ul></div>
+<div><h3>Model papers and test series</h3><ul><li>UG-TRB and PG-TRB bilingual model papers in OMR pattern</li><li>Part tests and unit tests with answer key grids</li><li>NEET previous-year questions with solutions</li><li>JEE chemistry part and unit tests</li></ul></div>
+<div><h3>Books by Aravindan M</h3><ul><li>Inorganic Chemistry · Organic Chemistry</li><li>Physical Chemistry · Group Theory</li><li>Chemical Kinetics · Solid State</li><li>Medicinal Chemistry</li></ul></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<h2>Join the next batch</h2>
+<p class="lead">Call, WhatsApp or send an enquiry. We will share batch timings, fees and the test schedule.</p>
+<div class="cgrid">
+<div class="cline">
+<div><b>Phone and WhatsApp</b><a href="tel:+919786710501">97867 10501</a></div>
+<div><b>Email</b><a href="mailto:aravindan23oct@gmail.com">aravindan23oct@gmail.com</a></div>
+<div><b>Centre</b>AROMA TRB Chemistry Coaching Centre, Dharmapuri, Tamil Nadu</div>
+<div><b>Director</b>M. Aravindan</div>
+</div>
+<form id="enq">
+<label>Your name<input id="ename" required autocomplete="name"></label>
+<label>Exam<select id="eexam"><option>PG-TRB</option><option>UG-TRB</option><option>CSIR-NET / SET</option><option>GATE</option><option>NEET</option><option>JEE</option></select></label>
+<label>Mode<select id="emode"><option>Classroom (Dharmapuri)</option><option>Online (Teachmint)</option></select></label>
+<button class="btn gold" type="submit">Prepare WhatsApp enquiry</button>
+<a class="btn" id="ewa" href="https://wa.me/919786710501" hidden>Open WhatsApp to send</a>
+</form>
+</div>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap"><span>© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri</span><span>Director: M. Aravindan · 97867 10501</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- element data ---------- */
+const SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const NM='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+const MS=[1.008,4.0026,6.94,9.0122,10.81,12.011,14.007,15.999,18.998,20.180,22.990,24.305,26.982,28.085,30.974,32.06,35.45,39.948,39.098,40.078,44.956,47.867,50.942,51.996,54.938,55.845,58.933,58.693,63.546,65.38,69.723,72.630,74.922,78.971,79.904,83.798,85.468,87.62,88.906,91.224,92.906,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.50,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,266,267,268,269,270,277,278,281,282,285,286,289,290,293,294,294];
+const CAT={am:'Alkali metal',ae:'Alkaline earth metal',tm:'Transition metal','pt-':'Post-transition metal',md:'Metalloid',nm:'Reactive nonmetal',hg:'Halogen',ng:'Noble gas',ln:'Lanthanide',ac:'Actinide'};
+const inL=(z,a)=>a.includes(z);
+function cat(z){if(inL(z,[3,11,19,37,55,87]))return'am';if(inL(z,[4,12,20,38,56,88]))return'ae';if(inL(z,[2,10,18,36,54,86,118]))return'ng';if(inL(z,[9,17,35,53,85,117]))return'hg';if(inL(z,[5,14,32,33,51,52]))return'md';if(inL(z,[1,6,7,8,15,16,34]))return'nm';if(z>=57&&z<=71)return'ln';if(z>=89&&z<=103)return'ac';if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80)||(z>=104&&z<=112))return'tm';return'pt-'}
+const NOB=[0,2,10,18,36,54,86,118];
+function pos(z){let p=1;while(z>NOB[p])p++;const i=z-NOB[p-1];let g,row=p,col;
+ if(p==1){g=i==1?1:18;col=g}
+ else if(p<=3){g=i<=2?i:i+10;col=g}
+ else if(p<=5){g=i;col=g}
+ else{if(i<=2){g=i;col=g}else if(i<=17){g=3;row=p+3;col=i}else{g=i-14;col=g}}
+ return{p,g,row,col}}
+const ORD=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];
+const CAPN={s:2,p:6,d:10,f:14};
+const EXC={24:{'3d':1,'4s':-1},29:{'3d':1,'4s':-1},41:{'4d':1,'5s':-1},42:{'4d':1,'5s':-1},44:{'4d':1,'5s':-1},45:{'4d':1,'5s':-1},46:{'4d':2,'5s':-2},47:{'4d':1,'5s':-1},57:{'5d':1,'4f':-1},58:{'5d':1,'4f':-1},64:{'5d':1,'4f':-1},78:{'5d':1,'6s':-1},79:{'5d':1,'6s':-1},89:{'6d':1,'5f':-1},90:{'6d':2,'5f':-2},91:{'6d':1,'5f':-1},92:{'6d':1,'5f':-1},93:{'6d':1,'5f':-1},96:{'6d':1,'5f':-1},103:{'7p':1,'6d':-1}};
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>String(n).split('').map(d=>SUP[d]).join('');
+function occ(z){const o={};let e=z;for(const s of ORD){if(e<=0)break;const k=Math.min(CAPN[s[1]],e);o[s]=k;e-=k}const x=EXC[z];if(x)for(const s in x)o[s]=(o[s]||0)+x[s];for(const s in o)if(!o[s])delete o[s];return o}
+const LO='spdf';const srt=(a,b)=>a[0]-b[0]||LO.indexOf(a[1])-LO.indexOf(b[1]);
+function config(z){const o=occ(z);let core=0;for(const n of NOB)if(n<z)core=n;const co=core?occ(core):{};const parts=Object.keys(o).filter(s=>o[s]!==(co[s]||0)||!co[s]).sort(srt).map(s=>s+sup(o[s]-(co[s]||0)));return(core?'['+SY[core-1]+'] ':'')+parts.join(' ')}
+function shells(z){const o=occ(z),sh=[];for(const s in o){const n=+s[0];sh[n-1]=(sh[n-1]||0)+o[s]}return Array.from(sh,v=>v||0)}
+function block(z){const o=occ(z);if(z==2)return's';const last=ORD.filter(s=>o[s]).pop();if(z>=57&&z<=71||z>=89&&z<=103)return'f';return last[1]}
+const EL=SY.map((s,i)=>{const z=i+1;return{z,s,n:NM[i],m:MS[i],c:cat(z),...pos(z)}});
+const BYS={};EL.forEach(e=>BYS[e.s]=e);
+/* ---------- periodic table ---------- */
+const pt=$('#pt');let sel=26,filt=null;
+function cell(e){return`<button class="el ${e.c}" data-z="${e.z}" style="grid-row:${e.row};grid-column:${e.col}" title="${e.n}"><small>${e.z}</small><b>${e.s}</b></button>`}
+pt.innerHTML=EL.map(cell).join('')+'<div class="ph" style="grid-row:6;grid-column:3">57–71</div><div class="ph" style="grid-row:7;grid-column:3">89–103</div><div class="gap" style="grid-row:8"></div><div class="info" id="info"></div>';
+function bohr(z){const sh=shells(z),R=78,n=sh.length,step=(R-18)/n;let g=`<svg class="bohr" viewBox="0 0 170 170" aria-label="Bohr model"><circle cx="85" cy="85" r="13" fill="var(--gold)"/><text x="85" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${z}+</text>`;
+ sh.forEach((k,i)=>{const r=18+step*(i+1);g+=`<circle cx="85" cy="85" r="${r}" fill="none" stroke="var(--line)" stroke-width="1.2"/><g class="orb" style="animation-duration:${4+i*2.5}s">`;for(let j=0;j<k;j++){const a=j/k*2*Math.PI;g+=`<circle cx="${(85+r*Math.cos(a)).toFixed(1)}" cy="${(85+r*Math.sin(a)).toFixed(1)}" r="${k>18?2:3}" fill="var(--navy2)"/>`}g+='</g>'});
+ return g+'</svg>'}
+function show(z){sel=z;const e=EL[z-1];pt.querySelectorAll('.el.sel').forEach(b=>b.classList.remove('sel'));pt.querySelector(`[data-z="${z}"]`).classList.add('sel');
+ $('#info').innerHTML=`<div class="big ${e.c}"><small>${e.z}</small><b>${e.s}</b><small>${e.m}</small></div><div><h3>${e.n}</h3><dl><dt>Family</dt><dd>${CAT[e.c]}</dd><dt>Atomic mass</dt><dd>${e.m} u${z==43||z==61||z>=84&&[90,91,92].indexOf(z)<0?' (most stable isotope)':''}</dd><dt>Configuration</dt><dd>${config(z)}</dd><dt>Shells</dt><dd>${shells(z).join(', ')}</dd><dt>Group · period · block</dt><dd>${e.g} · ${e.p} · ${block(z)}</dd></dl></div>${bohr(z)}`}
+pt.addEventListener('click',ev=>{const b=ev.target.closest('.el');if(b)show(+b.dataset.z)});
+const chips=$('#chips');chips.innerHTML=Object.keys(CAT).map(k=>`<button class="chip ${k}" data-k="${k}" aria-pressed="false">${CAT[k]}</button>`).join('');
+function applyF(){const q=$('#q').value.trim().toLowerCase();pt.querySelectorAll('.el').forEach(b=>{const e=EL[b.dataset.z-1];let on=true;if(filt&&e.c!==filt)on=false;if(q&&!(e.s.toLowerCase()==q||e.n.toLowerCase().includes(q)||String(e.z)==q))on=false;b.classList.toggle('dim',!on)})}
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;filt=filt===b.dataset.k?null:b.dataset.k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===filt));applyF()});
+$('#q').addEventListener('input',()=>{applyF();const q=$('#q').value.trim().toLowerCase();const m=EL.find(e=>e.s.toLowerCase()==q||String(e.z)==q)||(q.length>2&&EL.find(e=>e.n.toLowerCase().startsWith(q)));if(m)show(m.z)});
+show(26);
+/* ---------- molar mass ---------- */
+function parseF(str){const s=str.replace(/\s/g,'');if(!s)throw'Type a formula';const tot={};
+ for(const part of s.split(/[·•.*]/)){if(!part)continue;const m=/^(\d*)(.*)$/.exec(part);const mult=m[1]?+m[1]:1;const t=m[2];let i=0;
+  const num=()=>{const r=/^\d+/.exec(t.slice(i));if(!r)return 1;i+=r[0].length;return+r[0]};
+  const seq=()=>{const c={};while(i<t.length){const ch=t[i];if(ch=='('||ch=='['){i++;const inner=seq();if(t[i]!=')'&&t[i]!=']')throw'Unmatched bracket';i++;const n=num();for(const k in inner)c[k]=(c[k]||0)+inner[k]*n}else if(ch==')'||ch==']')break;else{const r=/^[A-Z][a-z]?/.exec(t.slice(i));if(!r)throw'Unexpected "'+ch+'"';if(!BYS[r[0]])throw'Unknown element '+r[0];i+=r[0].length;c[r[0]]=(c[r[0]]||0)+num()}}return c};
+  const c=seq();if(i<t.length)throw'Unmatched bracket';for(const k in c)tot[k]=(tot[k]||0)+c[k]*mult}
+ return tot}
+function calc(){const v=$('#f').value;try{const c=parseF(v);let M=0;const rows=Object.keys(c).map(k=>{const w=c[k]*BYS[k].m;M+=w;return[k,c[k],w]});
+ $('#mres').innerHTML=`${M.toFixed(3)} <small>g mol⁻¹</small>`;$('#merr').textContent='';
+ $('#mtab').innerHTML=rows.map(([k,n,w])=>`<tr><td>${esc(BYS[k].n)} (${esc(k)})</td><td class="n">${n}</td><td class="n">${w.toFixed(3)}</td><td class="n">${(w/M*100).toFixed(2)}</td><td><div class="bar" style="width:${(w/M*100).toFixed(1)}%"></div></td></tr>`).join('')}
+ catch(e){$('#merr').textContent=typeof e=='string'?e:'Check the formula';$('#mres').textContent='';$('#mtab').innerHTML=''}}
+$('#f').addEventListener('input',calc);
+$('#pre').innerHTML=['H2SO4','KMnO4','K4[Fe(CN)6]','C6H12O6','Ca3(PO4)2','CuSO4·5H2O','K2Cr2O7'].map(p=>`<button>${p}</button>`).join('');
+$('#pre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){$('#f').value=b.textContent;calc()}});
+calc();
+/* ---------- quiz ---------- */
+const QZ=[['Hybridisation of Xe in XeF₄ is',['sp³','sp³d','sp³d²','dsp²'],2,'Xe has 4 bond pairs and 2 lone pairs: 6 electron domains, sp³d², square planar shape.'],
+['Highest first ionisation energy among these:',['B','C','N','O'],2,'N has a stable half-filled 2p³ subshell, so its IE (1402 kJ mol⁻¹) exceeds that of O (1314).'],
+['Spin-only magnetic moment of high-spin [Fe(H₂O)₆]²⁺ is',['2.83 BM','3.87 BM','4.90 BM','5.92 BM'],2,'Fe²⁺ is d⁶ with 4 unpaired electrons in a weak field: μ = √(4×6) = 4.90 BM.'],
+['Number of stereoisomers of 2,3-dibromobutane',['2','3','4','6'],1,'Two chiral centres with identical substituents give (R,R), (S,S) and one meso form.'],
+['Units of the rate constant for a second-order reaction',['s⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','L² mol⁻² s⁻¹'],2,'k has units (mol L⁻¹)¹⁻ⁿ s⁻¹; for n = 2 this is L mol⁻¹ s⁻¹.'],
+['Point group of NH₃',['C₂ᵥ','C₃ᵥ','D₃ₕ','Td'],1,'One C₃ axis and three vertical mirror planes, no horizontal plane: C₃ᵥ.']];
+let ans={};
+function drawQ(){$('#qs').innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>{let c='';if(i in ans){if(j==q[2])c='ok';else if(j==ans[i])c='no'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${i in ans?'disabled':''}>${o}</button>`}).join('')}</div>${i in ans?`<p class="why">${q[3]}</p>`:''}</div>`).join('');
+ $('#score').textContent=`${Object.keys(ans).filter(i=>ans[i]==QZ[i][2]).length} / ${QZ.length}`}
+$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.dataset.q in ans)return;ans[b.dataset.q]=+b.dataset.o;drawQ()});
+$('#qreset').addEventListener('click',()=>{ans={};drawQ()});
+drawQ();
+/* ---------- courses ---------- */
+const CR=[['PG-TRB Chemistry','Post Graduate Assistant','Inorganic, organic, physical and analytical chemistry unit by unit, with bilingual model papers and full-length tests.'],
+['UG-TRB Chemistry','Graduate Assistant','Concept classes, topic-wise MCQ practice and a part-test series in the OMR pattern.'],
+['CSIR-NET and SET','Chemical Sciences','Advanced inorganic, organic and physical chemistry with problem solving from previous papers.'],
+['GATE Chemistry','CY paper','Physical, inorganic and organic chemistry with numerical-answer practice.'],
+['NEET Chemistry','Medical entrance','NCERT-based concepts, previous-year questions with solutions and regular tests.'],
+['JEE Chemistry','Main and Advanced','Physical, organic and inorganic chemistry with part tests and unit tests.']];
+$('#clist').innerHTML=CR.map(c=>`<div class="course"><em>${c[1]}</em><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('');
+/* ---------- enquiry ---------- */
+$('#enq').addEventListener('submit',ev=>{ev.preventDefault();const t=`Hello AROMA TRB, I am ${$('#ename').value.trim()}. I would like to join the ${$('#eexam').value} chemistry batch (${$('#emode').value}). Please share timings and fees.`;const a=$('#ewa');a.href='https://wa.me/919786710501?text='+encodeURIComponent(t);a.hidden=false;a.focus()});
+/* ---------- virtual lab ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color};
+let C={};
+function col(){const t=getComputedStyle(cv);C={ink:getComputedStyle(document.body).color,mut:css('--mut'),line:css('--line'),bg:getComputedStyle(document.body).backgroundColor,navy:css('--navy2')||'#1F3864',gold:'#B8860B',gold2:css('--gold2')||'#e0b44a'}}
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+const fs=n=>Math.max(13,n);
+function txt(s,x,y,o={}){cx.font=`${o.w||500} ${fs(o.s||14)}px Inter,sans-serif`;cx.fillStyle=o.c||C.ink;cx.textAlign=o.a||'left';cx.fillText(s,x,y)}
+function axes(x0,y0,w,h,xl,yl,xt,yt,xmax,ymax){cx.strokeStyle=C.line;cx.lineWidth=1;cx.beginPath();cx.moveTo(x0,y0-h);cx.lineTo(x0,y0);cx.lineTo(x0+w,y0);cx.stroke();
+ xt.forEach(v=>{const x=x0+v/xmax*w;txt(String(v),x,y0+18,{a:'center',c:C.mut,s:13})});yt.forEach(v=>{const y=y0-v/ymax*h;txt(String(v),x0-8,y+4,{a:'right',c:C.mut,s:13});cx.strokeStyle=C.line;cx.globalAlpha=.4;cx.beginPath();cx.moveTo(x0,y);cx.lineTo(x0+w,y);cx.stroke();cx.globalAlpha=1});
+ txt(xl,x0+w,y0+36,{a:'right',c:C.mut,s:13});txt(yl,x0,y0-h-10,{c:C.mut,s:13})}
+/* titration */
+const pH=V=>{const nA=2.5,nB=.1*V,Vt=25+V;if(Math.abs(nA-nB)<1e-9)return 7;return nA>nB?-Math.log10((nA-nB)/Vt):14+Math.log10((nB-nA)/Vt)};
+function titr(t){const V=Math.min(50,Math.max(0,t)/30*50),p=pH(V),sm=W<560;
+ const ax=W*(sm?.04:.06),bw=W*.34;const bx=ax+bw*.45,top=H*.08,bh=H*.48;
+ cx.fillStyle=C.line;cx.fillRect(bx-3,top-6,6+14,4);
+ cx.strokeStyle=C.ink;cx.lineWidth=2;cx.strokeRect(bx-9,top,18,bh);
+ const lv=(1-V/50)*(bh-6);cx.fillStyle='rgba(120,160,230,.55)';cx.fillRect(bx-7,top+bh-2-lv,14,lv);
+ for(let k=1;k<5;k++){cx.fillStyle=C.mut;cx.fillRect(bx-9,top+bh*k/5,7,1.5)}
+ cx.fillStyle=C.gold;cx.fillRect(bx-14,top+bh+4,28,8);cx.strokeStyle=C.ink;cx.beginPath();cx.moveTo(bx,top+bh);cx.lineTo(bx,top+bh+26);cx.stroke();
+ const fy=top+bh+44,fb=H*.92,fw=bw*.42;
+ if(t<30&&t>0){const d=(t*3)%1;cx.fillStyle='rgba(120,160,230,.9)';cx.beginPath();cx.arc(bx,top+bh+28+d*(fy+30-top-bh-28),3,0,7);cx.fill()}
+ const tint=p<8.2?0:Math.min(1,(p-8.2)/1.6);
+ cx.beginPath();cx.moveTo(bx-10,fy);cx.lineTo(bx+10,fy);cx.lineTo(bx+10,fy+18);cx.lineTo(bx+fw,fb);cx.lineTo(bx-fw,fb);cx.lineTo(bx-10,fy+18);cx.closePath();cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke();
+ const ly=fb-(fb-fy-18)*(.45+V/50*.2),f=(ly-fy-18)/(fb-fy-18);cx.save();cx.clip();cx.fillStyle=`rgba(${Math.round(200+55*tint)},${Math.round(225-160*tint)},${Math.round(240-60*tint)},${.45+.4*tint})`;cx.fillRect(bx-fw,ly,fw*2,fb-ly);cx.restore();
+ txt('NaOH 0.100 M',bx+18,top+14,{s:13,c:C.mut});txt(`Added ${V.toFixed(1)} mL`,ax,H*.97,{w:700,s:15});
+ const gx=W*(sm?.5:.48),gy=H*.82,gw=W-gx-W*.05,gh=H*.68;axes(gx,gy,gw,gh,'NaOH added (mL)','pH',sm?[0,25,50]:[0,10,20,25,30,40,50],[0,7,14],50,14);
+ cx.strokeStyle=C.gold;cx.lineWidth=3;cx.beginPath();for(let v=0;v<=V;v+=.1){const x=gx+v/50*gw,y=gy-pH(v)/14*gh;v?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+ cx.fillStyle=C.navy;cx.beginPath();cx.arc(gx+V/50*gw,gy-p/14*gh,6,0,7);cx.fill();
+ if(V>=25){const ex=gx+.5*gw,ey=gy-.5*gh;cx.setLineDash([4,4]);cx.strokeStyle=C.mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(ex,gy);cx.lineTo(ex,ey);cx.stroke();cx.setLineDash([]);txt('Equivalence 25.0 mL, pH 7',ex+8,ey+20,{s:13,w:600})}
+ txt(`pH ${p.toFixed(2)}`,gx+gw,gy-gh-10,{a:'right',w:800,s:22,c:C.gold2})}
+/* gas */
+const GP=(()=>{const r=rnd(7);return Array.from({length:70},()=>{const a=r()*6.283;const sp=.55+r()*.9;return{x:r(),y:r(),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,sp}})})();
+const TK=t=>200+400*Math.min(1,Math.max(0,t)/24);
+const Sint=t=>{const a=200,b=400/24,tt=Math.min(Math.max(t,0),24);let s=2/(3*b)*(Math.pow(a+b*tt,1.5)-Math.pow(a,1.5));if(t>24)s+=Math.sqrt(600)*(t-24);return s};
+const tri=v=>{v=((v%2)+2)%2;return v>1?2-v:v};
+function gas(t){const T=TK(t),sm=W<560,s=Sint(t)*.035;
+ const bx=W*.05,by=H*.1,bw=sm?W*.5:W*.46,bh=H*.78;cx.strokeStyle=C.ink;cx.lineWidth=3;cx.strokeRect(bx,by,bw,bh);
+ const h=(T-200)/400;cx.fillStyle=`rgba(${Math.round(60+190*h)},${Math.round(110-30*h)},${Math.round(220-170*h)},.85)`;
+ GP.forEach(q=>{const x=bx+8+tri(q.x+q.vx*q.sp*s)*(bw-16),y=by+8+tri(q.y+q.vy*q.sp*s)*(bh-16);cx.beginPath();cx.arc(x,y,Math.max(3,W/200),0,7);cx.fill()});
+ cx.fillStyle=C.line;cx.fillRect(bx,by+bh+4,bw,6);for(let i=0;i<6;i++){const fx=bx+bw*(i+.5)/6;cx.fillStyle=`rgba(230,${Math.round(150-80*h)},40,${.25+.6*h})`;cx.beginPath();cx.moveTo(fx-8,by+bh+26);cx.quadraticCurveTo(fx,by+bh+12-10*h,fx+8,by+bh+26);cx.fill()}
+ const rx=bx+bw+W*.05,P=T/273.15,u=Math.sqrt(3*8.314*T/.028);
+ txt(`T = ${T.toFixed(0)} K`,rx,by+20,{w:800,s:sm?17:22});txt(`P = ${P.toFixed(2)} atm`,rx,by+(sm?46:54),{w:800,s:sm?17:22,c:C.gold2});txt(`u_rms (N₂) = ${u.toFixed(0)} m/s`,rx,by+(sm?70:84),{s:14,c:C.mut});
+ const gx=rx+30,gy=by+bh,gw=W-gx-W*.04,gh=bh-(sm?110:130);axes(gx,gy,gw,gh,'T (K)','P (atm)',[0,300,600],[0,1,2],600,2.4);
+ cx.strokeStyle=C.mut;cx.setLineDash([4,4]);cx.lineWidth=1;cx.beginPath();cx.moveTo(gx,gy);cx.lineTo(gx+200/600*gw,gy-200/273.15/2.4*gh);cx.stroke();cx.setLineDash([]);
+ cx.strokeStyle=C.gold;cx.lineWidth=3;cx.beginPath();cx.moveTo(gx+200/600*gw,gy-200/273.15/2.4*gh);cx.lineTo(gx+T/600*gw,gy-P/2.4*gh);cx.stroke();cx.fillStyle=C.navy;cx.beginPath();cx.arc(gx+T/600*gw,gy-P/2.4*gh,6,0,7);cx.fill()}
+/* kinetics */
+const K=Math.LN2/5;const KT=(()=>{const r=rnd(42);return Array.from({length:100},()=>-Math.log(1-r()*.9999)/K)})();
+function kin(t){const sm=W<560,gs=Math.min(W*(sm?.42:.36),H*.78)/10,gx0=W*.05,gy0=(H-gs*10)/2;let left=0;
+ KT.forEach((tau,i)=>{const a=t<tau;if(a)left++;const x=gx0+(i%10+.5)*gs,y=gy0+(Math.floor(i/10)+.5)*gs;cx.fillStyle=a?C.navy:C.gold;cx.beginPath();cx.arc(x,y,gs*.36,0,7);cx.fill()});
+ const px=gx0+gs*10+W*.07,py=H*.84,pw=W-px-W*.04,ph=H*.64;axes(px,py,pw,ph,'time (min)','[A] %',sm?[0,15,30]:[0,5,10,15,20,25,30],[0,50,100],30,100);
+ cx.strokeStyle=C.mut;cx.lineWidth=1.5;cx.setLineDash([5,4]);cx.beginPath();for(let x=0;x<=30;x+=.2){const X=px+x/30*pw,Y=py-100*Math.exp(-K*x)/100*ph;x?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke();cx.setLineDash([]);
+ cx.strokeStyle=C.gold;cx.lineWidth=3;cx.beginPath();for(let x=0;x<=Math.min(t,30);x+=.1){const n=KT.filter(v=>v>x).length;const X=px+x/30*pw,Y=py-n/100*ph;x?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.stroke();
+ [5,10,15].forEach(h=>{if(t>=h){const X=px+h/30*pw;cx.strokeStyle=C.line;cx.lineWidth=1;cx.beginPath();cx.moveTo(X,py);cx.lineTo(X,py-ph);cx.stroke()}});
+ txt(`A left: ${left}`,px+pw,py-ph-12,{a:'right',w:800,s:sm?16:20,c:C.gold2});txt(`t½ = 5.0 min · k = 0.139 min⁻¹`,px,py-ph-12,{s:13,c:C.mut});
+ txt('● A',gx0,gy0-8,{c:C.navy,w:700,s:13});txt('● B',gx0+60,gy0-8,{c:C.gold,w:700,s:13})}
+/* orbitals */
+const OB=[['1s',r=>Math.exp(-2*r.r),4,()=>1],['2s',r=>(2-r.r)**2*Math.exp(-r.r),11,r=>2-r.r],['2p_z',r=>r.z**2*Math.exp(-r.r),11,r=>r.z],['3d_z²',r=>(3*r.z**2-r.r**2)**2*Math.exp(-2*r.r/3),17,r=>3*r.z**2-r.r**2],['3d_xy',r=>(r.x*r.y)**2*Math.exp(-2*r.r/3),17,r=>r.x*r.y]];
+const OPTS={};
+function cloud(k){if(OPTS[k])return OPTS[k];const[,f,R]=OB[k],r=rnd(11+k);let mx=0;for(let i=0;i<6000;i++){const x=(r()*2-1)*R,y=(r()*2-1)*R,z=(r()*2-1)*R;mx=Math.max(mx,f({x,y,z,r:Math.hypot(x,y,z)}))}const pts=[];let g=0;while(pts.length<1600&&g<4e5){g++;const x=(r()*2-1)*R,y=(r()*2-1)*R,z=(r()*2-1)*R,p={x,y,z,r:Math.hypot(x,y,z)};if(r()*mx*.9<f(p))pts.push([x,y,z,OB[k][3](p)>=0])}return OPTS[k]=pts}
+function orb(t){const k=Math.min(4,Math.floor(Math.max(0,t)/6)),R=OB[k][2],pts=cloud(k),a=t*.55,tl=.35,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tl),st=Math.sin(tl),sc=Math.min(W,H)*.42/R*(k==0?1.4:1),ox=W*.5,oy=H*.52;
+ const pr=(x,y,z)=>{const x1=x*ca+y*sa,y1=-x*sa+y*ca;return[ox+x1*sc,oy-(z*ct-y1*st)*sc]};
+ cx.strokeStyle=C.line;cx.lineWidth=1.2;[['x',R,0,0],['y',0,R,0],['z',0,0,R]].forEach(([n,x,y,z])=>{const a0=pr(-x,-y,-z),a1=pr(x,y,z);cx.beginPath();cx.moveTo(a0[0],a0[1]);cx.lineTo(a1[0],a1[1]);cx.stroke();txt(n,a1[0]+6,a1[1]-4,{c:C.mut,s:14,w:600})});
+ pts.forEach(p=>{const[X,Y]=pr(p[0],p[1],p[2]);cx.fillStyle=p[3]?'rgba(184,134,11,.55)':'rgba(70,110,200,.55)';cx.fillRect(X-1.4,Y-1.4,2.8,2.8)});
+ txt(OB[k][0].replace('_',''),W*.05,H*.14,{w:800,s:30});txt('gold = + phase · blue = − phase',W*.05,H*.14+26,{s:13,c:C.mut})}
+/* shared helpers for CFT / VSEPR / VBT */
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+function P3(a,tl,sc,ox,oy){const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tl),st=Math.sin(tl);return(x,y,z)=>{const x1=x*ca+y*sa,y1=-x*sa+y*ca;return[ox+x1*sc,oy-(z*ct-y1*st)*sc,y1]}}
+function atom(x,y,r,fill,label,lc){cx.fillStyle=fill;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.28)';cx.lineWidth=1;cx.stroke();if(label)txt(label,x,y+5,{a:'center',w:700,s:13,c:lc||'#fff'})}
+function arr(x,y,h,up,c){cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=2;const a=up?y+h/2:y-h/2,b=up?y-h/2:y+h/2,d=up?6:-6;cx.beginPath();cx.moveTo(x,a);cx.lineTo(x,b);cx.stroke();cx.beginPath();cx.moveTo(x,b);cx.lineTo(x-4,b+d);cx.lineTo(x+4,b+d);cx.fill()}
+function txtB(s,x,y,mw,o){cx.font=`${o.w||500} ${fs(o.s||14)}px Inter,sans-serif`;const ws=s.split(' '),ls=[];let l='';ws.forEach(w=>{const t=l?l+' '+w:w;if(cx.measureText(t).width>mw&&l){ls.push(l);l=w}else l=t});ls.push(l);ls.reverse().forEach((q,i)=>txt(q,x,y-i*(fs(o.s||14)+4),o))}
+/* crystal field theory */
+function cft(t){const sm=W<560,lx=W*.2,ly=H*.52,Rl=Math.min(W*.14,H*.3),tet=ease((t-30)/2),app=ease((t-6)/4);
+ if(t>=6){const pr=P3(t*.4,.4,Rl*(2-app),lx,ly),s3=1/Math.sqrt(3);
+  const V=t>=30?[[s3,s3,s3],[-s3,-s3,s3],[s3,-s3,-s3],[-s3,s3,-s3]]:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const P=V.map(v=>pr(...v));cx.globalAlpha=t>=30?Math.max(.15,tet):(t>28?1-ease((t-28)/2)*.85:1);
+  cx.strokeStyle=C.mut;cx.lineWidth=2;P.forEach(p=>{cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke()});
+  P.filter(p=>p[2]>0).forEach(p=>atom(p[0],p[1],Rl*.13,C.gold,'L'));cx.globalAlpha=1;atom(lx,ly,Rl*.22,C.navy,'Co');
+  cx.globalAlpha=t>=30?Math.max(.15,tet):(t>28?1-ease((t-28)/2)*.85:1);P.filter(p=>p[2]<=0).forEach(p=>atom(p[0],p[1],Rl*.13,C.gold,'L'));cx.globalAlpha=1}
+ else atom(lx,ly,Rl*.22,C.navy,'Co');
+ const ex=W*.44,ew=W*(sm?.42:.42),x0=ex+30,slot=(ew-30)/5,lw=slot*.66,yb=H*.8,ys=H*.56,D=H*.34,Dt=D*4/9,p1=ease((t-6)/4),p2=ease((t-12)/4),y0=lerp(yb,ys,p1);
+ const yT=lerp(y0+.4*D*p2,ys-.4*Dt,tet),yE=lerp(y0-.6*D*p2,ys+.6*Dt,tet);
+ cx.strokeStyle=C.mut;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ex,H*.92);cx.lineTo(ex,H*.08);cx.stroke();cx.fillStyle=C.mut;cx.beginPath();cx.moveTo(ex,H*.06);cx.lineTo(ex-5,H*.06+9);cx.lineTo(ex+5,H*.06+9);cx.fill();txt('E',ex-10,H*.1,{a:'right',c:C.mut,w:700});
+ if(p1>0){cx.setLineDash([4,4]);cx.strokeStyle=C.line;cx.beginPath();cx.moveTo(x0,ys);cx.lineTo(x0+5*slot,ys);cx.stroke();cx.setLineDash([])}
+ const nm=['xy','xz','yz','z²','x²−y²'];let e=null,name='',info='';
+ if(t<12){e=[2,1,1,1,1];name='Free Co³⁺ ion, 3d⁶';info='Five degenerate d orbitals'}else if(t<20){name='Octahedral field, six ligands';info=p2>.5?'eg up by 0.6Δo, t₂g down by 0.4Δo':'Spherical field raises all five'}
+ else if(t<25){e=[2,1,1,1,1];name='[CoF₆]³⁻ · weak field · high spin';info='t₂g⁴ eg² · Δo < P · CFSE −0.4Δo · 4 unpaired · μ 4.90 BM'}
+ else if(t<30){e=[2,2,2,0,0];name='[Co(NH₃)₆]³⁺ · strong field · low spin';info='t₂g⁶ eg⁰ · Δo > P · CFSE −2.4Δo · diamagnetic'}
+ else{e=[1,1,1,2,2];name='[CoCl₄]²⁻ · tetrahedral · Co²⁺ d⁷';info='e⁴ t₂³ · Δt ≈ 4/9 Δo · 3 unpaired · μ 3.87 BM'}
+ for(let i=0;i<5;i++){const x=x0+slot*(i+.5),y=i<3?yT:yE;cx.strokeStyle=C.ink;cx.lineWidth=3;cx.beginPath();cx.moveTo(x-lw/2,y);cx.lineTo(x+lw/2,y);cx.stroke();if(!sm)txt(nm[i],x,y+18,{a:'center',c:C.mut,s:13});
+  if(e&&e[i]){arr(e[i]==2?x-6:x,y-13,20,true,C.navy);if(e[i]==2)arr(x+6,y-13,20,false,C.gold)}}
+ if(p2>.5||t<6){} if(p2>.5){const gx=x0+5*slot+6;txt(t>=30?'t₂':'t₂g',gx,yT+5,{w:700});txt(t>=30?'e':'eg',gx,yE+5,{w:700});
+  const bx=x0-12;cx.strokeStyle=C.gold2;cx.lineWidth=2;cx.beginPath();cx.moveTo(bx,yT);cx.lineTo(bx,yE);cx.stroke();txt(t>=30?'Δt':'Δo',bx+4,(yT+yE)/2+5,{w:800,c:C.gold2,s:15})}
+ txt(name,W*.04,H*.09,{w:700,s:sm?14:17});txtB(info,W*.04,H*.97,W*.92,{s:13,c:C.mut})}
+/* VSEPR */
+const s3=1/Math.sqrt(3),rr=Math.sqrt(8/9),TR=k=>[Math.cos(2.0944*k),Math.sin(2.0944*k),0],TU=k=>[rr*Math.cos(2.0944*k),rr*Math.sin(2.0944*k),-1/3];
+const VS=[['BeCl₂','Be','Cl',[[1,0,0],[-1,0,0]],[],'Linear','180°','sp'],
+['BF₃','B','F',[TR(0),TR(1),TR(2)],[],'Trigonal planar','120°','sp²'],
+['CH₄','C','H',[[0,0,1],TU(0),TU(1),TU(2)],[],'Tetrahedral','109.5°','sp³'],
+['NH₃','N','H',[TU(0),TU(1),TU(2)],[[0,0,1]],'Trigonal pyramidal','107°','sp³'],
+['H₂O','O','H',[[s3,-s3,-s3],[-s3,s3,-s3]],[[s3,s3,s3],[-s3,-s3,s3]],'Bent','104.5°','sp³'],
+['PCl₅','P','Cl',[[0,0,1],[0,0,-1],TR(0),TR(1),TR(2)],[],'Trigonal bipyramidal','90° and 120°','sp³d'],
+['SF₆','S','F',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],[],'Octahedral','90°','sp³d²'],
+['XeF₄','Xe','F',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]],[[0,0,1],[0,0,-1]],'Square planar','90°','sp³d²']];
+function vsepr(t){const sm=W<560,k=Math.min(7,Math.floor(Math.max(0,t)/4.5)),m=VS[k],R=Math.min(W*(sm?.3:.24),H*.36),ox=W*(sm?.5:.62),oy=H*.52,pr=P3(t*.6,.38,R,ox,oy);
+ const items=[];m[3].forEach(v=>items.push({p:pr(...v),b:1}));m[4].forEach(v=>items.push({p:pr(...v.map(q=>q*.62)),b:0}));
+ cx.lineWidth=5;cx.strokeStyle=C.mut;items.filter(i=>i.b).forEach(i=>{cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(i.p[0],i.p[1]);cx.stroke()});
+ const draw=i=>{if(i.b){atom(i.p[0],i.p[1],m[2]=='H'?R*.1:R*.14,m[2]=='H'?'#e8ecf3':'#3c9a6e',m[2],m[2]=='H'?'#1F3864':'#fff')}else{const a=Math.atan2(i.p[1]-oy,i.p[0]-ox),d=Math.hypot(i.p[0]-ox,i.p[1]-oy);cx.save();cx.translate((ox+i.p[0])/2+Math.cos(a)*d*.15,(oy+i.p[1])/2+Math.sin(a)*d*.15);cx.rotate(a);cx.fillStyle='rgba(184,134,11,.35)';cx.beginPath();cx.ellipse(0,0,Math.max(d*.7,R*.18),R*.17,0,0,7);cx.fill();cx.fillStyle=C.gold;[-5,5].forEach(o=>{cx.beginPath();cx.arc(0,o,3,0,7);cx.fill()});cx.restore()}};
+ items.filter(i=>i.p[2]>0).sort((a,b)=>b.p[2]-a.p[2]).forEach(draw);atom(ox,oy,R*.19,C.navy,m[1]);items.filter(i=>i.p[2]<=0).sort((a,b)=>b.p[2]-a.p[2]).forEach(draw);
+ const tx=W*.04;txt(m[0],tx,H*.15,{w:800,s:sm?24:34});
+ if(sm){txt(`${m[5]} · ${m[6]}`,tx,H*.95,{w:600,s:14});txt(`bp ${m[3].length} · lp ${m[4].length} · ${m[7]}`,tx,H*.95-20,{s:13,c:C.mut})}
+ else[['Shape',m[5]],['Bond pairs',m[3].length],['Lone pairs',m[4].length],['Hybridisation',m[7]],['Bond angle',m[6]]].forEach(([a,b],i)=>{txt(a,tx,H*.3+i*44,{s:13,c:C.mut});txt(String(b),tx,H*.3+i*44+20,{s:17,w:700})})}
+/* valence bond theory */
+const VB=[['CH₄ · sp³',[['C ground state 2s² 2p²',[['2s','2'],['2p','110']]],['Excited 2s¹ 2p³',[['2s','1'],['2p','111']]],['Four sp³ hybrids',[['sp³','1111']]],['4 σ bonds with H 1s',[['sp³','hhhh']]]],[0,2.5,5,7],'Tetrahedral, 109.5°'],
+['[Ni(CN)₄]²⁻ · dsp²',[['Ni²⁺ [Ar] 3d⁸',[['3d','22211'],['4s','0'],['4p','000']]],['Strong-field CN⁻ pairs 3d',[['3d','22220'],['4s','0'],['4p','000']]],['dsp²: 4 CN⁻ pairs donated',[['3d','2222L'],['4s','L'],['4p','LL0']]]],[0,3,6],'Square planar · diamagnetic · inner orbital'],
+['[NiCl₄]²⁻ · sp³',[['Ni²⁺ [Ar] 3d⁸',[['3d','22211'],['4s','0'],['4p','000']]],['sp³: 4 Cl⁻ pairs donated',[['3d','22211'],['4s','L'],['4p','LLL']]]],[0,3],'Tetrahedral · 2 unpaired · μ = 2.83 BM'],
+['[CoF₆]³⁻ · sp³d²',[['Co³⁺ [Ar] 3d⁶',[['3d','21111'],['4s','0'],['4p','000'],['4d','00000']]],['sp³d²: 6 F⁻ pairs in outer orbitals',[['3d','21111'],['4s','L'],['4p','LLL'],['4d','LL000']]]],[0,3],'Octahedral · 4 unpaired · μ = 4.90 BM · outer orbital']];
+function vbt(t){const sm=W<560,s=Math.min(3,Math.floor(Math.max(0,t)/9)),tt=t-s*9,[title,rows,rev,res]=VB[s];
+ txt(title,W*.04,H*.11,{w:800,s:sm?18:24});
+ const maxB=Math.max(...rows.map(r=>r[1].reduce((a,g)=>a+g[1].length,0))),ng=Math.max(...rows.map(r=>r[1].length)),side=!sm&&W>700,lab=side?W*.3:0;
+ const top=H*.17,rh=(H*.74)/4,b=Math.min(rh*.48,(W*.92-lab)/(maxB+ng*.8),42);
+ rows.forEach((r,i)=>{if(tt<rev[i])return;const a=ease((tt-rev[i])/.6);cx.globalAlpha=a;const y=top+rh*i+(side?rh*.2:rh*.36);
+  txt(r[0],W*.04,side?y+b*.62:y-6,{s:side?15:13,w:600,c:side?C.ink:C.mut});let x=W*.04+lab;
+  r[1].forEach(([o,cs])=>{for(let j=0;j<cs.length;j++){const c=cs[j],bx=x+j*b;cx.strokeStyle=C.ink;cx.lineWidth=1.5;cx.strokeRect(bx,y,b,b);const mx=bx+b/2,my=y+b/2,h=b*.6;
+    if(c=='1')arr(mx,my,h,true,C.navy);if(c=='2'){arr(mx-b*.17,my,h,true,C.navy);arr(mx+b*.17,my,h,false,C.navy)}
+    if(c=='L'){cx.fillStyle='rgba(184,134,11,.18)';cx.fillRect(bx+1,y+1,b-2,b-2);arr(mx-b*.17,my,h,true,C.gold);arr(mx+b*.17,my,h,false,C.gold)}
+    if(c=='h'){arr(mx-b*.17,my,h,true,C.navy);arr(mx+b*.17,my,h,false,C.gold)}}
+   if(side||i==rows.filter((_,k)=>tt>=rev[k]).length-1)txt(o,x+cs.length*b/2,y+b+16,{a:'center',s:13,c:C.mut});x+=cs.length*b+b*.8});cx.globalAlpha=1});
+ if(tt>rev[rev.length-1]+1.2&&!(sm&&rows.length>3))txtB(res,W*.04,H*.96,W*.92,{w:700,s:sm?14:16,c:C.gold2});
+ if(!sm)txt('navy = metal/central electrons · gold = ligand pairs',W*.96,H*.11,{a:'right',s:13,c:C.mut})}
+const LES=[{n:'Acid–base titration',d:'HCl vs NaOH with pH curve',T:32,f:titr,cap:[[0,'25.0 mL of 0.100 M HCl in the flask with phenolphthalein. NaOH (0.100 M) is in the burette.'],[5,'NaOH neutralises the acid: H⁺ + OH⁻ → H₂O. The pH rises only slowly at first.'],[12,'Near 24 mL almost all H⁺ is used up, so each drop now changes the pH sharply.'],[15,'Equivalence at 25.0 mL: pH = 7.00 for a strong acid–strong base titration.'],[17.5,'Phenolphthalein turns pink above pH ≈ 8.2, marking the end point.'],[22,'Excess OH⁻ now controls the pH, which levels off near 12.5 at 50 mL.']]},
+{n:'Gas laws in motion',d:'Kinetic theory and Gay-Lussac’s law',T:30,f:gas,cap:[[0,'1 mol of N₂ sealed in a rigid 22.4 L box, so the volume stays constant.'],[5,'Heating raises the average kinetic energy: KE = (3/2)kT per molecule.'],[11,'Faster molecules hit the walls harder and more often, so the pressure rises.'],[17,'At constant V, P ∝ T (Gay-Lussac’s law); the line extrapolates to 0 K.'],[24,'At 600 K: P ≈ 2.20 atm and root-mean-square speed of N₂ ≈ 731 m/s, from u = √(3RT/M).']]},
+{n:'First-order kinetics',d:'Half-life with 100 molecules',T:30,f:kin,cap:[[0,'First-order reaction A → B starting with 100 molecules of A.'],[3,'Each molecule reacts at random; the rate depends only on how much A is left.'],[9,'After one half-life (5 min) about half of A remains. The dashed line is the exact curve.'],[15,'Every further half-life halves A again: 100 → 50 → 25 → 12.5 %.'],[21,'[A] = [A]₀e^(−kt) and t½ = 0.693/k, independent of starting concentration.']]},
+{n:'Atomic orbitals in 3D',d:'1s, 2s, 2p, 3d probability clouds',T:30,f:orb,cap:[[0,'1s: spherical electron cloud with no nodes; densest at the nucleus.'],[6,'2s: spherical, with one radial node at r = 2a₀ where the phase changes sign.'],[12,'2pz: two lobes along z of opposite phase, separated by the xy nodal plane.'],[18,'3dz²: two lobes along z and a ring in the xy plane, with two conical nodes.'],[24,'3dxy: four lobes between the x and y axes; xz and yz are nodal planes.']]},
+{n:'Crystal field theory',d:'d-orbital splitting, high and low spin',T:36,f:cft,cap:[[0,'A free Co³⁺ ion (3d⁶): all five d orbitals have the same energy.'],[6,'Six ligands approach. A spherical field would raise all five d orbitals equally.'],[12,'In an octahedral field, eg (z², x²−y²) points at ligands and rises; t₂g lies between them and falls.'],[20,'Weak-field F⁻: Δo is smaller than the pairing energy P, so electrons spread out. [CoF₆]³⁻ is high spin.'],[25,'Strong-field NH₃: Δo exceeds P, so all six electrons pair in t₂g. [Co(NH₃)₆]³⁺ is low spin and diamagnetic.'],[30,'Tetrahedral field: the splitting inverts (e below t₂) and Δt ≈ 4/9 Δo, so tetrahedral complexes are almost always high spin.']]},
+{n:'VSEPR shapes',d:'Eight molecules in rotating 3D',T:36,f:vsepr,cap:[[0,'BeCl₂: 2 bond pairs, no lone pairs, so linear at 180°.'],[4.5,'BF₃: 3 bond pairs spread to 120° in one plane: trigonal planar.'],[9,'CH₄: 4 bond pairs point to the corners of a tetrahedron, 109.5°.'],[13.5,'NH₃: 3 bond pairs and 1 lone pair. Lone pair–bond pair repulsion closes the angle to 107°.'],[18,'H₂O: 2 bond pairs and 2 lone pairs close the angle further to 104.5°.'],[22.5,'PCl₅: 5 bond pairs form a trigonal bipyramid with 90° axial and 120° equatorial angles.'],[27,'SF₆: 6 bond pairs at 90° to each other: octahedral.'],[31.5,'XeF₄: 4 bond pairs and 2 lone pairs. The lone pairs sit trans to each other, giving a square planar shape.']]},
+{n:'Valence bond theory',d:'Hybridisation in CH₄ and complexes',T:36,f:vbt,cap:[[0,'VBT for CH₄: carbon in its ground state, 2s² 2p², has only two unpaired electrons.'],[2.5,'Promoting one 2s electron to 2p gives four unpaired electrons.'],[5,'The 2s and three 2p orbitals mix into four equal sp³ hybrids.'],[7,'Each sp³ hybrid overlaps an H 1s orbital, giving four σ bonds in a tetrahedron.'],[9,'[Ni(CN)₄]²⁻: Ni²⁺ is 3d⁸ with two unpaired electrons.'],[12,'Strong-field CN⁻ pairs these electrons, leaving one 3d orbital empty.'],[15,'dsp² hybridisation accepts four CN⁻ lone pairs: square planar, diamagnetic, inner-orbital complex.'],[18,'[NiCl₄]²⁻: weak-field Cl⁻ leaves the 3d⁸ electrons unpaired.'],[21,'sp³ hybridisation using 4s and 4p: tetrahedral, 2 unpaired electrons, μ = 2.83 BM.'],[27,'[CoF₆]³⁻: Co³⁺ is 3d⁶ with four unpaired electrons.'],[30,'F⁻ cannot pair them, so outer 4d orbitals are used: sp³d², octahedral, μ = 4.90 BM.']]}];
+let L=0,t=0,playing=false,last=0;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function render(){if(!W)return;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,W,H);const les=LES[L];les.f(t);
+ const c=les.cap.filter(c=>c[0]<=t+.01).pop();$('#cap').textContent=c?c[1]:'';$('#seek').value=Math.round(t/les.T*1000);$('#time').textContent=fmt(t)+' / '+fmt(les.T)}
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;col();render()}
+const roC=new ResizeObserver(size);roC.observe(cv);
+function loop(ts){if(!playing)return;const dt=last?(ts-last)/1000:0;last=ts;t+=dt;if(t>=LES[L].T){t=LES[L].T;setPlay(false)}render();if(playing)requestAnimationFrame(loop)}
+function setPlay(v){playing=v;$('#play').textContent=v?'❚❚':'▶';$('#play').setAttribute('aria-label',v?'Pause':'Play');if(v){if(t>=LES[L].T)t=0;last=0;requestAnimationFrame(loop)}}
+$('#play').addEventListener('click',()=>setPlay(!playing));
+$('#seek').addEventListener('input',e=>{t=e.target.value/1000*LES[L].T;render()});
+function pick(i){L=i;t=RM?LES[i].T*.55:0;$('#chap').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j==i));render();if(!RM)setPlay(true)}
+$('#chap').innerHTML=LES.map((l,i)=>`<button data-i="${i}"><b>${l.n}</b><span>${l.d} · ${fmt(l.T)}</span></button>`).join('');
+$('#chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+L=0;t=17;$('#chap').querySelector('button').setAttribute('aria-current','true');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!RM&&!io.done){io.done=true;t=0;setPlay(true)}})},{threshold:.5});io.observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{col();render()});
+new MutationObserver(()=>{col();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>

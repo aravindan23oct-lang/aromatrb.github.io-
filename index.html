@@ -133,6 +133,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mats div{break-inside:avoid;margin-bottom:22px}
 .mats ul{margin:8px 0 0;padding-left:20px;color:var(--mut)}
 .mats li{margin:3px 0}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+@media(max-width:700px){.dl{grid-template-columns:1fr}}
+.dlcol{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.dlcol.stu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dlnote{font-size:14px;color:var(--mut)}
+.stu .dlnote{color:#d5def0}
+.file{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);text-decoration:none;min-height:44px}
+.file:hover{border-color:var(--gold)}
+.file span{font-size:14px;color:var(--mut)}
+.stu .file{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.stu .file span{color:#d5def0}
 .contact{background:var(--navy);color:#fff}
 .contact .lead{color:#d5def0}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:24px}
@@ -227,6 +238,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="band" id="materials"><div class="wrap">
 <h2>Study materials</h2>
 <p class="lead">Prepared at AROMA TRB in Tamil and English medium, and given to enrolled students.</p>
+<div class="dl">
+<div class="dlcol"><h3>Free downloads</h3><p class="dlnote">Open to everyone.</p>
+<a class="file" href="https://drive.google.com/file/d/1MK2eCC9EIjcRVEBT5UfCeg08o7zFqliE/view"><b>UG-TRB Chemistry syllabus</b><span>PDF · 160 KB</span></a>
+<a class="file" href="https://drive.google.com/file/d/12NnQaBS2Fh3ztbKtdZnriW1r2FXY4Hfo/view"><b>Thermodynamics numericals</b><span>PDF · 160 KB</span></a>
+<a class="file" href="https://drive.google.com/file/d/1g9-30DBFpI_0qwuGgbig8D8myjI7pYke/view"><b>Class 11 Chemistry worksheet</b><span>PDF · 310 KB</span></a>
+</div>
+<div class="dlcol stu"><h3>Student materials</h3><p class="dlnote">For enrolled students. Sign in with the Gmail ID you gave the centre.</p>
+<a class="file" href="https://drive.google.com/drive/folders/105Bi-3EQiCrDPZMu65FY5CXbRS-CR4X6"><b>Open student folder</b><span>Inorganic Chemistry book, UG-TRB thermodynamics, JEE worksheets and more</span></a>
+<p class="dlnote">No access? WhatsApp 97867 10501 with your name and Gmail ID.</p>
+</div>
+</div>
 <div class="mats">
 <div><h3>Notes booklets</h3><ul><li>Atomic structure and periodic classification</li><li>Chemical bonding and molecular structure</li><li>p-block, d-block and f-block elements</li><li>Gaseous state, solid state, thermodynamics</li><li>Chemical kinetics, electrochemistry, surface chemistry</li><li>Nuclear chemistry, stereochemistry, aromatic substitution</li></ul></div>
 <div><h3>MCQ workbooks</h3><ul><li>150-question workbooks with explained answer keys</li><li>Spectroscopy, group theory, quantum chemistry, phase rule</li><li>Organic transformations, named reactions, pericyclic reactions</li><li>Bilingual numerical-problem workbooks</li></ul></div>

@@ -218,10 +218,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="scroll"><table><thead><tr><th>Element</th><th class="n">Atoms</th><th class="n">Mass</th><th class="n">%</th><th style="width:30%">Share</th></tr></thead><tbody id="mtab"></tbody></table></div>
 </div>
 <div class="panel" id="quiz">
-<h2>Quick practice</h2>
-<p class="lead">Six exam-style questions. <span class="score" id="score">0 / 6</span></p>
+<h2>Practice questions</h2>
+<p class="lead">106 exam-style questions across 10 topics. Each set shows 10 at random. <span class="score" id="score"></span></p>
+<div class="chips" id="qtop" style="margin-top:12px"></div>
 <div id="qs"></div>
-<button class="btn" id="qreset" style="margin-top:14px">Try again</button>
+<button class="btn" id="qreset" style="margin-top:14px">New set of 10</button>
 </div>
 </div></section>
 
@@ -242,7 +243,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="dlcol"><h3>Free downloads</h3><p class="dlnote">Open to everyone.</p>
 <a class="file" href="https://drive.google.com/file/d/1MK2eCC9EIjcRVEBT5UfCeg08o7zFqliE/view"><b>UG-TRB Chemistry syllabus</b><span>PDF · 160 KB</span></a>
 <a class="file" href="https://drive.google.com/file/d/12NnQaBS2Fh3ztbKtdZnriW1r2FXY4Hfo/view"><b>Thermodynamics numericals</b><span>PDF · 160 KB</span></a>
-<a class="file" href="https://drive.google.com/file/d/1g9-30DBFpI_0qwuGgbig8D8myjI7pYke/view"><b>Class 11 Chemistry worksheet</b><span>PDF · 310 KB</span></a>
 </div>
 <div class="dlcol stu"><h3>Student materials</h3><p class="dlnote">For enrolled students. Sign in with the Gmail ID you gave the centre.</p>
 <a class="file" href="https://drive.google.com/drive/folders/105Bi-3EQiCrDPZMu65FY5CXbRS-CR4X6"><b>Open student folder</b><span>Inorganic Chemistry book, UG-TRB thermodynamics, JEE worksheets and more</span></a>
@@ -338,18 +338,123 @@ $('#pre').innerHTML=['H2SO4','KMnO4','K4[Fe(CN)6]','C6H12O6','Ca3(PO4)2','CuSO4�
 $('#pre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){$('#f').value=b.textContent;calc()}});
 calc();
 /* ---------- quiz ---------- */
-const QZ=[['Hybridisation of Xe in XeF₄ is',['sp³','sp³d','sp³d²','dsp²'],2,'Xe has 4 bond pairs and 2 lone pairs: 6 electron domains, sp³d², square planar shape.'],
-['Highest first ionisation energy among these:',['B','C','N','O'],2,'N has a stable half-filled 2p³ subshell, so its IE (1402 kJ mol⁻¹) exceeds that of O (1314).'],
-['Spin-only magnetic moment of high-spin [Fe(H₂O)₆]²⁺ is',['2.83 BM','3.87 BM','4.90 BM','5.92 BM'],2,'Fe²⁺ is d⁶ with 4 unpaired electrons in a weak field: μ = √(4×6) = 4.90 BM.'],
-['Number of stereoisomers of 2,3-dibromobutane',['2','3','4','6'],1,'Two chiral centres with identical substituents give (R,R), (S,S) and one meso form.'],
-['Units of the rate constant for a second-order reaction',['s⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','L² mol⁻² s⁻¹'],2,'k has units (mol L⁻¹)¹⁻ⁿ s⁻¹; for n = 2 this is L mol⁻¹ s⁻¹.'],
-['Point group of NH₃',['C₂ᵥ','C₃ᵥ','D₃ₕ','Td'],1,'One C₃ axis and three vertical mirror planes, no horizontal plane: C₃ᵥ.']];
-let ans={};
-function drawQ(){$('#qs').innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>{let c='';if(i in ans){if(j==q[2])c='ok';else if(j==ans[i])c='no'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${i in ans?'disabled':''}>${o}</button>`}).join('')}</div>${i in ans?`<p class="why">${q[3]}</p>`:''}</div>`).join('');
- $('#score').textContent=`${Object.keys(ans).filter(i=>ans[i]==QZ[i][2]).length} / ${QZ.length}`}
+const QT=['Atomic structure','Chemical bonding','Coordination','p, d, f block','Organic & stereo','Mechanisms','Thermodynamics','Kinetics','Electrochemistry','States of matter'];
+const QZ=[
+[0,'Maximum number of electrons in the shell n = 3',['2','8','18','32'],2,'Capacity of a shell is 2n² = 2 × 9 = 18.'],
+[0,'The orbital with n = 3 and l = 2 is',['3p','3d','3s','4d'],1,'l = 2 is a d orbital, so n = 3, l = 2 is 3d.'],
+[0,'Element with the most negative electron gain enthalpy',['F','Cl','Br','O'],1,'Cl. F is small, so incoming electrons feel strong repulsion in its compact 2p shell.'],
+[0,'Number of radial nodes in a 3p orbital',['0','1','2','3'],1,'Radial nodes = n − l − 1 = 3 − 1 − 1 = 1.'],
+[0,'de Broglie wavelength of a particle is',['h/mv','mv/h','hν/m','m/hν'],0,'λ = h/p = h/mv.'],
+[0,'Which ion is isoelectronic with Ne?',['K⁺','Na⁺','Cl⁻','Ca²⁺'],1,'Na⁺ has 10 electrons, like Ne. The others have 18.'],
+[0,'Largest ionic radius among these isoelectronic ions',['O²⁻','F⁻','Na⁺','Mg²⁺'],0,'Same 10 electrons; O²⁻ has the fewest protons (8), so the weakest pull.'],
+[0,'Pair with nearly identical atomic radii due to lanthanide contraction',['Ti–Zr','Sc–Y','Zr–Hf','Cr–Mo'],2,'The 4f filling before Hf cancels the expected size increase, so Zr ≈ Hf.'],
+[0,'Element with the highest first ionisation energy',['H','Li','Ne','He'],3,'He (2372 kJ mol⁻¹) is the highest of all elements; Ne is 2081.'],
+[0,'Radius of the first Bohr orbit of hydrogen',['52.9 pm','105.8 pm','211.6 pm','26.5 pm'],0,'a₀ = 52.9 pm; rₙ = 52.9 n²/Z pm.'],
+[0,'Ground-state configuration of Cu (Z = 29)',['[Ar] 3d⁹ 4s²','[Ar] 3d¹⁰ 4s²','[Ar] 3d¹⁰ 4s¹','[Ar] 3d⁸ 4s²'],2,'A filled 3d¹⁰ subshell is extra stable, so one 4s electron moves to 3d.'],
+[0,'Most electronegative element on the Pauling scale',['O','Cl','F','N'],2,'F has electronegativity 3.98, the highest of all elements.'],
+[1,'Shape of SF₄',['Tetrahedral','Square planar','See-saw','Trigonal pyramidal'],2,'4 bond pairs + 1 lone pair (sp³d); the lone pair sits equatorial, giving a see-saw.'],
+[1,'Bond order of O₂',['1','2','2.5','3'],1,'(10 bonding − 6 antibonding)/2 = 2.'],
+[1,'Which molecule is paramagnetic?',['O₂','N₂','F₂','CO'],0,'O₂ has two unpaired electrons in the π*2p orbitals.'],
+[1,'Hybridisation of carbon in CO₂',['sp','sp²','sp³','sp³d'],0,'Two σ bonds and no lone pairs on C: sp, linear.'],
+[1,'H–O–H bond angle in water',['109.5°','104.5°','107°','120°'],1,'Two lone pairs compress the tetrahedral angle to 104.5°.'],
+[1,'Shape of ClF₃',['Trigonal planar','Trigonal pyramidal','See-saw','T-shaped'],3,'3 bond pairs + 2 lone pairs (sp³d); both lone pairs equatorial: T-shaped.'],
+[1,'Which molecule has zero dipole moment?',['NH₃','H₂O','BF₃','CHCl₃'],2,'BF₃ is trigonal planar, so the three B–F dipoles cancel.'],
+[1,'Highest lattice energy',['MgO','NaCl','KCl','CsI'],0,'MgO has doubly charged, small ions.'],
+[1,'By Fajans’ rules, the most covalent chloride is',['NaCl','MgCl₂','AlCl₃','KCl'],2,'Al³⁺ is small and highly charged, so it polarises Cl⁻ the most.'],
+[1,'Bond order of NO⁺',['2','2.5','1.5','3'],3,'NO⁺ has 14 electrons, isoelectronic with N₂: bond order 3.'],
+[1,'Hybridisation of Xe in XeF₂',['sp³','sp³d','sp³d²','sp²'],1,'2 bond pairs + 3 lone pairs = 5 domains: sp³d, linear.'],
+[1,'Strongest single hydrogen bond',['H–F···H','O–H···O','N–H···N','Cl–H···Cl'],0,'F is the most electronegative, so F–H···F bonds are the strongest.'],
+[2,'IUPAC name of K₄[Fe(CN)₆]',['Potassium hexacyanidoferrate(III)','Potassium hexacyanidoferrate(II)','Potassium hexacyanidoiron(II)','Potassium hexacyanoiron(III)'],1,'4 K⁺ balance −4; 6 CN⁻ give −6, so Fe is +2. Anionic complex: “ferrate”.'],
+[2,'EAN of Fe in [Fe(CN)₆]⁴⁻',['34','35','36','38'],2,'Fe²⁺ has 24 electrons + 6 × 2 donated = 36 (Kr).'],
+[2,'CFSE of a d³ ion in an octahedral field',['−1.2 Δo','−0.4 Δo','−0.8 Δo','−1.6 Δo'],0,'t₂g³: 3 × (−0.4 Δo) = −1.2 Δo.'],
+[2,'Strongest field ligand',['F⁻','H₂O','NH₃','CO'],3,'CO is a strong π-acceptor, at the top of the spectrochemical series.'],
+[2,'Number of geometrical isomers of [Co(NH₃)₄Cl₂]⁺',['1','2','3','4'],1,'MA₄B₂ octahedral: cis and trans.'],
+[2,'Geometry of [Ni(CO)₄]',['Tetrahedral','Square planar','Octahedral','Trigonal bipyramidal'],0,'Ni(0) is sp³ hybridised: tetrahedral and diamagnetic.'],
+[2,'Spin-only magnetic moment of [Mn(H₂O)₆]²⁺',['1.73 BM','3.87 BM','4.90 BM','5.92 BM'],3,'High-spin d⁵ has 5 unpaired electrons: √(5×7) = 5.92 BM.'],
+[2,'Which complex shows optical isomerism?',['[Co(NH₃)₆]³⁺','trans-[Co(en)₂Cl₂]⁺','[Co(en)₃]³⁺','[PtCl₄]²⁻'],2,'[M(AA)₃] has no mirror plane, so Δ and Λ forms exist.'],
+[2,'Hybridisation of Fe in [Fe(CN)₆]³⁻',['sp³d²','d²sp³','dsp²','sp³'],1,'Strong-field CN⁻ pairs the d electrons: inner-orbital d²sp³.'],
+[2,'[Co(NH₃)₅Br]SO₄ and [Co(NH₃)₅SO₄]Br are',['Ionisation isomers','Linkage isomers','Hydrate isomers','Coordination isomers'],0,'They exchange the ion inside and outside the coordination sphere.'],
+[2,'An ambidentate ligand is',['NH₃','en','NO₂⁻','Cl⁻'],2,'NO₂⁻ can bind through N (nitro) or O (nitrito).'],
+[2,'Coordination number of Fe in [Fe(C₂O₄)₃]³⁻',['3','4','5','6'],3,'Oxalate is bidentate: 3 × 2 = 6.'],
+[3,'For which element is the +2 state more stable than +4?',['C','Si','Pb','Ge'],2,'Inert pair effect: the 6s² pair of Pb resists bonding.'],
+[3,'Diborane (B₂H₆) contains',['Four 3c–2e bonds','Two 3c–2e B–H–B bonds','A B–B double bond','Six 2c–2e B–H bonds'],1,'Four terminal 2c–2e B–H bonds and two bridging 3c–2e banana bonds.'],
+[3,'Which oxide is amphoteric?',['Al₂O₃','Na₂O','SO₃','CaO'],0,'Al₂O₃ dissolves in both acids and bases.'],
+[3,'Noble gas forming the largest number of compounds',['He','Ne','Ar','Xe'],3,'Xe has the lowest ionisation energy among these noble gases.'],
+[3,'Most common oxidation state of lanthanides',['+2','+3','+4','+5'],1,'Loss of two 6s and one 4f/5d electron gives the stable +3 state.'],
+[3,'The deep purple colour of KMnO₄ is due to',['d–d transitions','A free radical','Charge transfer (O → Mn)','Unpaired electrons on Mn'],2,'Mn(VII) is d⁰; the colour is ligand-to-metal charge transfer.'],
+[3,'Zn, Cd and Hg are not typical transition elements because',['They have filled d¹⁰ in ground and common oxidation states','They are liquids','They have no d electrons','They form no complexes'],0,'A transition element has an incomplete d subshell in the atom or a common ion.'],
+[3,'3d element showing the highest oxidation state',['Fe','Cr','Mn','Co'],2,'Mn reaches +7 (e.g. MnO₄⁻).'],
+[3,'Hybridisation of P in PCl₅ (gas)',['sp³d','sp³','sp³d²','dsp²'],0,'5 bond pairs: sp³d, trigonal bipyramidal.'],
+[3,'Monobasic oxoacid of phosphorus',['H₃PO₄','H₃PO₂','H₃PO₃','H₄P₂O₇'],1,'Hypophosphorous acid has only one P–OH group; two H are bonded to P.'],
+[4,'IUPAC name of (CH₃)₂CHCH₂OH',['2-Methylpropan-1-ol','2-Methylpropan-2-ol','Butan-1-ol','Isobutan-2-ol'],0,'Longest chain with the OH: propanol, OH on C1, methyl on C2.'],
+[4,'Number of stereoisomers of 2-bromo-3-chlorobutane',['2','3','4','8'],2,'Two different chiral centres: 2² = 4 (no meso form).'],
+[4,'meso-Tartaric acid is optically inactive because of',['Racemisation','An internal plane of symmetry','No chiral carbon','External compensation'],1,'The two halves cancel each other within the molecule.'],
+[4,'Most stable carbocation',['CH₃⁺','CH₃CH₂⁺','(CH₃)₂CH⁺','(CH₃)₃C⁺'],3,'Tertiary cation: most hyperconjugation and +I stabilisation.'],
+[4,'Which species is aromatic?',['Cyclopentadienyl cation','Cyclooctatetraene','Cyclopentadienyl anion','Cycloheptatriene'],2,'Planar, cyclic, conjugated with 6 π electrons (4n + 2, n = 1).'],
+[4,'Highest CIP priority',['–OH','–NH₂','–COOH','–CH₃'],0,'Priority goes by atomic number of the first atom: O > N > C.'],
+[4,'Which compound shows geometrical isomerism?',['But-1-ene','But-2-ene','2-Methylpropene','Propene'],1,'Each doubly bonded carbon of but-2-ene carries two different groups.'],
+[4,'Hybridisation of carbon in CH₃⁻',['sp','sp²','sp³','dsp²'],2,'Three bonds and one lone pair: sp³, pyramidal.'],
+[4,'Mild reagent that reduces aldehydes and ketones but not esters',['LiAlH₄','KMnO₄','NaBH₄','K₂Cr₂O₇'],2,'NaBH₄ is a milder hydride donor than LiAlH₄.'],
+[4,'Number of π electrons in naphthalene',['6','8','12','10'],3,'Five C=C double bonds: 10 π electrons (4n + 2, n = 2).'],
+[4,'Most acidic compound',['Phenol','p-Nitrophenol','p-Cresol','Ethanol'],1,'The –NO₂ group stabilises the phenoxide ion by –R and –I effects.'],
+[4,'Ozonolysis of but-2-ene gives',['Two molecules of ethanal','Methanal + propanal','Two molecules of propanone','Butanal'],0,'The C=C splits in the middle: 2 CH₃CHO.'],
+[4,'Number of α-hydrogens for hyperconjugation in (CH₃)₂CH⁺',['2','3','6','9'],2,'Two CH₃ groups: 6 α-H atoms.'],
+[4,'Enantiomers differ in',['Boiling point','Density','Solubility in water','Direction of rotating plane-polarised light'],3,'All physical properties are identical except the sign of optical rotation.'],
+[5,'An SN2 reaction at a chiral carbon gives',['Inversion of configuration','Retention','Racemisation','No change'],0,'Back-side attack causes Walden inversion.'],
+[5,'Rate law of an SN1 reaction',['Rate = k[RX][Nu⁻]','Rate = k[RX]','Rate = k[Nu⁻]','Rate = k[RX]²'],1,'The slow step is ionisation of RX alone.'],
+[5,'Fastest SN2 reaction',['CH₃Br','(CH₃)₃CBr','(CH₃)₂CHBr','CH₃CH₂Br'],0,'Least steric hindrance at the carbon being attacked.'],
+[5,'E2 elimination requires the H and leaving group to be',['Syn-periplanar','Gauche','Anti-periplanar','Eclipsed only'],2,'Anti-periplanar alignment allows the orbitals to overlap in the transition state.'],
+[5,'Electrophile in nitration of benzene',['NO₂⁻','NO₂⁺','NO⁺','NO₃⁻'],1,'HNO₃ + 2H₂SO₄ gives the nitronium ion NO₂⁺.'],
+[5,'An –OH group on a benzene ring is',['Activating, ortho/para directing','Deactivating, meta directing','Deactivating, ortho/para directing','Activating, meta directing'],0,'Its +R effect pushes electron density into the ring.'],
+[5,'Catalyst for Friedel–Crafts alkylation',['Conc. H₂SO₄','Pd/C','Anhydrous AlCl₃','NaOH'],2,'The Lewis acid AlCl₃ generates the carbocation electrophile.'],
+[5,'Which compound undergoes the Cannizzaro reaction?',['CH₃CHO','CH₃COCH₃','CH₃CH₂CHO','HCHO'],3,'Aldehydes with no α-hydrogen undergo the Cannizzaro reaction.'],
+[5,'Addition of HBr to propene (no peroxide) gives mainly',['1-Bromopropane','2-Bromopropane','1,2-Dibromopropane','Propan-2-ol'],1,'Markovnikov addition through the more stable secondary carbocation.'],
+[5,'The peroxide (Kharasch) effect is shown only by',['HBr','HCl','HI','HF'],0,'Only for HBr are both radical chain steps exothermic.'],
+[6,'For a spontaneous process in an isolated system',['ΔS > 0','ΔS < 0','ΔS = 0','ΔH > 0'],0,'Second law: the entropy of an isolated system increases.'],
+[6,'A reaction is spontaneous at all temperatures when',['ΔH > 0, ΔS > 0','ΔH > 0, ΔS < 0','ΔH < 0, ΔS > 0','ΔH < 0, ΔS < 0'],2,'ΔG = ΔH − TΔS is then negative at every T.'],
+[6,'For one mole of an ideal gas, Cp − Cv equals',['0','R','R/2','2R'],1,'Mayer’s relation: Cp − Cv = R.'],
+[6,'Work done in a reversible isothermal expansion of an ideal gas',['−PΔV','nCvΔT','zero','−nRT ln(V₂/V₁)'],3,'w = −∫P dV with P = nRT/V.'],
+[6,'Which is an intensive property?',['Temperature','Volume','Enthalpy','Mass'],0,'Intensive properties do not depend on the amount of matter.'],
+[6,'Entropy of a perfect crystal at 0 K is zero. This is the',['First law','Third law','Zeroth law','Second law'],1,'Third law of thermodynamics.'],
+[6,'Efficiency of a Carnot engine working between 500 K and 300 K',['60%','20%','40%','50%'],2,'η = 1 − 300/500 = 0.40.'],
+[6,'Which is a state function?',['Heat (q)','Work (w)','Both q and w','Enthalpy (H)'],3,'H depends only on the state, not on the path.'],
+[7,'Half-life of a first-order reaction',['0.693/k','1/k[A]₀','[A]₀/2k','k/0.693'],0,'t½ = ln 2/k, independent of [A]₀.'],
+[7,'Units of the rate constant of a zero-order reaction',['s⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','L² mol⁻² s⁻¹'],1,'Rate = k, so k has the units of rate.'],
+[7,'Arrhenius equation',['k = A e^(Ea/RT)','k = Ea e^(−A/RT)','k = A e^(−Ea/RT)','k = A − Ea/RT'],2,'k rises exponentially as T rises.'],
+[7,'For a zero-order reaction, t½ is',['Independent of [A]₀','Proportional to 1/[A]₀','Proportional to [A]₀²','Proportional to [A]₀'],3,'t½ = [A]₀/2k.'],
+[7,'A first-order reaction is 75% complete in 60 min. Its half-life is',['15 min','30 min','45 min','60 min'],1,'75% complete is two half-lives, so t½ = 30 min.'],
+[7,'A catalyst',['Lowers the activation energy without changing ΔH','Changes ΔH','Shifts the equilibrium','Raises the activation energy'],0,'It provides an alternative path; ΔH and K stay the same.'],
+[7,'Molecularity of a reaction cannot be',['1','2','Fractional','3'],2,'Molecularity counts molecules in an elementary step: always a whole number.'],
+[7,'Example of a pseudo-first-order reaction',['Decomposition of N₂O₅','Acid hydrolysis of ethyl acetate','Radioactive decay','2HI → H₂ + I₂'],1,'Water is in large excess, so its concentration stays nearly constant.'],
+[8,'Standard electrode potential of the SHE',['0.00 V','0.059 V','1.00 V','−0.76 V'],0,'Defined as zero at all temperatures.'],
+[8,'Slope of the Nernst equation at 298 K (log₁₀ form)',['0.0257/n V','0.0591 n V','0.0591/n V','2.303/n V'],2,'2.303RT/F = 0.0591 V at 298 K.'],
+[8,'Value of the Faraday constant',['9648 C mol⁻¹','96485 C mol⁻¹','6.022 × 10²³ C mol⁻¹','1.602 × 10⁻¹⁹ C'],1,'F = Nₐ × e ≈ 96485 C per mole of electrons.'],
+[8,'Kohlrausch’s law is used to find',['EMF of a cell','pH of a buffer','Transport number only','Λ°m of a weak electrolyte'],3,'Λ°m(CH₃COOH) = λ°(H⁺) + λ°(CH₃COO⁻).'],
+[8,'Relation between ΔG° and E°cell',['ΔG° = −nFE°cell','ΔG° = nFE°cell','ΔG° = −E°cell/nF','ΔG° = −RT/nF'],0,'A positive E°cell gives a negative ΔG°: spontaneous.'],
+[8,'On dilution, molar conductivity of a solution',['Decreases','Stays the same','Increases','First rises then falls'],2,'Ions move more freely (and weak electrolytes ionise more), so Λm rises, even though κ falls.'],
+[8,'Mass deposited at an electrode is proportional to the charge passed. This is',['Ohm’s law','Faraday’s first law','Faraday’s second law','Kohlrausch’s law'],1,'m = Z × Q.'],
+[9,'Which is a colligative property?',['Vapour pressure','Boiling point','Density','Osmotic pressure'],3,'It depends only on the number of solute particles.'],
+[9,'van ’t Hoff factor of K₂SO₄ (complete dissociation)',['1','2','3','4'],2,'K₂SO₄ → 2K⁺ + SO₄²⁻: 3 ions.'],
+[9,'Coordination number of Na⁺ in the NaCl crystal',['4','6','8','12'],1,'Rock-salt structure: octahedral 6:6 coordination.'],
+[9,'Packing efficiency of fcc (ccp)',['74%','68%','52%','34%'],0,'4 atoms per cell, a = 2√2 r: 74%.'],
+[9,'The van der Waals constant “a” corrects for',['Volume of molecules','Intermolecular attraction','Molar mass','Temperature'],1,'b corrects for molecular volume; a for attraction.'],
+[9,'Ratio u_rms : u_avg : u_mp for a gas',['1 : 1.128 : 1.224','1.128 : 1 : 1.224','1 : 1 : 1','1.224 : 1.128 : 1'],3,'√3 : √(8/π) : √2 = 1.224 : 1.128 : 1.'],
+[9,'Frenkel defect is shown by',['NaCl','KCl','AgCl','CsCl'],2,'The small Ag⁺ ion moves into an interstitial site.'],
+[1,'Hybridisation of Xe in XeF₄',['sp³','sp³d','sp³d²','dsp²'],2,'4 bond pairs + 2 lone pairs = 6 domains: sp³d², square planar.'],
+[0,'Highest first ionisation energy among these',['B','C','N','O'],2,'N has a stable half-filled 2p³ subshell, so its IE (1402) exceeds O (1314).'],
+[2,'Spin-only magnetic moment of high-spin [Fe(H₂O)₆]²⁺',['2.83 BM','3.87 BM','4.90 BM','5.92 BM'],2,'d⁶ high spin has 4 unpaired electrons: √(4×6) = 4.90 BM.'],
+[4,'Number of stereoisomers of 2,3-dibromobutane',['2','3','4','6'],1,'Two identical chiral centres: (R,R), (S,S) and one meso form.'],
+[7,'Units of the rate constant for a second-order reaction',['s⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','L² mol⁻² s⁻¹'],2,'k has units (mol L⁻¹)¹⁻ⁿ s⁻¹; n = 2 gives L mol⁻¹ s⁻¹.'],
+[1,'Point group of NH₃',['C₂ᵥ','C₃ᵥ','D₃ₕ','Td'],1,'One C₃ axis and three vertical mirror planes, no σh: C₃ᵥ.']];
+let qtop=-1,qset=[],ans={};
+function newSet(){const pool=QZ.map((q,i)=>i).filter(i=>qtop<0||QZ[i][0]===qtop);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}qset=pool.slice(0,10);ans={};drawQ()}
+function drawQ(){$('#qs').innerHTML=qset.map((qi,i)=>{const q=QZ[qi];return`<div class="q"><p>${i+1}. ${q[1]} <span style="font-weight:400;color:var(--mut);font-size:14px">· ${QT[q[0]]}</span></p><div class="opts">${q[2].map((o,j)=>{let c='';if(i in ans){if(j==q[3])c='ok';else if(j==ans[i])c='no'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${i in ans?'disabled':''}>${o}</button>`}).join('')}</div>${i in ans?`<p class="why">${q[4]}</p>`:''}</div>`}).join('');
+ const done=Object.keys(ans).length,ok=Object.keys(ans).filter(i=>ans[i]==QZ[qset[i]][3]).length;$('#score').textContent=`Score ${ok} / ${qset.length}${done<qset.length?` · ${qset.length-done} left`:''}`}
+$('#qtop').innerHTML=`<button class="chip" data-t="-1" aria-pressed="true">All topics (${QZ.length})</button>`+QT.map((t,i)=>`<button class="chip" data-t="${i}" aria-pressed="false">${t} (${QZ.filter(q=>q[0]===i).length})</button>`).join('');
+$('#qtop').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;qtop=+b.dataset.t;$('#qtop').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));newSet()});
 $('#qs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.dataset.q in ans)return;ans[b.dataset.q]=+b.dataset.o;drawQ()});
-$('#qreset').addEventListener('click',()=>{ans={};drawQ()});
-drawQ();
+$('#qreset').addEventListener('click',newSet);
+newSet();
 /* ---------- courses ---------- */
 const CR=[['PG-TRB Chemistry','Post Graduate Assistant','Inorganic, organic, physical and analytical chemistry unit by unit, with bilingual model papers and full-length tests.'],
 ['UG-TRB Chemistry','Graduate Assistant','Concept classes, topic-wise MCQ practice and a part-test series in the OMR pattern.'],

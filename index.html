@@ -167,6 +167,68 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:600px){nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%}nav .links a{flex:none}}
 @media(prefers-reduced-motion:reduce){.bohr .orb{animation:none}.el{transition:none}html{scroll-behavior:auto}}
 </style>
+<style id="theme2">
+/* Visual refresh: deeper hero with molecular pattern, soft cards and shadows, gold accents */
+:root{--soft:light-dark(#f4f7fd,#0f1a2e);--sh:0 1px 2px rgba(16,32,64,.06),0 10px 28px rgba(16,32,64,.09);--sh2:0 18px 44px rgba(16,32,64,.18)}
+nav{background:rgba(19,38,74,.88);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(243,210,122,.4)}
+.logo i{background:linear-gradient(135deg,#f6dc8e,#B8860B);color:#16294f;box-shadow:0 4px 14px rgba(184,134,11,.45)}
+nav .links a{opacity:.88;transition:background .15s,opacity .15s}
+nav .links a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.hero{background:radial-gradient(1100px 520px at 88% 12%,rgba(243,210,122,.20),transparent 60%),radial-gradient(900px 600px at 6% 115%,rgba(86,140,255,.25),transparent 60%),linear-gradient(160deg,#102243 0%,#1F3864 55%,#27497f 100%);padding-block:clamp(48px,7vw,104px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z M28 98V66' fill='none' stroke='%23ffffff' stroke-width='1.1'/%3E%3C/svg%3E");opacity:.07;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(38px,5.4vw,62px);letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(90deg,#f3d27a,#fff0c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:#dbe4f5}
+.exams b{background:rgba(255,255,255,.08);border-color:rgba(243,210,122,.35);backdrop-filter:blur(6px)}
+.btn{transition:transform .15s,box-shadow .15s,background .15s;border-radius:12px}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,#dcaa25,#B8860B);border:0;box-shadow:0 10px 24px rgba(184,134,11,.38)}
+.hero .btn:not(.gold){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.45)}
+.flask{filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,#B8860B,#f3d27a);margin-top:14px}
+.lead{font-size:17px}
+#table{background:var(--bg)}
+#table .scroll{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+.ptools input{border-radius:12px;box-shadow:var(--sh);border-color:transparent}
+.chip{transition:transform .12s}
+.chip:hover{transform:translateY(-1px)}
+.el{border-radius:10px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06);transition:transform .14s,box-shadow .14s}
+.el:hover{box-shadow:0 12px 26px rgba(16,32,64,.25)}
+.big{box-shadow:var(--sh);border-radius:14px}
+.lab{background:linear-gradient(180deg,var(--soft),var(--bg))}
+.screen{border:0;border-radius:22px;box-shadow:var(--sh2)}
+.ctrl{background:linear-gradient(90deg,#16294f,#1F3864)}
+.ctrl button{box-shadow:0 6px 16px rgba(184,134,11,.45)}
+.chap button{border:1px solid transparent;box-shadow:var(--sh);border-radius:16px;transition:transform .15s,box-shadow .15s}
+.chap button:hover{transform:translateX(3px)}
+#tools{background:var(--soft)}
+.panel{border:0;border-radius:22px;box-shadow:var(--sh)}
+.mm input{border-radius:12px}
+.res{background:linear-gradient(90deg,#1F3864,#3a66ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.opts button{border-radius:12px;transition:border-color .12s,transform .12s}
+.opts button:not([disabled]):hover{border-color:#B8860B;transform:translateY(-1px)}
+#courses{background:var(--bg)!important}
+.course{background:var(--soft);border:0;border-radius:20px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.course:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.course h3{font-size:20px}
+.mode{background:linear-gradient(150deg,#1F3864,#2c5291);border-radius:20px;box-shadow:var(--sh2)}
+#materials{background:var(--soft)}
+.mats div{background:var(--bg);padding:20px 22px;border-radius:18px;box-shadow:var(--sh)}
+.dlcol{border:0;border-radius:20px;box-shadow:var(--sh);background:var(--bg)}
+.dlcol.stu{background:linear-gradient(150deg,#1F3864,#2c5291)}
+.file{border-radius:12px;transition:transform .12s,border-color .12s}
+.file:hover{transform:translateY(-2px)}
+.contact{background:radial-gradient(800px 420px at 92% 0%,rgba(243,210,122,.16),transparent 60%),linear-gradient(160deg,#102243,#1F3864)}
+.contact h2::after{background:linear-gradient(90deg,#f3d27a,#fff0c4)}
+form{background:rgba(255,255,255,.06);padding:24px;border-radius:22px;border:1px solid rgba(255,255,255,.14)}
+footer{background:#0c1a33}
+[hidden]{display:none!important}
+#tools .two{align-items:start}
+.dl{align-items:start}
+@media(prefers-reduced-motion:reduce){.btn,.el,.chip,.chap button,.course,.file,.opts button{transition:none}.btn:hover,.course:hover,.file:hover,.chap button:hover{transform:none}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">

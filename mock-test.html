@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Chemistry Mock Test | AROMA TRB</title>
+<meta name="description" content="Free online chemistry mock tests by AROMA TRB, Dharmapuri: TNPSC CTS Chemistry Unit 2 (Tamil medium) and mixed TRB/NET/NEET chemistry, with timer, OMR sheet, instant score and explanations.">
+<link rel="canonical" href="https://www.aromatrb.in/mock-test.html">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Mock test hall: navy exam header, question card, OMR palette */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1322);--soft:light-dark(#f4f7fd,#0f1a2e);--ink:light-dark(#141a26,#e9edf5);--mut:light-dark(#566079,#a3aec4);--line:light-dark(#d9dfeb,#26344f);--navy:#1F3864;--gold:#B8860B;--ok:#1e8449;--no:#b03a2e;--sh:0 1px 2px rgba(16,32,64,.06),0 10px 28px rgba(16,32,64,.09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Tamil",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,"Noto Sans Tamil",sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e0b44a;outline-offset:2px}
+header{background:linear-gradient(160deg,#102243,#1F3864);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(243,210,122,.4)}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#f6dc8e,#B8860B);color:#16294f;font-style:normal}
+.timer{font:700 20px Sora,sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:6px 14px;border-radius:10px;white-space:nowrap}
+.timer.low{background:#b03a2e}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,#dcaa25,#B8860B);border:0;color:#fff;box-shadow:0 8px 20px rgba(184,134,11,.35)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.intro h1{font-size:clamp(30px,4vw,44px)}
+.intro p{color:var(--mut);max-width:65ch;margin:10px 0 0}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:26px}
+.tcard{background:var(--bg);border-radius:20px;padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+.tcard em{font-style:normal;font-size:13px;font-weight:700;color:#9a6f07}
+.tcard ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.name{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.name input{min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:860px){.exam{grid-template-columns:1fr}}
+.qcard{background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--sh)}
+.qno{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qtext{font-size:19px;font-weight:600;margin:10px 0 18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;min-height:48px}
+.opt b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:light-dark(#eef3fc,#16264a)}
+.opt[aria-pressed=true] b{background:var(--navy);border-color:var(--navy);color:#fff}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav2 .sp{flex:1}
+.omr{background:var(--bg);border-radius:20px;padding:18px;box-shadow:var(--sh);position:sticky;top:84px}
+.omr h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.grid button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.grid button.a{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.m{box-shadow:inset 0 0 0 2px #B8860B}
+.grid button.cur{outline:2px solid #B8860B;outline-offset:1px}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.key .ka::before{background:var(--navy);border-color:var(--navy)}
+.key .km::before{box-shadow:inset 0 0 0 2px #B8860B}
+.result{background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:var(--sh)}
+.score{font:800 clamp(44px,8vw,72px) Sora,sans-serif;color:var(--navy);line-height:1}
+:root[data-theme=dark] .score{color:#f3d27a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#f3d27a}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.stats div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font:700 24px Sora,sans-serif}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+.rv p{margin:0}
+.rv .q{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:6px}
+.tag.ok{background:#d6f0de;color:#14532d}.tag.no{background:#f7d9d5;color:#7f1d1d}.tag.na{background:var(--soft);color:var(--mut)}
+.why{color:var(--mut);font-size:15px;margin-top:4px!important}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.filters button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html"><i>Ar</i>AROMA TRB</a><span class="timer" id="timer" hidden>45:00</span><a class="btn" href="index.html" style="min-height:38px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Home</a></header>
+
+<main class="wrap">
+<section id="pick" class="intro">
+<h1>Free chemistry mock tests</h1>
+<p>Timed, exam-style tests with an OMR answer sheet. Your score and the explanation for every question appear as soon as you submit. No sign-up needed.</p>
+<div class="name"><label for="nm" style="font-weight:600">Your name (optional)</label><input id="nm" autocomplete="name" placeholder="Name"></div>
+<div class="tests" id="tests"></div>
+</section>
+
+<section id="exam" hidden>
+<div class="exam">
+<div class="qcard">
+<div class="qno"><span id="qpos"></span><span id="ttl"></span></div>
+<p class="qtext" id="qtext"></p>
+<div id="opts"></div>
+<div class="nav2"><button class="btn" id="prev">← Previous</button><button class="btn" id="mark">Mark for review</button><button class="btn" id="clr">Clear</button><span class="sp"></span><button class="btn navy" id="next">Next →</button></div>
+</div>
+<aside class="omr">
+<h3>OMR answer sheet</h3>
+<div class="grid" id="grid"></div>
+<div class="key"><span class="ka">Answered</span><span class="km">Marked</span><span>Not answered</span></div>
+<p id="cnt" style="font-size:14px;color:var(--mut);margin:10px 0"></p>
+<button class="btn gold" id="submit" style="width:100%">Submit test</button>
+</aside>
+</div>
+</section>
+
+<section id="res" hidden>
+<div class="result">
+<p id="rname" style="color:var(--mut);margin:0 0 6px"></p>
+<div class="score" id="sc"></div>
+<div class="stats" id="stats"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="again">Try another test</button><a class="btn" href="https://wa.me/919786710501">Join AROMA TRB on WhatsApp</a></div>
+<h2 style="font-size:24px;margin-top:28px">Answer review</h2>
+<div class="filters" id="flt"><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">Wrong</button><button data-f="na" aria-pressed="false">Not answered</button><button data-f="ok" aria-pressed="false">Correct</button></div>
+<div id="review"></div>
+</div>
+</section>
+</main>
+<footer>AROMA TRB Chemistry Coaching Centre, Dharmapuri · Director M. Aravindan · 97867 10501</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const U2=[
+['2N₂O₅ → 4NO₂ + O₂ வினையில் NO₂ உருவாகும் வேகத்துக்கும் N₂O₅ மறையும் வேகத்துக்கும் தொடர்பு',['d[NO₂]/dt = −½ d[N₂O₅]/dt','d[NO₂]/dt = −4 d[N₂O₅]/dt','d[NO₂]/dt = −2 d[N₂O₅]/dt','d[NO₂]/dt = d[N₂O₅]/dt'],2,'வேகம் = −½ d[N₂O₅]/dt = ¼ d[NO₂]/dt.'],
+['இரண்டாம் வகை வினையின் வேக மாறிலியின் அலகு',['mol⁻¹ L s⁻¹','s⁻¹','mol L⁻¹ s⁻¹','mol⁻² L² s⁻¹'],0,'(செறிவு)¹⁻ⁿ நேரம்⁻¹; n = 2.'],
+['வினையின் மூலக்கூறு எண்',['அடிப்படைப் படிக்கு எப்போதும் முழு எண்','பூஜ்ஜியமாகலாம்','பின்னமாகலாம்','சோதனையால் மட்டும்'],0,'அடிப்படைப் படியில் மோதும் துகள்களின் எண்ணிக்கை.'],
+['வினையின் வகை',['எப்போதும் மூலக்கூறு எண்ணுக்குச் சமம்','பூஜ்ஜியமாகாது','விகிதக் குணகங்களின் கூடுதல்','சோதனையால் தீர்மானிக்கப்படும்; பின்னமாகலாம்'],3,'வகை சோதனை அடிப்படையிலானது.'],
+['பூஜ்ஜிய வகை வினையின் அரை வாழ்வு',['செறிவைச் சாராதது','[A]₀-க்கு எதிர்விகிதம்','தொடக்கச் செறிவுக்கு நேர்விகிதம்','[A]₀²-க்கு நேர்விகிதம்'],2,'t½ = [A]₀/2k.'],
+['முதல் வகை வினையின் அரை வாழ்வு 30 நிமிடம். வேக மாறிலி',['0.0231 min⁻¹','0.0462 min⁻¹','0.693 min⁻¹','20.8 min⁻¹'],0,'0.693/30.'],
+['முதல் வகை வினை 60 நிமிடத்தில் 75 % நிறைவு. அரை வாழ்வு',['30 நிமிடம்','60 நிமிடம்','45 நிமிடம்','15 நிமிடம்'],0,'75 % = இரண்டு அரை வாழ்வுகள்.'],
+['முதல் வகை வினையில் 99.9 % நிறைவுக்கான நேரம் அரை வாழ்வின் எத்தனை மடங்கு?',['10','3','100','1000'],0,'(1/2)¹⁰ ≈ 1/1024.'],
+['1/[A] – t வரைபடம் நேர்கோடாக இருப்பது',['முதல் வகை','பூஜ்ஜிய வகை','மூன்றாம் வகை','இரண்டாம் வகை'],3,'1/[A] = 1/[A]₀ + kt.'],
+['இரண்டாம் வகை வினையின் அரை வாழ்வு',['1/(k[A]₀)','0.693/k','[A]₀/2k','3/(2k[A]₀²)'],0,'[A]₀-க்கு எதிர்விகிதம்.'],
+['2NO + O₂ → 2NO₂ ஓர் எடுத்துக்காட்டு',['பூஜ்ஜிய வகை வினை','முதல் வகை வினை','மூன்றாம் வகை வினை','பின்ன வகை வினை'],2,'வேகம் = k[NO]²[O₂].'],
+['மிகை நீரில் எஸ்டரின் அமில நீராற்பகுப்பு',['போலி முதல் வகை','இரண்டாம் வகை','பூஜ்ஜிய வகை','மூன்றாம் வகை'],0,'[H₂O] மாறிலி.'],
+['அதிக அழுத்தத்தில் சூடான பிளாட்டினப் பரப்பில் NH₃ சிதைவு',['முதல் வகை','இரண்டாம் வகை','பூஜ்ஜிய வகை','மூன்றாம் வகை'],2,'பரப்பு நிறைவுற்றது.'],
+['செறிவை இருமடங்காக்க வேகம் இருமடங்கானால் வகை',['2','0','1','½'],2,'2ⁿ = 2, எனவே n = 1.'],
+['[A] இருமடங்கு — வேகம் நான்கு மடங்கு; [B] — மாற்றமில்லை. வேக விதி',['rate = k[A][B]','rate = k[A]²','rate = k[A]²[B]','rate = k[B]²'],1,'A-இல் வகை 2, B-இல் 0.'],
+['அர்ரீனியஸ் சமன்பாடு',['k = A e^(Ea/RT)','k = A e^(−Ea/RT)','k = Ea e^(−A/RT)','k = A e^(−RT/Ea)'],1,'அடுக்குச் சார்பு.'],
+['log k – 1/T வரைபடத்தின் சாய்வு',['Ea/2.303R','−Ea/RT','−Ea/2.303R','2.303R/Ea'],2,'log k = log A − Ea/2.303RT.'],
+['300 K-இலிருந்து 310 K-க்கு வேக மாறிலி இருமடங்கானால் Ea சுமார்',['5.36 kJ mol⁻¹','53.6 kJ mol⁻¹','536 kJ mol⁻¹','26.8 kJ mol⁻¹'],1,'log 2 = (Ea/2.303R)(10/93000).'],
+['மோதல் கொள்கைப்படி பயனுள்ள மோதல்கள்',['எந்த ஆற்றலும்','தொடக்க ஆற்றல் ≥ மற்றும் சரியான திசை','சரியான திசை மட்டும்','அதிக அழுத்தம் மட்டும்'],1,'ஆற்றலும் திசைக் காரணியும்.'],
+['மோதல் கொள்கையில் P காரணி கணக்கிடுவது',['கிளர்வு ஆற்றல்','வெப்பநிலை','அழுத்தம்','சரியான திசையின் தேவை'],3,'k = PZe^(−Ea/RT).'],
+['நிலைமாறு நிலைக் கொள்கையில் வேக மாறிலி தொடர்புடையது',['வினையின் ΔG° மட்டும்','மோதல் அதிர்வெண் மட்டும்','ΔG‡ (k = (k_BT/h) e^(−ΔG‡/RT))','முழு வினைச் சமநிலை மாறிலி'],2,'ஐரிங் சமன்பாடு.'],
+['வினையூக்கி வேகத்தைக் கூட்டுவது',['ΔH கூட்டுதல்','குறைந்த கிளர்வு ஆற்றல் பாதை','சமநிலையை மாற்றுதல்','கிளர்வு ஆற்றல் கூட்டுதல்'],1,'ΔG, K மாறாது.'],
+['சமநிலையில் வினையூக்கி',['K கூட்டும்','முன், பின் வினைகளைச் சமமாக வேகப்படுத்தும்','விளைச்சல் கூட்டும்','முன் வினை மட்டும்'],1,'சமநிலை விரைவில் அடையப்படும்.'],
+['மைக்கேலிஸ்–மென்டன் சமன்பாடு பொருந்துவது',['உலோகப் பரப்பு வினையூக்கம்','தன்வினையூக்கம் மட்டும்','கதிரியக்கச் சிதைவு','நொதி வினையூக்கம்'],3,'v = Vmax[S]/(Km + [S]).'],
+['பெட்ரோலில் டெட்ராஎத்தில் லெட், பெர்மாங்கனேட்–ஆக்சலேட்டில் Mn²⁺ முறையே',['எதிர் வினையூக்கி, தன்வினையூக்கி','ஊக்கி, நஞ்சு','தன்வினையூக்கி, தடுப்பி','நொதி, ஊக்கி'],0,'எதிர் வினையூக்கி; தன்வினையூக்கி.'],
+['மோலார் கடத்துத்திறனின் அலகு',['S m⁻¹','S m² mol⁻¹','S mol⁻¹','Ω m'],1,'Λm = κ/c.'],
+['κ = 0.012 S cm⁻¹, c = 0.1 M எனில் Λm',['1.2 S cm² mol⁻¹','12 S cm² mol⁻¹','1200 S cm² mol⁻¹','120 S cm² mol⁻¹'],3,'1000 × 0.012/0.1.'],
+['நீர்த்தலின்போது தன் கடத்துத்திறன்',['குறையும்','அதிகரிக்கும்','மாறாது','முடிவிலியாகும்'],0,'ஓரலகுப் பருமனில் அயனிகள் குறைவு.'],
+['கல மாறிலி',['l/A','A/l','l × A','R/κ × A'],0,'κ = (l/A)/R.'],
+['வலுவற்ற மின்பகுளிக்கு ஆஸ்வால்டு நீர்த்தல் விதி',['K = αc²','K = α/(1 − α)c','K = c/α²','K = α²c/(1 − α)'],3,'α = √(K/c).'],
+['0.01 M அசிட்டிக் அமிலத்தின் பிரிகை அளவு (Ka = 1.8 × 10⁻⁵)',['0.0042','0.42','0.18','0.042'],3,'√(1.8 × 10⁻³).'],
+['ஆஸ்வால்டு நீர்த்தல் விதி பொருந்தாதது',['வலிமை மின்பகுளிகள்','வலுவற்ற அமிலங்கள்','வலுவற்ற காரங்கள்','மிக நீர்த்த வலுவற்றவை'],0,'முழுமையாக அயனியாகின்றன.'],
+['கோல்ராஷ் விதிப்படி முடிவிலா நீர்த்தலில்',['பூஜ்ஜியம்','அயனிப் பங்களிப்புகளின் கூடுதல்','κ அதிகபட்சம்','அனைத்தும் ஒன்றே'],1,'Λ° = ν₊λ°₊ + ν₋λ°₋.'],
+['Λ°: HCl 426, NaCl 126, CH₃COONa 91. CH₃COOH-க்கு Λ°',['461 S cm² mol⁻¹','391 S cm² mol⁻¹','643 S cm² mol⁻¹','209 S cm² mol⁻¹'],1,'426 + 91 − 126.'],
+['வலிமை மின்பகுளிகளுக்கு Λm = Λ°m − A√c — இது',['நெர்ன்ஸ்ட்','ஆஸ்வால்டு','அர்ரீனியஸ்','டிபை–ஹக்கல்–ஆன்சேகர் சமன்பாடு'],3,'அயனிகளுக்கிடையேயான கவர்ச்சி.'],
+['டிபை–ஹக்கல் எல்லை விதி',['log γ± = A√I','γ± = 1 + A I','log γ± = −A z₊|z₋|√I','log γ± = −A I²'],2,'குறைந்த அயனி வலிமையில் பொருந்தும்.'],
+['0.1 M MgCl₂-இன் அயனி வலிமை',['0.1 M','0.2 M','0.6 M','0.3 M'],3,'½(0.1 × 4 + 0.2 × 1).'],
+['தளர்வு விளைவு, மின்முனைப் பிரிகை விளைவு ஆகியவை',['அர்ரீனியஸ் கொள்கை','நெர்ன்ஸ்ட் கொள்கை','டிபை–ஹக்கல்–ஆன்சேகர் கொள்கை','மோதல் கொள்கை'],2,'அயனி இயக்கத்தைத் தாமதப்படுத்துகின்றன.'],
+['Ag | AgCl(s) | Cl⁻ ஓர் எடுத்துக்காட்டு',['வாயு மின்முனை','உலோகம்–கரையா உப்பு–எதிர் அயனி மின்முனை','ஆக்சிஜனேற்ற-ஒடுக்க மின்முனை','இரசக்கலவை மின்முனை'],1,'இரண்டாம் வகை மின்முனை.'],
+['298 K-இல் Mⁿ⁺/M-க்கு நெர்ன்ஸ்ட் சமன்பாடு',['E = E° − (0.0591/n) log [Mⁿ⁺]','E = E° + (0.0591/n) log [Mⁿ⁺]','E = E° + 0.0591n log [Mⁿ⁺]','E = E° + (n/0.0591) log [Mⁿ⁺]'],1,'E = E° − (0.0591/n) log(1/[Mⁿ⁺]).'],
+['pH 3 கரைசலில் ஹைட்ரஜன் மின்முனையின் மின்னழுத்தம் (298 K)',['+0.177 V','−0.059 V','−0.177 V','0 V'],2,'E = −0.0591 × 3.'],
+['திட்ட ஹைட்ரஜன் மின்முனையில்',['KCl-இல் Ag','Hg₂Cl₂-இல் Hg','பிளாட்டினப் பூச்சு Pt, 1 bar H₂, aH⁺ = 1','கண்ணாடிச் சவ்வு'],2,'E° = 0 V.'],
+['நிறைவுற்ற கலோமெல் மின்முனை குறிப்பு மின்முனையாக விரும்பப்படுவதற்குக் காரணம்',['நிலையான, மீண்டும் பெறக்கூடிய மின்னழுத்தம்','பூஜ்ஜிய மின்னழுத்தம்','H₂ வாயு','வாயு மின்முனை'],0,'≈ +0.242 V.'],
+['Zn | Zn²⁺ || Cu²⁺ | Cu-க்கு E°cell (E°: Zn −0.76, Cu +0.34 V)',['0.42 V','−1.10 V','1.10 V','0.34 V'],2,'E°R − E°L.'],
+['டேனியல் கலத்துக்கு ΔG° (E° = 1.10 V, n = 2)',['−106 kJ mol⁻¹','+212 kJ mol⁻¹','−21.2 kJ mol⁻¹','−212 kJ mol⁻¹'],3,'−2 × 96500 × 1.10.'],
+['298 K-இல் E°cell, K தொடர்பு',['E° = (0.0591/n) log K','E° = 0.0591 n log K','E° = −(0.0591/n) log K','E° = RT log K'],0,'ΔG° = −nFE° = −RT ln K.'],
+['கல வினையின் என்ட்ரோப்பி மாற்றம் பெறப்படுவது',['ΔS = −nFE','ΔS = nFE/T²','ΔS = −nF(∂E/∂T)','ΔS = nF(∂E/∂T)P'],3,'மின்னியக்க விசையின் வெப்பநிலைக் குணகம்.'],
+['கல வினையின் ΔH',['−nFE','−nF[E − T(∂E/∂T)P]','nF(∂E/∂T)','−nFT(∂E/∂T)'],1,'கிப்ஸ்–ஹெல்ம்ஹோல்ட்ஸ் சமன்பாடு.'],
+['வலுவற்ற அமிலத்தின் மின்னழுத்தமானித் தரம்பார்த்தலில் pKa = pH',['தொடக்கத்தில்','சமான புள்ளியில்','மிகை NaOH பின்','பாதி நடுநிலையாக்கத்தில்'],3,'[A⁻] = [HA].'],
+['கண்ணாடி மின்முனை pH அளக்கப் பயன்படுவதற்குக் காரணம் — அதன் மின்னழுத்தம் சார்ந்திருப்பது',['Cl⁻ மட்டும்','கண்ணாடிச் சவ்வின் இருபுற H⁺ செயலளவு','கரைந்த ஆக்சிஜன்','வெப்பநிலை மட்டும்'],1,'E = E°′ − 0.0591 pH.']];
+const TESTS=[
+{id:'cts2',title:'TNPSC CTS Chemistry · Unit 2 test',tag:'தமிழ் வழி · Code 430',items:['வேதி வினைவேகவியல் (1–25), மின்வேதியியல் (26–50)','50 வினாக்கள் · 45 நிமிடங்கள் · தவறுக்குக் குறைப்பு இல்லை'],mins:45,get:async()=>U2},
+{id:'mix',title:'Mixed chemistry mock',tag:'English · TRB / NET / NEET / JEE',items:['30 random questions from 10 topics, a new mix every time','30 questions · 30 minutes · no negative marking'],mins:30,get:async()=>{const t=await (await fetch('index.html',{cache:'no-store'})).text();const a=t.indexOf('const QZ=')+9,b=t.indexOf('];\nlet qtop')+1;const all=Function('return '+t.slice(a,b))();for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}return all.slice(0,30).map(q=>[q[1],q[2],q[3],q[4]])}}];
+let T=null,Q=[],ans=[],mk=[],cur=0,end=0,tick=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#tests').innerHTML=TESTS.map((t,i)=>`<div class="tcard"><em>${t.tag}</em><h3>${t.title}</h3><ul>${t.items.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn gold" data-i="${i}" style="margin-top:auto">Start test</button></div>`).join('');
+try{$('#nm').value=localStorage.getItem('aroma_nm')||''}catch(e){}
+$('#tests').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;b.textContent='Loading…';T=TESTS[+b.dataset.i];try{Q=await T.get()}catch(e){b.textContent='Could not load, try again';return}
+ try{localStorage.setItem('aroma_nm',$('#nm').value.trim())}catch(e){}
+ ans=Q.map(()=>-1);mk=Q.map(()=>false);cur=0;end=Date.now()+T.mins*60000;$('#pick').hidden=true;$('#exam').hidden=false;$('#timer').hidden=false;$('#ttl').textContent=T.title;
+ $('#grid').innerHTML=Q.map((q,i)=>`<button data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('');show();tick=setInterval(time,500);time();window.scrollTo(0,0)});
+function time(){const s=Math.max(0,Math.round((end-Date.now())/1000));$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#timer').classList.toggle('low',s<300);if(s<=0)finish()}
+function show(){const q=Q[cur];$('#qpos').textContent=`Question ${cur+1} of ${Q.length}`;$('#qtext').textContent=q[0];
+ $('#opts').innerHTML=q[1].map((o,j)=>`<button class="opt" data-o="${j}" aria-pressed="${ans[cur]===j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('');
+ $('#mark').textContent=mk[cur]?'Unmark':'Mark for review';$('#prev').disabled=cur===0;$('#next').textContent=cur===Q.length-1?'Finish →':'Next →';
+ [...$('#grid').children].forEach((b,i)=>{b.className=(ans[i]>=0?'a ':'')+(mk[i]?'m ':'')+(i===cur?'cur':'')});
+ const n=ans.filter(a=>a>=0).length;$('#cnt').textContent=`${n} answered · ${Q.length-n} left · ${mk.filter(Boolean).length} marked`}
+$('#opts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b)return;ans[cur]=+b.dataset.o;show()});
+$('#grid').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=+b.dataset.q;show()});
+$('#prev').addEventListener('click',()=>{if(cur>0){cur--;show()}});
+$('#next').addEventListener('click',()=>{if(cur<Q.length-1){cur++;show()}else confirmSubmit()});
+$('#mark').addEventListener('click',()=>{mk[cur]=!mk[cur];show()});
+$('#clr').addEventListener('click',()=>{ans[cur]=-1;show()});
+$('#submit').addEventListener('click',confirmSubmit);
+function confirmSubmit(){const left=ans.filter(a=>a<0).length;const b=$('#submit');if(b.dataset.sure!=='1'&&left){b.dataset.sure='1';b.textContent=`${left} unanswered · tap again to submit`;setTimeout(()=>{b.dataset.sure='';b.textContent='Submit test'},4000);return}finish()}
+function finish(){clearInterval(tick);$('#exam').hidden=true;$('#timer').hidden=true;$('#res').hidden=false;
+ const ok=ans.filter((a,i)=>a===Q[i][2]).length,na=ans.filter(a=>a<0).length,no=Q.length-ok-na,used=Math.min(T.mins*60,Math.round((Date.now()-(end-T.mins*60000))/1000));
+ const nm=(()=>{try{return localStorage.getItem('aroma_nm')}catch(e){return''}})();$('#rname').textContent=(nm?nm+' · ':'')+T.title;
+ $('#sc').textContent=`${ok} / ${Q.length}`;
+ $('#stats').innerHTML=[['Score',Math.round(ok/Q.length*100)+'%'],['Correct',ok],['Wrong',no],['Not answered',na],['Time used',Math.floor(used/60)+' min '+used%60+' s']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ review('all');window.scrollTo(0,0)}
+function review(f){$('#review').innerHTML=Q.map((q,i)=>{const st=ans[i]<0?'na':ans[i]===q[2]?'ok':'no';if(f!=='all'&&f!==st)return'';return`<div class="rv"><p class="q">${i+1}. ${esc(q[0])}<span class="tag ${st}">${st==='ok'?'Correct':st==='no'?'Wrong':'Not answered'}</span></p><p>Answer: <b>(${'ABCD'[q[2]]}) ${esc(q[1][q[2]])}</b>${st==='no'?` · Your answer: (${'ABCD'[ans[i]]}) ${esc(q[1][ans[i]])}`:''}</p><p class="why">▸ ${esc(q[3])}</p></div>`}).join('')||'<p style="color:var(--mut)">None in this group.</p>'}
+$('#flt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;$('#flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));review(b.dataset.f)});
+$('#again').addEventListener('click',()=>{$('#res').hidden=true;$('#pick').hidden=false;document.querySelectorAll('#tests button').forEach(b=>b.textContent='Start test');window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>

@@ -229,18 +229,33 @@ footer{background:#0c1a33}
 .dl{align-items:start}
 @media(prefers-reduced-motion:reduce){.btn,.el,.chip,.chap button,.course,.file,.opts button{transition:none}.btn:hover,.course:hover,.file:hover,.chap button:hover{transform:none}}
 </style>
+<style id="theme3">
+.adm{background:linear-gradient(90deg,#B8860B,#dcaa25);color:#16294f;font-size:15px}
+.adm .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.adm b{background:#16294f;color:#f3d27a;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.adm span{flex:1 1 280px}
+.adm a{font-weight:700;white-space:nowrap}
+.adm button{border:0;background:transparent;font-size:22px;line-height:1;color:#16294f;cursor:pointer;width:36px;height:36px;border-radius:8px}
+.lang{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid rgba(243,210,122,.6);background:rgba(243,210,122,.15);color:#fff;font:600 14px Inter,"Noto Sans Tamil",sans-serif;cursor:pointer;margin-left:4px}
+html[lang=ta] body{font-family:Inter,"Noto Sans Tamil",system-ui,sans-serif}
+html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3{font-family:Sora,"Noto Sans Tamil",sans-serif;line-height:1.25}
+html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
+@media(max-width:600px){.lang{order:-1;margin-left:0}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="adm" id="adm"><div class="wrap"><b>Admissions open</b><span>PG-TRB · UG-TRB · TNPSC CTS · CSIR-NET · NEET · JEE chemistry batches, classroom in Dharmapuri and online</span><a href="https://wa.me/919786710501">WhatsApp 97867 10501</a><button id="admx" aria-label="Close banner">×</button></div></div>
 <nav><div class="wrap">
 <a class="logo" href="#top"><i>Ar</i>AROMA TRB</a>
-<div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Tools</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Tools</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a><a href="mock-test.html">Mock test</a><button class="lang" id="lang" aria-label="தமிழில் காண்க">தமிழ்</button></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
 <div>
 <h1>AROMA TRB Chemistry Coaching Centre<span>Dharmapuri · classroom and online</span></h1>
 <p>Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.</p>
-<div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
+<div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="mock-test.html">Free mock test</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
 <div class="exams"><b>PG-TRB</b><b>UG-TRB</b><b>CSIR-NET</b><b>SET</b><b>GATE</b><b>NEET</b><b>JEE</b></div>
 </div>
 <svg class="flask" viewBox="0 0 400 340" role="img" aria-label="Conical flask with a bubbling gold solution beside a hexagon molecule">
@@ -696,6 +711,56 @@ L=0;t=17;$('#chap').querySelector('button').setAttribute('aria-current','true');
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!RM&&!io.done){io.done=true;t=0;setPlay(true)}})},{threshold:.5});io.observe(cv);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{col();render()});
 new MutationObserver(()=>{col();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script>
+{
+const D={"Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
+"AROMA TRB Chemistry Coaching Centre":"அரோமா TRB வேதியியல் பயிற்சி மையம்","Dharmapuri · classroom and online":"தருமபுரி · நேரடி மற்றும் இணைய வகுப்புகள்",
+"Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.":"இயக்குநர் மு. அரவிந்தன் வழங்கும் தேர்வு நோக்கிலான வேதியியல் பயிற்சி. ஊடாடும் தனிம அட்டவணை, அசைவூட்ட ஆய்வகப் பாடங்கள், பயிற்சிக் கருவிகள், தொடர் தேர்வுகள்.",
+"Join a batch":"வகுப்பில் சேர","Free mock test":"இலவச மாதிரித் தேர்வு","Admissions open":"சேர்க்கை நடைபெறுகிறது",
+"PG-TRB · UG-TRB · TNPSC CTS · CSIR-NET · NEET · JEE chemistry batches, classroom in Dharmapuri and online":"PG-TRB · UG-TRB · TNPSC CTS · CSIR-NET · NEET · JEE வேதியியல் வகுப்புகள், தருமபுரியில் நேரடியாகவும் இணையத்திலும்",
+"Interactive periodic table":"ஊடாடும் தனிம அட்டவணை",
+"Tap any element for its atomic mass, electron configuration, block and a live Bohr model. Search by name, symbol or atomic number, or highlight a family.":"எந்தத் தனிமத்தையும் தொட்டால் அதன் அணு நிறை, எலக்ட்ரான் அமைப்பு, தொகுதி, போர் மாதிரி ஆகியவை தோன்றும். பெயர், குறியீடு அல்லது அணு எண் கொண்டு தேடலாம்; ஒரு குடும்பத்தையும் தனித்துக் காட்டலாம்.",
+"Virtual lab videos":"மெய்நிகர் ஆய்வகக் காணொளிகள்",
+"Animated lessons drawn live from real equations, from titration to crystal field theory. Play, pause or drag the timeline to any moment; captions explain each step.":"தரம்பார்த்தல் முதல் படிகப் புலக் கொள்கை வரை, உண்மையான சமன்பாடுகளிலிருந்து வரையப்படும் அசைவூட்டப் பாடங்கள். இயக்கலாம், நிறுத்தலாம், காலக்கோட்டை நகர்த்தலாம்; ஒவ்வொரு படியையும் விளக்கவுரை விளக்கும்.",
+"Molar mass calculator":"மோலார் நிறை கணிப்பான்","Handles brackets and hydrates, such as K4[Fe(CN)6] or CuSO4·5H2O.":"அடைப்புக்குறிகள், நீரேற்றுகளையும் கணக்கிடும் (எ.கா. K4[Fe(CN)6], CuSO4·5H2O).",
+"Practice questions":"பயிற்சி வினாக்கள்","106 exam-style questions across 10 topics. Each set shows 10 at random.":"10 தலைப்புகளில் 106 தேர்வு வகை வினாக்கள். ஒவ்வொரு தொகுப்பிலும் 10 வினாக்கள் சீரற்ற முறையில்.","New set of 10":"புதிய 10 வினாக்கள்",
+"Element":"தனிமம்","Atoms":"அணுக்கள்","Mass":"நிறை","Share":"பங்கு",
+"Chemistry coaching for teacher-recruitment, research-fellowship and entrance exams, with part tests, unit tests and full-length model papers.":"ஆசிரியர் தேர்வு, ஆய்வு உதவித்தொகை, நுழைவுத் தேர்வுகளுக்கான வேதியியல் பயிற்சி; பகுதித் தேர்வுகள், அலகுத் தேர்வுகள், முழு மாதிரி வினாத்தாள்களுடன்.",
+"Post Graduate Assistant":"முதுகலை ஆசிரியர்","Graduate Assistant":"பட்டதாரி ஆசிரியர்","Chemical Sciences":"வேதியியல் அறிவியல்","CY paper":"CY தாள்","Medical entrance":"மருத்துவ நுழைவுத் தேர்வு","Main and Advanced":"மெயின், அட்வான்ஸ்டு",
+"PG-TRB Chemistry":"PG-TRB வேதியியல்","UG-TRB Chemistry":"UG-TRB வேதியியல்","CSIR-NET and SET":"CSIR-NET மற்றும் SET","GATE Chemistry":"GATE வேதியியல்","NEET Chemistry":"NEET வேதியியல்","JEE Chemistry":"JEE வேதியியல்",
+"Inorganic, organic, physical and analytical chemistry unit by unit, with bilingual model papers and full-length tests.":"கனிம, கரிம, இயற்பியல், பகுப்பாய்வு வேதியியல் அலகு வாரியாக; இருமொழி மாதிரி வினாத்தாள்கள், முழுநீளத் தேர்வுகளுடன்.",
+"Concept classes, topic-wise MCQ practice and a part-test series in the OMR pattern.":"கருத்து வகுப்புகள், தலைப்பு வாரியான MCQ பயிற்சி, OMR முறையில் பகுதித் தேர்வுத் தொடர்.",
+"Advanced inorganic, organic and physical chemistry with problem solving from previous papers.":"உயர்நிலைக் கனிம, கரிம, இயற்பியல் வேதியியல்; முந்தைய வினாத்தாள் கணக்குகளுடன்.",
+"Physical, inorganic and organic chemistry with numerical-answer practice.":"இயற்பியல், கனிம, கரிம வேதியியல்; எண்மதிப்பு விடை வினாப் பயிற்சியுடன்.",
+"NCERT-based concepts, previous-year questions with solutions and regular tests.":"NCERT அடிப்படைக் கருத்துகள், தீர்வுகளுடன் முந்தைய ஆண்டு வினாக்கள், தொடர் தேர்வுகள்.",
+"Physical, organic and inorganic chemistry with part tests and unit tests.":"இயற்பியல், கரிம, கனிம வேதியியல்; பகுதி, அலகுத் தேர்வுகளுடன்.",
+"Classroom coaching":"நேரடி வகுப்புகள்","Regular batches at our centre in Dharmapuri, Tamil Nadu, with printed notes and OMR-pattern tests.":"தருமபுரியில் உள்ள எங்கள் மையத்தில் வழக்கமான வகுப்புகள்; அச்சிட்ட குறிப்புகள், OMR முறைத் தேர்வுகளுடன்.",
+"Online live classes":"இணைய நேரலை வகுப்புகள்","Live classes on Teachmint from anywhere, with recorded sessions for revision and the same test series.":"எங்கிருந்தும் Teachmint-இல் நேரலை வகுப்புகள்; மீள்பார்வைக்குப் பதிவுசெய்த வகுப்புகள், அதே தேர்வுத் தொடருடன்.",
+"Study materials":"பாடக்குறிப்புகள்","Prepared at AROMA TRB in Tamil and English medium, and given to enrolled students.":"அரோமா TRB-இல் தமிழ், ஆங்கில வழியில் தயாரிக்கப்பட்டு, சேர்ந்த மாணவர்களுக்கு வழங்கப்படுகின்றன.",
+"Free downloads":"இலவசப் பதிவிறக்கங்கள்","Open to everyone.":"அனைவருக்கும் திறந்தது.","UG-TRB Chemistry syllabus":"UG-TRB வேதியியல் பாடத்திட்டம்","Thermodynamics numericals":"வெப்ப இயக்கவியல் கணக்குகள்",
+"Unit 2 test · Question paper":"அலகுத் தேர்வு 2 · வினாத்தாள்","Unit 2 test · Answer key with explanations":"அலகுத் தேர்வு 2 · விளக்கங்களுடன் விடைக்குறிப்பு","Unit 1 test · Answer key with explanations":"அலகுத் தேர்வு 1 · விளக்கங்களுடன் விடைக்குறிப்பு",
+"Student materials":"மாணவர் பாடக்குறிப்புகள்","For enrolled students. Sign in with the Gmail ID you gave the centre.":"சேர்ந்த மாணவர்களுக்கு மட்டும். மையத்தில் கொடுத்த Gmail ID-யில் உள்நுழையவும்.",
+"Open student folder":"மாணவர் கோப்புறையைத் திற","No access? WhatsApp 97867 10501 with your name and Gmail ID.":"அனுமதி இல்லையா? உங்கள் பெயர், Gmail ID-யுடன் 97867 10501-க்கு WhatsApp செய்யவும்.",
+"Notes booklets":"குறிப்பேடுகள்","MCQ workbooks":"MCQ பயிற்சி நூல்கள்","Model papers and test series":"மாதிரி வினாத்தாள்கள், தேர்வுத் தொடர்","Books by Aravindan M":"மு. அரவிந்தன் எழுதிய நூல்கள்",
+"Join the next batch":"அடுத்த வகுப்பில் சேருங்கள்","Call, WhatsApp or send an enquiry. We will share batch timings, fees and the test schedule.":"அழைக்கவும், WhatsApp செய்யவும் அல்லது விசாரணை அனுப்பவும். வகுப்பு நேரம், கட்டணம், தேர்வு அட்டவணையைப் பகிர்வோம்.",
+"Phone and WhatsApp":"தொலைபேசி, WhatsApp","Email":"மின்னஞ்சல்","Centre":"மையம்","Director":"இயக்குநர்","Your name":"உங்கள் பெயர்","Exam":"தேர்வு","Mode":"வகுப்பு முறை",
+"Prepare WhatsApp enquiry":"WhatsApp விசாரணையைத் தயாரி","Open WhatsApp to send":"அனுப்ப WhatsApp-ஐத் திற",
+"AROMA TRB Chemistry Coaching Centre, Dharmapuri, Tamil Nadu":"அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி, தமிழ்நாடு","M. Aravindan":"மு. அரவிந்தன்"};
+const skip=new Set(['SCRIPT','STYLE','CANVAS','svg']);const orig=new Map();
+function walk(n,f){for(const c of n.childNodes){if(c.nodeType===3)f(c);else if(c.nodeType===1&&!skip.has(c.nodeName)&&!c.closest('#pt,#qs,#cap,#chap,#mtab'))walk(c,f)}}
+function apply(ta){walk(document.body,t=>{if(!orig.has(t))orig.set(t,t.nodeValue);const o=orig.get(t),k=o.trim();if(!k)return;const tr=D[k];if(!tr)return;t.nodeValue=ta?o.replace(k,tr):o});
+ document.documentElement.lang=ta?'ta':'en';const q=document.getElementById('q');if(q)q.placeholder=ta?'தேடு: Fe, gold, 29…':'Search: Fe, gold, 29…';
+ const b=document.getElementById('lang');if(b){b.textContent=ta?'English':'தமிழ்';b.setAttribute('aria-label',ta?'Switch to English':'தமிழில் காண்க')}
+ try{localStorage.setItem('aroma_lang',ta?'ta':'en')}catch(e){}}
+let ta=false;try{ta=localStorage.getItem('aroma_lang')==='ta'}catch(e){}
+if(/[?&]lang=ta/.test(location.search))ta=true;
+document.getElementById('lang')?.addEventListener('click',()=>{ta=!ta;apply(ta)});
+const x=document.getElementById('admx');let hid=false;try{hid=sessionStorage.getItem('aroma_adm')==='0'}catch(e){}
+if(hid)document.getElementById('adm').hidden=true;
+x?.addEventListener('click',()=>{document.getElementById('adm').hidden=true;try{sessionStorage.setItem('aroma_adm','0')}catch(e){}});
+if(ta)apply(true);
 }
 </script>
 </body>

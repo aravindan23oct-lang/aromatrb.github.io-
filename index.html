@@ -353,6 +353,43 @@ html.js .rv.in{opacity:1;transform:none}
 .labcta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#1F3864,#2c5291);color:#fff;box-shadow:var(--sh2)}
 .labcta b{display:block;font:700 18px Sora,"Noto Sans Tamil",sans-serif;color:#f3d27a}
 .labcta span{color:#dbe4f5;font-size:15px}
+#exams h2{font-size:clamp(26px,3vw,34px)}
+@media(min-width:1000px){nav .wrap{flex-wrap:nowrap}nav .links{flex-wrap:nowrap}nav .links a{padding:8px 7px;font-size:14.5px;white-space:nowrap}}
+@media(min-width:1000px) and (max-width:1180px){nav .links a{padding:8px 5px;font-size:13.5px}.logo{font-size:16px}}
+.logo{white-space:nowrap}
+.cdnext{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#1F3864,#2c5291);color:#fff}
+.cdnext span{font-size:13px;color:#f3d27a;font-weight:700;letter-spacing:.06em;text-transform:uppercase;width:100%}
+.cdnext b{font:700 18px Sora,"Noto Sans Tamil",sans-serif}
+.cdnext em{font-style:normal;margin-left:auto;font:800 26px Sora,sans-serif;color:#f3d27a}
+.cd{display:grid;gap:8px;margin-top:12px}
+.cdr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--soft);text-decoration:none;border:1px solid transparent;transition:border-color .15s}
+.cdr:hover{border-color:var(--gold)}
+.cdn{flex:1}
+.cdn b{display:block;font-size:15px}
+.cdn small{display:block;font-size:12.5px;color:var(--mut);font-family:"Noto Sans Tamil",Inter,sans-serif}
+.cdn i{display:block;font-style:normal;font-size:13px;color:var(--gold2);font-weight:600;margin-top:2px}
+.cdd{flex:none;min-width:74px;text-align:center;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.cdd b{font:800 24px Sora,sans-serif;color:var(--navy2)}
+.cdd small{margin-top:4px;padding:1px 7px;border-radius:99px;background:var(--bg);font-size:10.5px;font-weight:700;white-space:nowrap}
+.cdd.o small{color:var(--ok,#1e8449)}.cdd.e small,.cdd.p small{color:var(--gold2)}.cdd.a small{color:var(--mut)}
+:root[data-theme=dark] .cdd b{color:#f3d27a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cdd b{color:#f3d27a}}
+#formulas{background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.fc{border:0;padding:0;background:none;perspective:900px;height:190px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.ff{background:var(--soft)}
+.ff em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.ff b{font:700 18px Sora,"Noto Sans Tamil",sans-serif;line-height:1.2}
+.ff small{font-family:"Noto Sans Tamil",Inter,sans-serif;color:var(--mut);font-size:13.5px}
+.ff i{margin-top:auto;font-style:normal;font-size:12.5px;color:var(--mut)}
+.fb{background:linear-gradient(150deg,#1F3864,#2c5291);color:#fff;transform:rotateY(180deg);overflow:auto}
+.fb code{font:700 15.5px/1.35 Inter,"Noto Sans Tamil",sans-serif;color:#f3d27a;background:rgba(255,255,255,.08);padding:8px 10px;border-radius:10px}
+.fb span{font-size:13.5px;color:#e6ecf7}
+.fb small{font-size:12.5px;color:#c8d4ea;font-family:"Noto Sans Tamil",Inter,sans-serif}
+@media(prefers-reduced-motion:reduce){.fi{transition:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -360,7 +397,7 @@ html.js .rv.in{opacity:1;transform:none}
 <div class="adm" id="adm"><div class="wrap"><b>Admissions open</b><span>PG-TRB · UG-TRB · TNPSC CTS · CSIR-NET · NEET · JEE chemistry batches, classroom in Dharmapuri and online</span><a href="https://wa.me/919786710501">WhatsApp 97867 10501</a><button id="admx" aria-label="Close banner">×</button></div></div>
 <nav><div class="prog" id="prog"></div><div class="wrap">
 <a class="logo" href="#top"><i>Ar</i>AROMA TRB</a>
-<div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Tools</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a><a href="mock-test.html">Mock test</a><a href="question-bank.html">Question bank</a><button class="lang" id="lang" aria-label="தமிழில் காண்க">தமிழ்</button></div>
+<div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Exams</a><a href="#formulas">Formulas</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a><a href="mock-test.html">Mock test</a><a href="question-bank.html">Question bank</a><button class="lang" id="lang" aria-label="தமிழில் காண்க">தமிழ்</button></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
@@ -417,14 +454,11 @@ html.js .rv.in{opacity:1;transform:none}
 </div></section>
 
 <section class="band" id="tools"><div class="wrap two">
-<div class="panel">
-<p class="eye">Calculate</p><h2>Molar mass calculator</h2>
-<p class="lead">Handles brackets and hydrates, such as K4[Fe(CN)6] or CuSO4·5H2O.</p>
-<div class="mm"><input id="f" value="CuSO4·5H2O" aria-label="Chemical formula" autocomplete="off" spellcheck="false"></div>
-<div class="pre" id="pre"></div>
-<p class="res" id="mres"></p>
-<p class="err" id="merr"></p>
-<div class="scroll"><table><thead><tr><th>Element</th><th class="n">Atoms</th><th class="n">Mass</th><th class="n">%</th><th style="width:30%">Share</th></tr></thead><tbody id="mtab"></tbody></table></div>
+<div class="panel" id="exams">
+<p class="eye">Plan ahead</p><h2>Exam countdown</h2>
+<p class="lead">Days left for the coming exams. Dates checked on 26 Dec 2026. Always confirm on the official website.</p>
+<div class="cdnext" id="cdnext"></div>
+<div class="cd" id="cd"></div>
 </div>
 <div class="panel" id="quiz">
 <p class="eye">Practise</p><h2>Practice questions</h2>
@@ -435,6 +469,12 @@ html.js .rv.in{opacity:1;transform:none}
 </div>
 </div></section>
 
+<section class="band" id="formulas"><div class="wrap">
+<p class="eye">Revise fast</p><h2>Formula and quick-revision cards</h2>
+<p class="lead">Tap a card to flip it. Must-know formulas for NEET, JEE and TRB, with what each symbol means.</p>
+<div class="chips" id="fchips" style="margin-top:16px"></div>
+<div class="fgrid" id="fgrid"></div>
+</div></section>
 <section class="band" id="courses" style="background:var(--card)"><div class="wrap">
 <p class="eye">What we teach</p><h2>Courses</h2>
 <p class="lead">Chemistry coaching for teacher-recruitment, research-fellowship and entrance exams, with part tests, unit tests and full-length model papers.</p>
@@ -543,21 +583,23 @@ function applyF(){const q=$('#q').value.trim().toLowerCase();pt.querySelectorAll
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;filt=filt===b.dataset.k?null:b.dataset.k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===filt));applyF()});
 $('#q').addEventListener('input',()=>{applyF();const q=$('#q').value.trim().toLowerCase();const m=EL.find(e=>e.s.toLowerCase()==q||String(e.z)==q)||(q.length>2&&EL.find(e=>e.n.toLowerCase().startsWith(q)));if(m)show(m.z)});
 show(26);
-/* ---------- molar mass ---------- */
-function parseF(str){const s=str.replace(/\s/g,'');if(!s)throw'Type a formula';const tot={};
- for(const part of s.split(/[·•.*]/)){if(!part)continue;const m=/^(\d*)(.*)$/.exec(part);const mult=m[1]?+m[1]:1;const t=m[2];let i=0;
-  const num=()=>{const r=/^\d+/.exec(t.slice(i));if(!r)return 1;i+=r[0].length;return+r[0]};
-  const seq=()=>{const c={};while(i<t.length){const ch=t[i];if(ch=='('||ch=='['){i++;const inner=seq();if(t[i]!=')'&&t[i]!=']')throw'Unmatched bracket';i++;const n=num();for(const k in inner)c[k]=(c[k]||0)+inner[k]*n}else if(ch==')'||ch==']')break;else{const r=/^[A-Z][a-z]?/.exec(t.slice(i));if(!r)throw'Unexpected "'+ch+'"';if(!BYS[r[0]])throw'Unknown element '+r[0];i+=r[0].length;c[r[0]]=(c[r[0]]||0)+num()}}return c};
-  const c=seq();if(i<t.length)throw'Unmatched bracket';for(const k in c)tot[k]=(tot[k]||0)+c[k]*mult}
- return tot}
-function calc(){const v=$('#f').value;try{const c=parseF(v);let M=0;const rows=Object.keys(c).map(k=>{const w=c[k]*BYS[k].m;M+=w;return[k,c[k],w]});
- $('#mres').innerHTML=`${M.toFixed(3)} <small>g mol⁻¹</small>`;$('#merr').textContent='';
- $('#mtab').innerHTML=rows.map(([k,n,w])=>`<tr><td>${esc(BYS[k].n)} (${esc(k)})</td><td class="n">${n}</td><td class="n">${w.toFixed(3)}</td><td class="n">${(w/M*100).toFixed(2)}</td><td><div class="bar" style="width:${(w/M*100).toFixed(1)}%"></div></td></tr>`).join('')}
- catch(e){$('#merr').textContent=typeof e=='string'?e:'Check the formula';$('#mres').textContent='';$('#mtab').innerHTML=''}}
-$('#f').addEventListener('input',calc);
-$('#pre').innerHTML=['H2SO4','KMnO4','K4[Fe(CN)6]','C6H12O6','Ca3(PO4)2','CuSO4·5H2O','K2Cr2O7'].map(p=>`<button>${p}</button>`).join('');
-$('#pre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){$('#f').value=b.textContent;calc()}});
-calc();
+/* ---------- exam countdown ---------- */
+const EXAMS=[["JEE Main 2027 · Session 1", "ஜேஇஇ மெயின் 2027 · அமர்வு 1", "2027-01-20", "2027-01-28", "20–24 and 28 Jan 2027", "o", "https://jeemain.nta.nic.in"], ["JEE Main 2027 · Session 2", "ஜேஇஇ மெயின் 2027 · அமர்வு 2", "2027-04-02", "2027-04-07", "2–7 Apr 2027", "o", "https://jeemain.nta.nic.in"], ["NEET UG 2027", "நீட் யுஜி 2027", "2027-05-02", "2027-05-02", "Expected 2 May 2027 (not yet announced)", "e", "https://neet.nta.nic.in"], ["TNPSC CTS (Non-Interview Posts)", "டிஎன்பிஎஸ்சி ஒருங்கிணைந்த தொழில்நுட்பப் பணிகள் (நேர்காணல் அல்லாத)", "2027-09-05", "2027-09-13", "5 Sep 2027 · notification 21 Jun 2027", "p", "https://www.tnpsc.gov.in"], ["TNPSC CTS (Interview Posts)", "டிஎன்பிஎஸ்சி ஒருங்கிணைந்த தொழில்நுட்பப் பணிகள் (நேர்காணல்)", "2027-11-06", "2027-11-09", "6 Nov 2027 · notification 18 Aug 2027", "p", "https://www.tnpsc.gov.in"], ["PG-TRB / UG-TRB 2027", "முதுகலை / பட்டதாரி ஆசிரியர் தேர்வு 2027", null, null, "Waiting for the TRB 2027 annual planner", "a", "https://www.trb.tn.gov.in"], ["CSIR NET June 2027", "சிஎஸ்ஐஆர் நெட் ஜூன் 2027", null, null, "Expected June–July 2027 (not yet announced)", "a", "https://csirnet.nta.nic.in"]];
+function drawCD(){const now=new Date(),ist=new Date(now.getTime()+(now.getTimezoneOffset()+330)*60000),today=Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate());
+ const ST={o:['Official','அதிகாரப்பூர்வம்'],p:['Planner (tentative)','திட்டப்படி'],e:['Expected','எதிர்பார்ப்பு'],a:['Awaited','அறிவிப்பு எதிர்நோக்கல்']};
+ const rows=EXAMS.map(x=>{let d=null,state='';if(x[2]){const a=Date.parse(x[2]+'T00:00:00Z'),b=Date.parse(x[3]+'T00:00:00Z');d=Math.round((a-today)/864e5);if(today>b)state='over';else if(today>=a)state='on'}return{x,d,state}}).filter(r=>r.state!=='over');
+ rows.sort((p,q)=>(p.d===null?1e9:p.d)-(q.d===null?1e9:q.d));
+ const nx=rows.find(r=>r.d!==null);$('#cdnext').innerHTML=nx?`<span>Next exam</span><b>${esc(nx.x[0])}</b><em>${nx.state==='on'?'On now':nx.d+' days'}</em>`:'';
+ $('#cd').innerHTML=rows.map(r=>`<a class="cdr" href="${r.x[6]}" target="_blank" rel="noopener"><span class="cdn"><b>${esc(r.x[0])}</b><small>${esc(r.x[1])}</small><i>${esc(r.x[4])}</i></span><span class="cdd ${r.x[5]}">${r.d===null?'—':r.state==='on'?'On now':`<b>${r.d}</b>days`}<small>${ST[r.x[5]][0]}</small></span></a>`).join('')}
+drawCD();
+/* ---------- formula cards ---------- */
+const FC=[["Atomic", "Bohr energy", "போர் ஆற்றல்", "Eₙ = −13.6 Z²/n² eV", "Energy of the electron in the nth orbit of an H-like species.", "H போன்ற துகளில் n-ஆவது சுற்றுப்பாதை எலக்ட்ரானின் ஆற்றல்."], ["Atomic", "Bohr radius", "போர் ஆரம்", "rₙ = 0.529 n²/Z Å", "Radius of the nth orbit.", "n-ஆவது சுற்றுப்பாதையின் ஆரம்."], ["Atomic", "Rydberg equation", "ரிட்பர்க் சமன்பாடு", "1/λ = R_H Z² (1/n₁² − 1/n₂²)", "R_H = 1.097 × 10⁷ m⁻¹. Lyman n₁ = 1, Balmer n₁ = 2.", "R_H = 1.097 × 10⁷ m⁻¹. லைமன் n₁ = 1, பாமர் n₁ = 2."], ["Atomic", "de Broglie wavelength", "டி பிராய் அலைநீளம்", "λ = h/mv = h/p", "Every moving particle has a wavelength.", "இயங்கும் ஒவ்வொரு துகளுக்கும் அலைநீளம் உண்டு."], ["Atomic", "Heisenberg uncertainty", "ஹைசன்பர்க் நிச்சயமின்மை", "Δx · Δp ≥ h/4π", "Position and momentum cannot both be known exactly.", "நிலையையும் உந்தத்தையும் ஒரே நேரத்தில் துல்லியமாக அறிய முடியாது."], ["Atomic", "Photon energy", "ஃபோட்டான் ஆற்றல்", "E = hν = hc/λ", "h = 6.626 × 10⁻³⁴ J s, c = 3 × 10⁸ m s⁻¹.", "h = 6.626 × 10⁻³⁴ J s, c = 3 × 10⁸ m s⁻¹."], ["Atomic", "Photoelectric effect", "ஒளிமின் விளைவு", "hν = hν₀ + ½mv²", "Photon energy = work function + kinetic energy of the electron.", "ஃபோட்டான் ஆற்றல் = வேலைச் சார்பு + எலக்ட்ரானின் இயக்க ஆற்றல்."], ["Atomic", "Nodes in an orbital", "ஆர்பிட்டால் நிலைமுனைகள்", "radial = n − l − 1 · angular = l · total = n − 1", "Example: 3p has 1 radial and 1 angular node.", "எ.கா. 3p-இல் 1 ஆர, 1 கோண நிலைமுனை."], ["Physical", "Ideal gas equation", "நல்லியல்பு வாயு சமன்பாடு", "PV = nRT", "R = 0.0821 L atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹.", "R = 0.0821 L atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹."], ["Physical", "van der Waals equation", "வான்டர்வால்ஸ் சமன்பாடு", "(P + an²/V²)(V − nb) = nRT", "a corrects for attraction, b for molecular volume.", "a ஈர்ப்புக்கும், b மூலக்கூறு கனஅளவுக்கும் திருத்தம்."], ["Physical", "Molecular speeds", "மூலக்கூறு வேகங்கள்", "u_rms = √(3RT/M) · u_av = √(8RT/πM) · u_mp = √(2RT/M)", "Ratio u_mp : u_av : u_rms = 1 : 1.128 : 1.224.", "விகிதம் u_mp : u_av : u_rms = 1 : 1.128 : 1.224."], ["Physical", "Graham’s law", "கிரஹாம் விதி", "r₁/r₂ = √(M₂/M₁)", "Lighter gases diffuse faster.", "இலேசான வாயுக்கள் வேகமாக விரவுகின்றன."], ["Physical", "First law", "முதல் விதி", "ΔU = q + w · ΔH = ΔU + Δn_g RT", "w = −p_ext ΔV for expansion against constant pressure.", "மாறா அழுத்தத்திற்கு எதிரான விரிவுக்கு w = −p_ext ΔV."], ["Physical", "Isothermal reversible work", "சமவெப்ப மீள் வேலை", "w = −2.303 nRT log(V₂/V₁)", "For an ideal gas at constant T, ΔU = 0 and q = −w.", "மாறா T-இல் நல்லியல்பு வாயுவுக்கு ΔU = 0, q = −w."], ["Physical", "Gibbs energy", "கிப்ஸ் ஆற்றல்", "ΔG = ΔH − TΔS · ΔG° = −2.303 RT log K", "ΔG < 0 means spontaneous.", "ΔG < 0 எனில் தன்னிச்சையானது."], ["Physical", "Entropy change", "என்ட்ரோபி மாற்றம்", "ΔS = q_rev/T · ΔS_fus = ΔH_fus/T_m", "Units J K⁻¹ mol⁻¹.", "அலகு J K⁻¹ mol⁻¹."], ["Physical", "Nernst equation", "நெர்ன்ஸ்ட் சமன்பாடு", "E = E° − (0.0591/n) log Q", "At 298 K. At equilibrium E = 0 and Q = K.", "298 K-இல். சமநிலையில் E = 0, Q = K."], ["Physical", "Cell EMF and Gibbs energy", "மின்கல emf, கிப்ஸ் ஆற்றல்", "ΔG° = −nFE°cell", "F = 96485 C mol⁻¹. E° > 0 means spontaneous.", "F = 96485 C mol⁻¹. E° > 0 எனில் தன்னிச்சையானது."], ["Physical", "Kohlrausch’s law", "கோல்ராஷ் விதி", "Λ°m = ν₊λ°₊ + ν₋λ°₋", "Used to find Λ°m of weak electrolytes.", "வலிமை குறைந்த மின்பகுளிகளின் Λ°m காண உதவுகிறது."], ["Physical", "First-order kinetics", "முதல் வகை வினைவேகம்", "k = (2.303/t) log([A]₀/[A]) · t½ = 0.693/k", "t½ does not depend on concentration.", "t½ செறிவைச் சார்ந்ததல்ல."], ["Physical", "Zero and second order", "பூஜ்ய, இரண்டாம் வகை", "t½ (zero) = [A]₀/2k · t½ (second) = 1/(k[A]₀)", "Zero order: [A] = [A]₀ − kt.", "பூஜ்ய வகை: [A] = [A]₀ − kt."], ["Physical", "Arrhenius equation", "அர்ஹீனியஸ் சமன்பாடு", "k = A e^(−Ea/RT) · log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂)", "A 10 K rise usually doubles or triples k.", "10 K உயர்வு k-ஐ பொதுவாக 2–3 மடங்காக்கும்."], ["Physical", "Henderson equation", "ஹெண்டர்சன் சமன்பாடு", "pH = pKa + log([A⁻]/[HA])", "For a basic buffer: pOH = pKb + log([BH⁺]/[B]).", "காரத் தாங்கல்: pOH = pKb + log([BH⁺]/[B])."], ["Physical", "pH and Kw", "pH, Kw", "pH + pOH = 14 · Kw = [H⁺][OH⁻] = 1 × 10⁻¹⁴", "At 298 K.", "298 K-இல்."], ["Physical", "Raoult’s law", "ரவுல்ட் விதி", "p_A = x_A p°_A · (p° − p)/p° = x_solute", "Relative lowering of vapour pressure equals the mole fraction of solute.", "ஆவி அழுத்தத்தின் ஒப்புக் குறைவு = கரைபொருளின் மோல் பின்னம்."], ["Physical", "Colligative properties", "கூட்டுப் பண்புகள்", "ΔT_b = i K_b m · ΔT_f = i K_f m · π = iCRT", "i = van’t Hoff factor (e.g. NaCl ≈ 2).", "i = வான்ட் ஹாஃப் காரணி (எ.கா. NaCl ≈ 2)."], ["Physical", "Bragg’s law", "பிராக் விதி", "nλ = 2d sin θ", "X-ray diffraction from crystal planes.", "படிகத் தளங்களிலிருந்து X-கதிர் விளிம்பு விளைவு."], ["Physical", "Density of a unit cell", "அலகுக் கூட்டின் அடர்த்தி", "ρ = Z M / (a³ N_A)", "Z = 1 (sc), 2 (bcc), 4 (fcc).", "Z = 1 (sc), 2 (bcc), 4 (fcc)."], ["Inorganic", "Spin-only magnetic moment", "சுழற்சி-மட்டும் காந்தத் திருப்புத்திறன்", "μ = √(n(n + 2)) BM", "n = 1, 2, 3, 4, 5 gives 1.73, 2.83, 3.87, 4.90, 5.92 BM.", "n = 1–5 → 1.73, 2.83, 3.87, 4.90, 5.92 BM."], ["Inorganic", "CFSE (octahedral)", "படிகப்புல நிலைப்படுத்தும் ஆற்றல்", "CFSE = (−0.4 n_t₂g + 0.6 n_eg) Δo", "Tetrahedral: (−0.6 n_e + 0.4 n_t₂) Δt, Δt ≈ 4/9 Δo.", "நான்முகி: (−0.6 n_e + 0.4 n_t₂) Δt, Δt ≈ 4/9 Δo."], ["Inorganic", "Bond order", "பிணைப்பு வரிசை", "B.O. = (N_b − N_a)/2", "Higher bond order: shorter, stronger bond.", "அதிக பிணைப்பு வரிசை: குறுகிய, வலிமையான பிணைப்பு."], ["Inorganic", "Formal charge", "முறைசார் மின்சுமை", "FC = V − N − B/2", "V valence, N non-bonding, B bonding electrons.", "V இணைதிறன், N பிணைப்பில்லா, B பிணைப்பு எலக்ட்ரான்கள்."], ["Inorganic", "Effective atomic number", "பயனுறு அணு எண்", "EAN = Z − O.S. + 2 × CN", "Often equals the next noble gas (36, 54, 86).", "பெரும்பாலும் அடுத்த மந்த வாயுவின் எண் (36, 54, 86)."], ["Inorganic", "Radius ratio rules", "ஆர விகித விதிகள்", "r⁺/r⁻: 0.225–0.414 CN 4 · 0.414–0.732 CN 6 · 0.732–1 CN 8", "Tetrahedral, octahedral (NaCl), cubic (CsCl).", "நான்முகி, எண்முகி (NaCl), கனசதுரம் (CsCl)."], ["Inorganic", "Hybridisation (steric number)", "இனக்கலப்பு (இணைகளின் எண்)", "SN = ½(V + M − c + a)", "V valence e⁻ of centre, M monovalent atoms, c cation charge, a anion charge. 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d².", "V மைய இணைதிறன் e⁻, M ஒற்றை இணைதிறன் அணுக்கள், c/a மின்சுமை. 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d²."], ["Organic", "Degree of unsaturation", "நிறைவுறாத் தன்மை அளவு", "DU = C − H/2 − X/2 + N/2 + 1", "Each ring or π bond counts 1 (benzene = 4).", "ஒவ்வொரு வளையம் அல்லது π பிணைப்புக்கும் 1 (பென்சீன் = 4)."], ["Organic", "Hückel’s rule", "ஹக்கல் விதி", "(4n + 2) π electrons → aromatic", "Cyclic, planar, fully conjugated. 4n π electrons → antiaromatic.", "வளையம், தளம், முழு இணைவு. 4n π எலக்ட்ரான்கள் → எதிர் அரோமாட்டிக்."], ["Organic", "Stereoisomers", "திண்ம மாற்றியங்கள்", "Number = 2ⁿ", "n = number of chiral centres (fewer if a meso form exists).", "n = கைரல் மையங்கள் (மீசோ இருந்தால் குறையும்)."], ["Organic", "Specific rotation and ee", "தன் சுழற்சி, ee", "[α] = α/(l · c) · ee % = (observed [α] / pure [α]) × 100", "l in dm, c in g mL⁻¹.", "l dm-இல், c g mL⁻¹-இல்."], ["Constants", "Key constants", "முக்கிய மாறிலிகள்", "N_A = 6.022 × 10²³ · h = 6.626 × 10⁻³⁴ J s · F = 96485 C · k_B = 1.38 × 10⁻²³ J K⁻¹", "1 eV = 1.602 × 10⁻¹⁹ J · 1 atm = 101325 Pa.", "1 eV = 1.602 × 10⁻¹⁹ J · 1 atm = 101325 Pa."]];
+const FCAT=[['All','அனைத்தும்'],['Atomic','அணு அமைப்பு'],['Physical','இயற்பியல் வேதியியல்'],['Inorganic','கனிம வேதியியல்'],['Organic','கரிம வேதியியல்'],['Constants','மாறிலிகள்']];let fcat='All';
+function drawFC(){$('#fchips').innerHTML=FCAT.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===fcat}">${c[0]} · ${c[1]} (${c[0]==='All'?FC.length:FC.filter(f=>f[0]===c[0]).length})</button>`).join('');
+ $('#fgrid').innerHTML=FC.filter(f=>fcat==='All'||f[0]===fcat).map(f=>`<button class="fc" aria-label="${esc(f[1])}: tap to flip"><span class="fi"><span class="ff"><em>${esc(f[0])}</em><b>${esc(f[1])}</b><small>${esc(f[2])}</small><i>Tap to see the formula ↻</i></span><span class="fb"><code>${esc(f[3])}</code><span>${esc(f[4])}</span><small>${esc(f[5])}</small></span></span></button>`).join('')}
+$('#fchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){fcat=b.dataset.c;drawFC()}});
+$('#fgrid').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)b.classList.toggle('flip')});
+drawFC();
 /* ---------- quiz ---------- */
 const QT=['Atomic structure','Chemical bonding','Coordination','p, d, f block','Organic & stereo','Mechanisms','Thermodynamics','Kinetics','Electrochemistry','States of matter'];
 const QZ=[
@@ -847,7 +889,7 @@ new MutationObserver(()=>{col();render()}).observe(document.documentElement,{att
 </script>
 <script>
 {
-const D={"New: Interactive virtual lab":"புதியது: ஊடாடும் மெய்நிகர் ஆய்வகம்","Change the variables yourself, watch live graphs, then test yourself. English + தமிழ்.":"மாறிகளை நீங்களே மாற்றி, நேரடி வரைபடங்களைப் பார்த்து, பின் உங்களைச் சோதியுங்கள். ஆங்கிலம் + தமிழ்.","Open interactive lab →":"ஊடாடும் ஆய்வகத்தைத் திற →","Interactive lab":"ஊடாடும் ஆய்வகம்","Question bank":"வினா வங்கி","NEET / JEE Chemistry Question Bank · online practice":"NEET / JEE வேதியியல் வினா வங்கி · இணையப் பயிற்சி","200 MCQs · English + Tamil · answers and explanations":"200 வினாக்கள் · ஆங்கிலம் + தமிழ் · விடைகள், விளக்கங்கள்","NEET / JEE Chemistry Question Bank · PDF":"NEET / JEE வேதியியல் வினா வங்கி · PDF","English + Tamil · 62 pages · PDF · 0.8 MB":"ஆங்கிலம் + தமிழ் · 62 பக்கங்கள் · PDF · 0.8 MB","Explore":"ஆராய்க","Watch and learn":"பார்த்துக் கற்க","Calculate":"கணக்கிடுக","Practise":"பயிற்சி செய்க","What we teach":"நாங்கள் கற்பிப்பவை","Read and revise":"படித்து மீள்பார்வை","Enrol":"சேருங்கள்","Exams covered":"தேர்வுகள்","Interactive elements":"ஊடாடும் தனிமங்கள்","Animated lab lessons":"அசைவூட்டப் பாடங்கள்","Practice questions":"பயிற்சி வினாக்கள்","Mediums: Tamil, English":"வழிகள்: தமிழ், ஆங்கிலம்","Admissions open · Tamil & English medium":"சேர்க்கை நடைபெறுகிறது · தமிழ், ஆங்கில வழி","Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.":"தருமபுரியில் தேர்வை மையமாகக் கொண்ட வேதியியல் பயிற்சி, நேரடியாகவும் இணையத்திலும்.","WhatsApp":"WhatsApp","Dharmapuri, Tamil Nadu":"தருமபுரி, தமிழ்நாடு","Director: M. Aravindan":"இயக்குநர்: மு. அரவிந்தன்","© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri":"© 2026 அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி","Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
+const D={"Exams":"தேர்வுகள்","Formulas":"சூத்திரங்கள்","Plan ahead":"முன்கூட்டியே திட்டமிடுங்கள்","Exam countdown":"தேர்வு நாள் எண்ணிக்கை","Days left for the coming exams. Dates checked on 26 Dec 2026. Always confirm on the official website.":"வரவிருக்கும் தேர்வுகளுக்கு மீதமுள்ள நாட்கள். 26 டிசம்பர் 2026 அன்று சரிபார்க்கப்பட்டது. அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யவும்.","Revise fast":"விரைவான மீள்பார்வை","Formula and quick-revision cards":"சூத்திர, விரைவு மீள்பார்வை அட்டைகள்","Tap a card to flip it. Must-know formulas for NEET, JEE and TRB, with what each symbol means.":"அட்டையைத் தொட்டுத் திருப்புங்கள். NEET, JEE, TRB-க்கு அவசியமான சூத்திரங்கள், ஒவ்வொரு குறியீட்டின் பொருளுடன்.","New: Interactive virtual lab":"புதியது: ஊடாடும் மெய்நிகர் ஆய்வகம்","Change the variables yourself, watch live graphs, then test yourself. English + தமிழ்.":"மாறிகளை நீங்களே மாற்றி, நேரடி வரைபடங்களைப் பார்த்து, பின் உங்களைச் சோதியுங்கள். ஆங்கிலம் + தமிழ்.","Open interactive lab →":"ஊடாடும் ஆய்வகத்தைத் திற →","Interactive lab":"ஊடாடும் ஆய்வகம்","Question bank":"வினா வங்கி","NEET / JEE Chemistry Question Bank · online practice":"NEET / JEE வேதியியல் வினா வங்கி · இணையப் பயிற்சி","200 MCQs · English + Tamil · answers and explanations":"200 வினாக்கள் · ஆங்கிலம் + தமிழ் · விடைகள், விளக்கங்கள்","NEET / JEE Chemistry Question Bank · PDF":"NEET / JEE வேதியியல் வினா வங்கி · PDF","English + Tamil · 62 pages · PDF · 0.8 MB":"ஆங்கிலம் + தமிழ் · 62 பக்கங்கள் · PDF · 0.8 MB","Explore":"ஆராய்க","Watch and learn":"பார்த்துக் கற்க","Calculate":"கணக்கிடுக","Practise":"பயிற்சி செய்க","What we teach":"நாங்கள் கற்பிப்பவை","Read and revise":"படித்து மீள்பார்வை","Enrol":"சேருங்கள்","Exams covered":"தேர்வுகள்","Interactive elements":"ஊடாடும் தனிமங்கள்","Animated lab lessons":"அசைவூட்டப் பாடங்கள்","Practice questions":"பயிற்சி வினாக்கள்","Mediums: Tamil, English":"வழிகள்: தமிழ், ஆங்கிலம்","Admissions open · Tamil & English medium":"சேர்க்கை நடைபெறுகிறது · தமிழ், ஆங்கில வழி","Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.":"தருமபுரியில் தேர்வை மையமாகக் கொண்ட வேதியியல் பயிற்சி, நேரடியாகவும் இணையத்திலும்.","WhatsApp":"WhatsApp","Dharmapuri, Tamil Nadu":"தருமபுரி, தமிழ்நாடு","Director: M. Aravindan":"இயக்குநர்: மு. அரவிந்தன்","© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri":"© 2026 அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி","Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
 "AROMA TRB Chemistry Coaching Centre":"அரோமா TRB வேதியியல் பயிற்சி மையம்","Dharmapuri · classroom and online":"தருமபுரி · நேரடி மற்றும் இணைய வகுப்புகள்",
 "Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.":"இயக்குநர் மு. அரவிந்தன் வழங்கும் தேர்வு நோக்கிலான வேதியியல் பயிற்சி. ஊடாடும் தனிம அட்டவணை, அசைவூட்ட ஆய்வகப் பாடங்கள், பயிற்சிக் கருவிகள், தொடர் தேர்வுகள்.",
 "Join a batch":"வகுப்பில் சேர","Free mock test":"இலவச மாதிரித் தேர்வு","Admissions open":"சேர்க்கை நடைபெறுகிறது",
@@ -881,7 +923,7 @@ const D={"New: Interactive virtual lab":"புதியது: ஊடாடு�
 "Prepare WhatsApp enquiry":"WhatsApp விசாரணையைத் தயாரி","Open WhatsApp to send":"அனுப்ப WhatsApp-ஐத் திற",
 "AROMA TRB Chemistry Coaching Centre, Dharmapuri, Tamil Nadu":"அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி, தமிழ்நாடு","M. Aravindan":"மு. அரவிந்தன்"};
 const skip=new Set(['SCRIPT','STYLE','CANVAS','svg']);const orig=new Map();
-function walk(n,f){for(const c of n.childNodes){if(c.nodeType===3)f(c);else if(c.nodeType===1&&!skip.has(c.nodeName)&&!c.closest('#pt,#qs,#cap,#chap,#mtab'))walk(c,f)}}
+function walk(n,f){for(const c of n.childNodes){if(c.nodeType===3)f(c);else if(c.nodeType===1&&!skip.has(c.nodeName)&&!c.closest('#pt,#qs,#cap,#chap,#mtab,#cd,#cdnext,#fgrid,#fchips'))walk(c,f)}}
 function apply(ta){walk(document.body,t=>{if(!orig.has(t))orig.set(t,t.nodeValue);const o=orig.get(t),k=o.trim();if(!k)return;const tr=D[k];if(!tr)return;t.nodeValue=ta?o.replace(k,tr):o});
  document.documentElement.lang=ta?'ta':'en';const q=document.getElementById('q');if(q)q.placeholder=ta?'தேடு: Fe, gold, 29…':'Search: Fe, gold, 29…';
  const b=document.getElementById('lang');if(b){b.textContent=ta?'English':'தமிழ்';b.setAttribute('aria-label',ta?'Switch to English':'தமிழில் காண்க')}

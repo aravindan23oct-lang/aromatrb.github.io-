@@ -242,23 +242,133 @@ html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3{font-family:Sora,"Noto Sans T
 html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 @media(max-width:600px){.lang{order:-1;margin-left:0}}
 </style>
+<style id="theme4">
+/* Redesign: glowing hero, animated flask, stats strip, eyebrows, reveal-on-scroll, richer cards and footer */
+:root{--g1:#f3d27a;--g2:#B8860B;--ring:0 0 0 1px light-dark(rgba(16,32,64,.06),rgba(255,255,255,.06))}
+body{font-feature-settings:"ss01","cv11"}
+::selection{background:#f3d27a;color:#16294f}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#B8860B,#f3d27a,#fff0c4);pointer-events:none}
+nav{position:sticky}
+nav .links a.on{opacity:1;background:rgba(243,210,122,.16);color:#f3d27a}
+.logo{letter-spacing:.01em}
+.logo i{border-radius:10px;font-family:Sora,sans-serif;position:relative}
+.logo i::after{content:"";position:absolute;inset:-4px;border-radius:13px;border:1px solid rgba(243,210,122,.45)}
+/* hero */
+.hero{padding-block:clamp(56px,8vw,120px) clamp(92px,10vw,150px)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(243,210,122,.28),transparent 65%);filter:blur(10px);animation:glow 9s ease-in-out infinite alternate;pointer-events:none}
+@media(max-width:520px){.kick{font-size:13px;border-radius:16px}}
+@keyframes glow{to{transform:translate(-60px,50px) scale(1.15)}}
+.kick{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(243,210,122,.35);font-size:14px;font-weight:600;color:#f3d27a;margin-bottom:22px}
+.lang{flex:none;white-space:nowrap}
+.kick b{white-space:nowrap;flex:none;background:linear-gradient(135deg,#f6dc8e,#B8860B);color:#16294f;border-radius:99px;padding:3px 10px;font-size:12px;letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,5.8vw,68px);line-height:1.02;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 span{font-size:.5em;margin-top:14px}
+.hero .acts .btn{min-height:50px;padding:0 22px;font-size:16px}
+.btn.gold{position:relative;overflow:hidden}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.exams b{transition:background .2s,transform .2s}
+.exams b:hover{background:rgba(243,210,122,.2);transform:translateY(-2px)}
+.art{position:relative;display:grid;place-items:center}
+.art::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(243,210,122,.35);animation:spin 40s linear infinite}
+.art::after{content:"";position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(86,140,255,.28),transparent 70%)}
+.flask{position:relative;z-index:1;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+#bub circle{animation:rise 3.2s ease-in infinite;transform-box:fill-box}
+#bub circle:nth-child(2){animation-delay:.8s;animation-duration:3.8s}
+#bub circle:nth-child(3){animation-delay:1.6s;animation-duration:2.9s}
+#bub circle:nth-child(4){animation-delay:2.2s;animation-duration:3.4s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.hex{animation:spin 24s linear infinite;transform-box:fill-box;transform-origin:center}
+.orbit{position:absolute;z-index:2;width:12px;height:12px;border-radius:50%;background:#f3d27a;box-shadow:0 0 16px 4px rgba(243,210,122,.7);top:50%;left:50%;offset-path:circle(43% at 50% 50%);animation:orb 9s linear infinite}
+@supports not (offset-path:circle(10%)){.orbit{display:none}}
+.art .orbit{position:absolute;top:0;left:0}
+@keyframes orb{to{offset-distance:100%}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,6vw,90px);display:block;color:var(--bg)}
+/* stats */
+.stats{position:relative;z-index:3;margin:clamp(-70px,-6vw,-48px) auto 0;max-width:1240px;padding-inline:max(5vw,16px)}
+.stats .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-radius:22px;box-shadow:var(--sh2),var(--ring);overflow:hidden}
+.stat{padding:22px 18px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(26px,3vw,38px) Sora,sans-serif;background:linear-gradient(135deg,#1F3864,#3a66ad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stat span{font-size:14px;color:var(--mut);font-weight:500}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{background-image:linear-gradient(135deg,#f3d27a,#fff0c4)}}
+:root[data-theme=dark] .stat b{background-image:linear-gradient(135deg,#f3d27a,#fff0c4)}
+@media(max-width:860px){.stats .in{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(3){border-right:0}.stat:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:520px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:1px solid var(--line)!important;border-top:1px solid var(--line)}.stat:nth-child(2n){border-right:0!important}.stat:nth-child(-n+2){border-top:0}.stat:last-child{grid-column:1/-1;border-right:0!important}}
+/* section heads */
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 13px Inter,"Noto Sans Tamil",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.eye::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.contact .eye,.dlcol.stu .eye{color:#f3d27a}
+h2::after{width:64px;height:5px}
+#table{padding-top:clamp(56px,7vw,96px)}
+/* table frame */
+#table .scroll{border:0;box-shadow:var(--sh2),var(--ring);background:linear-gradient(180deg,var(--bg),var(--soft))}
+.chip{background:var(--bg);box-shadow:var(--sh)}
+/* lab */
+.screen{outline:6px solid light-dark(rgba(31,56,100,.06),rgba(255,255,255,.05))}
+.chap button[aria-current=true]{background:linear-gradient(90deg,light-dark(#fff8e6,#2a2512),var(--bg))}
+/* courses */
+.course{position:relative;overflow:hidden;padding:24px;gap:10px;background:var(--bg);box-shadow:var(--sh),var(--ring)}
+.course::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#1F3864,#B8860B,#f3d27a);transform:scaleX(.18);transform-origin:0;transition:transform .35s}
+.course:hover::before{transform:scaleX(1)}
+.ctile{width:54px;height:60px;border-radius:12px;padding:5px 7px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#1F3864,#2c5291);color:#fff;box-shadow:0 8px 18px rgba(31,56,100,.3)}
+.ctile small{font-size:10px;opacity:.8;font-variant-numeric:tabular-nums}
+.ctile b{font:800 22px Sora,sans-serif;line-height:1;color:#f3d27a}
+.course:nth-child(even) .ctile{background:linear-gradient(150deg,#B8860B,#dcaa25)}
+.course:nth-child(even) .ctile b{color:#16294f}
+.mode{position:relative;overflow:hidden;padding:26px}
+.mode::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(243,210,122,.12)}
+/* materials */
+.file{position:relative;padding-right:44px}
+.file::after{content:"↓";position:absolute;right:14px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:light-dark(#fff3d1,#3a3115);color:var(--gold2)}
+.stu .file::after{content:"→";background:rgba(243,210,122,.2);color:#f3d27a}
+.mats div{transition:transform .2s,box-shadow .2s}
+.mats div:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.mats h3{display:flex;align-items:center;gap:10px}
+.mats h3::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#f3d27a,#B8860B);rotate:45deg}
+/* contact */
+.cline>div{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+form input:focus,form select:focus{border-color:#f3d27a;background:rgba(255,255,255,.12)}
+/* footer */
+.foot{background:#0a1730;color:#b9c5dc;font-size:15px;padding:clamp(40px,5vw,64px) max(5vw,16px) 0}
+.foot .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr}}
+.foot h4{font:700 15px Sora,"Noto Sans Tamil",sans-serif;color:#f3d27a;margin:0 0 12px}
+.foot p{max-width:40ch;margin-top:12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none;color:#dbe4f5}
+.foot a:hover{color:#f3d27a}
+.foot .logo{color:#fff}
+.foot .base{max-width:1240px;margin:36px auto 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+/* floating WhatsApp */
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ping 2.4s ease-out infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+/* reveal */
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}.hero::after,.art::before,.flask,#bub circle,.hex,.orbit,.btn.gold::after,.fab::before{animation:none}.course::before{transition:none}}
+</style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="adm" id="adm"><div class="wrap"><b>Admissions open</b><span>PG-TRB · UG-TRB · TNPSC CTS · CSIR-NET · NEET · JEE chemistry batches, classroom in Dharmapuri and online</span><a href="https://wa.me/919786710501">WhatsApp 97867 10501</a><button id="admx" aria-label="Close banner">×</button></div></div>
-<nav><div class="wrap">
+<nav><div class="prog" id="prog"></div><div class="wrap">
 <a class="logo" href="#top"><i>Ar</i>AROMA TRB</a>
 <div class="links"><a href="#table">Periodic table</a><a href="#lab">Virtual lab</a><a href="#tools">Tools</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a><a href="mock-test.html">Mock test</a><button class="lang" id="lang" aria-label="தமிழில் காண்க">தமிழ்</button></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
 <div>
+<p class="kick"><b>2026–27</b>Admissions open · Tamil &amp; English medium</p>
 <h1>AROMA TRB Chemistry Coaching Centre<span>Dharmapuri · classroom and online</span></h1>
 <p>Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.</p>
 <div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="mock-test.html">Free mock test</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
 <div class="exams"><b>PG-TRB</b><b>UG-TRB</b><b>CSIR-NET</b><b>SET</b><b>GATE</b><b>NEET</b><b>JEE</b></div>
 </div>
-<svg class="flask" viewBox="0 0 400 340" role="img" aria-label="Conical flask with a bubbling gold solution beside a hexagon molecule">
+<div class="art"><span class="orbit"></span><svg class="flask" viewBox="0 0 400 340" role="img" aria-label="Conical flask with a bubbling gold solution beside a hexagon molecule">
 <defs><linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#B8860B"/></linearGradient>
 <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
 <ellipse cx="190" cy="318" rx="130" ry="12" fill="#0e1d38"/>
@@ -267,20 +377,30 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 <rect x="150" y="28" width="80" height="16" rx="5" fill="#dfe7f5"/>
 <g fill="#fff" opacity=".85" id="bub"><circle cx="150" cy="260" r="6"/><circle cx="200" cy="280" r="9"/><circle cx="240" cy="250" r="5"/><circle cx="175" cy="235" r="4"/></g>
 <path d="M140 200h100" stroke="#dfe7f5" stroke-width="2" opacity=".5"/><path d="M128 180h50" stroke="#dfe7f5" stroke-width="2" opacity=".5"/>
-<g transform="translate(320 90)" stroke="#f3d27a" stroke-width="4" fill="none"><path d="M0-46 40-23v46L0 46-40 23v-46z"/><path d="M-26-13v26M0 33 26 17M0-33 26-17" opacity=".7"/></g>
+<g transform="translate(320 90)"><g class="hex" stroke="#f3d27a" stroke-width="4" fill="none"><path d="M0-46 40-23v46L0 46-40 23v-46z"/><path d="M-26-13v26M0 33 26 17M0-33 26-17" opacity=".7"/></g></g>
 <g font-family="Sora" font-weight="800" fill="#f3d27a"><text x="30" y="80" font-size="30">H₂O</text><text x="290" y="200" font-size="26">pH</text></g>
-</svg>
-</div></header>
+</svg></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60c180-40 360-50 540-28s360 52 540 34 270-48 360-42v66H0z"/></svg>
+</header>
+
+<div class="stats"><div class="in">
+<div class="stat"><b>7</b><span>Exams covered</span></div>
+<div class="stat"><b>118</b><span>Interactive elements</span></div>
+<div class="stat"><b>7</b><span>Animated lab lessons</span></div>
+<div class="stat"><b>106</b><span>Practice questions</span></div>
+<div class="stat"><b>2</b><span>Mediums: Tamil, English</span></div>
+</div></div>
 
 <section class="band" id="table"><div class="wrap">
-<h2>Interactive periodic table</h2>
+<p class="eye">Explore</p><h2>Interactive periodic table</h2>
 <p class="lead">Tap any element for its atomic mass, electron configuration, block and a live Bohr model. Search by name, symbol or atomic number, or highlight a family.</p>
 <div class="ptools"><input id="q" type="search" placeholder="Search: Fe, gold, 29…" aria-label="Search elements"><div class="chips" id="chips"></div></div>
 <div class="scroll"><div class="pt" id="pt"></div></div>
 </div></section>
 
 <section class="band lab" id="lab"><div class="wrap">
-<h2>Virtual lab videos</h2>
+<p class="eye">Watch and learn</p><h2>Virtual lab videos</h2>
 <p class="lead">Animated lessons drawn live from real equations, from titration to crystal field theory. Play, pause or drag the timeline to any moment; captions explain each step.</p>
 <div class="player">
 <div class="screen">
@@ -294,7 +414,7 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 
 <section class="band" id="tools"><div class="wrap two">
 <div class="panel">
-<h2>Molar mass calculator</h2>
+<p class="eye">Calculate</p><h2>Molar mass calculator</h2>
 <p class="lead">Handles brackets and hydrates, such as K4[Fe(CN)6] or CuSO4·5H2O.</p>
 <div class="mm"><input id="f" value="CuSO4·5H2O" aria-label="Chemical formula" autocomplete="off" spellcheck="false"></div>
 <div class="pre" id="pre"></div>
@@ -303,7 +423,7 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 <div class="scroll"><table><thead><tr><th>Element</th><th class="n">Atoms</th><th class="n">Mass</th><th class="n">%</th><th style="width:30%">Share</th></tr></thead><tbody id="mtab"></tbody></table></div>
 </div>
 <div class="panel" id="quiz">
-<h2>Practice questions</h2>
+<p class="eye">Practise</p><h2>Practice questions</h2>
 <p class="lead">106 exam-style questions across 10 topics. Each set shows 10 at random. <span class="score" id="score"></span></p>
 <div class="chips" id="qtop" style="margin-top:12px"></div>
 <div id="qs"></div>
@@ -312,7 +432,7 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 </div></section>
 
 <section class="band" id="courses" style="background:var(--card)"><div class="wrap">
-<h2>Courses</h2>
+<p class="eye">What we teach</p><h2>Courses</h2>
 <p class="lead">Chemistry coaching for teacher-recruitment, research-fellowship and entrance exams, with part tests, unit tests and full-length model papers.</p>
 <div class="grid3" id="clist"></div>
 <div class="modes">
@@ -322,7 +442,7 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 </div></section>
 
 <section class="band" id="materials"><div class="wrap">
-<h2>Study materials</h2>
+<p class="eye">Read and revise</p><h2>Study materials</h2>
 <p class="lead">Prepared at AROMA TRB in Tamil and English medium, and given to enrolled students.</p>
 <div class="dl">
 <div class="dlcol"><h3>Free downloads</h3><p class="dlnote">Open to everyone.</p>
@@ -348,7 +468,7 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
-<h2>Join the next batch</h2>
+<p class="eye">Enrol</p><h2>Join the next batch</h2>
 <p class="lead">Call, WhatsApp or send an enquiry. We will share batch timings, fees and the test schedule.</p>
 <div class="cgrid">
 <div class="cline">
@@ -366,7 +486,12 @@ html[lang=ta] .hero h1{font-size:clamp(32px,4.4vw,50px)}
 </form>
 </div>
 </div></section>
-<footer class="band" style="padding-block:20px"><div class="wrap"><span>© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri</span><span>Director: M. Aravindan · 97867 10501</span></div></footer>
+<footer class="foot"><div class="cols">
+<div><a class="logo" href="#top"><i>Ar</i>AROMA TRB</a><p>Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#table">Periodic table</a></li><li><a href="#lab">Virtual lab</a></li><li><a href="mock-test.html">Mock test</a></li><li><a href="#materials">Materials</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+919786710501">97867 10501</a></li><li><a href="https://wa.me/919786710501">WhatsApp</a></li><li><a href="mailto:aravindan23oct@gmail.com">aravindan23oct@gmail.com</a></li><li>Dharmapuri, Tamil Nadu</li></ul></div>
+</div><div class="base"><span>© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri</span><span>Director: M. Aravindan</span></div></footer>
+<a class="fab" href="https://wa.me/919786710501" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <script>
 {
@@ -546,13 +671,14 @@ $('#qs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 $('#qreset').addEventListener('click',newSet);
 newSet();
 /* ---------- courses ---------- */
+const CT=[['Pg','01'],['Ug','02'],['Ns','03'],['Ga','04'],['Ne','05'],['Je','06']];
 const CR=[['PG-TRB Chemistry','Post Graduate Assistant','Inorganic, organic, physical and analytical chemistry unit by unit, with bilingual model papers and full-length tests.'],
 ['UG-TRB Chemistry','Graduate Assistant','Concept classes, topic-wise MCQ practice and a part-test series in the OMR pattern.'],
 ['CSIR-NET and SET','Chemical Sciences','Advanced inorganic, organic and physical chemistry with problem solving from previous papers.'],
 ['GATE Chemistry','CY paper','Physical, inorganic and organic chemistry with numerical-answer practice.'],
 ['NEET Chemistry','Medical entrance','NCERT-based concepts, previous-year questions with solutions and regular tests.'],
 ['JEE Chemistry','Main and Advanced','Physical, organic and inorganic chemistry with part tests and unit tests.']];
-$('#clist').innerHTML=CR.map(c=>`<div class="course"><em>${c[1]}</em><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('');
+$('#clist').innerHTML=CR.map((c,i)=>`<div class="course"><span class="ctile" aria-hidden="true"><small>${CT[i][1]}</small><b>${CT[i][0]}</b></span><em>${c[1]}</em><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('');
 /* ---------- enquiry ---------- */
 $('#enq').addEventListener('submit',ev=>{ev.preventDefault();const t=`Hello AROMA TRB, I am ${$('#ename').value.trim()}. I would like to join the ${$('#eexam').value} chemistry batch (${$('#emode').value}). Please share timings and fees.`;const a=$('#ewa');a.href='https://wa.me/919786710501?text='+encodeURIComponent(t);a.hidden=false;a.focus()});
 /* ---------- virtual lab ---------- */
@@ -715,7 +841,7 @@ new MutationObserver(()=>{col();render()}).observe(document.documentElement,{att
 </script>
 <script>
 {
-const D={"Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
+const D={"Explore":"ஆராய்க","Watch and learn":"பார்த்துக் கற்க","Calculate":"கணக்கிடுக","Practise":"பயிற்சி செய்க","What we teach":"நாங்கள் கற்பிப்பவை","Read and revise":"படித்து மீள்பார்வை","Enrol":"சேருங்கள்","Exams covered":"தேர்வுகள்","Interactive elements":"ஊடாடும் தனிமங்கள்","Animated lab lessons":"அசைவூட்டப் பாடங்கள்","Practice questions":"பயிற்சி வினாக்கள்","Mediums: Tamil, English":"வழிகள்: தமிழ், ஆங்கிலம்","Admissions open · Tamil & English medium":"சேர்க்கை நடைபெறுகிறது · தமிழ், ஆங்கில வழி","Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.":"தருமபுரியில் தேர்வை மையமாகக் கொண்ட வேதியியல் பயிற்சி, நேரடியாகவும் இணையத்திலும்.","WhatsApp":"WhatsApp","Dharmapuri, Tamil Nadu":"தருமபுரி, தமிழ்நாடு","Director: M. Aravindan":"இயக்குநர்: மு. அரவிந்தன்","© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri":"© 2026 அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி","Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
 "AROMA TRB Chemistry Coaching Centre":"அரோமா TRB வேதியியல் பயிற்சி மையம்","Dharmapuri · classroom and online":"தருமபுரி · நேரடி மற்றும் இணைய வகுப்புகள்",
 "Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.":"இயக்குநர் மு. அரவிந்தன் வழங்கும் தேர்வு நோக்கிலான வேதியியல் பயிற்சி. ஊடாடும் தனிம அட்டவணை, அசைவூட்ட ஆய்வகப் பாடங்கள், பயிற்சிக் கருவிகள், தொடர் தேர்வுகள்.",
 "Join a batch":"வகுப்பில் சேர","Free mock test":"இலவச மாதிரித் தேர்வு","Admissions open":"சேர்க்கை நடைபெறுகிறது",
@@ -762,6 +888,19 @@ if(hid)document.getElementById('adm').hidden=true;
 x?.addEventListener('click',()=>{document.getElementById('adm').hidden=true;try{sessionStorage.setItem('aroma_adm','0')}catch(e){}});
 if(ta)apply(true);
 }
+</script>
+<script>
+{document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=document.querySelectorAll('.band:not(.hero) h2, .band:not(.hero) .lead, .eye, .course, .mode, .panel, .dlcol, .mats>div, .screen, .chap, #table .scroll, .cgrid>*');
+els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%3)*80)+'ms'});
+if(RM||!('IntersectionObserver' in window))els.forEach(e=>e.classList.add('in'));
+else{const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>o.observe(e))}
+const pr=document.getElementById('prog');const links=[...document.querySelectorAll('nav .links a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function sc(){const h=document.documentElement;pr.style.setProperty('--p',Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1)));
+let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s.id}links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',sc,{passive:true});sc();}
 </script>
 </body>
 </html>

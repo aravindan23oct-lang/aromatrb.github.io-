@@ -350,6 +350,9 @@ form input:focus,form select:focus{border-color:#f3d27a;background:rgba(255,255,
 html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}.hero::after,.art::before,.flask,#bub circle,.hex,.orbit,.btn.gold::after,.fab::before{animation:none}.course::before{transition:none}}
+.labcta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#1F3864,#2c5291);color:#fff;box-shadow:var(--sh2)}
+.labcta b{display:block;font:700 18px Sora,"Noto Sans Tamil",sans-serif;color:#f3d27a}
+.labcta span{color:#dbe4f5;font-size:15px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -365,7 +368,7 @@ html.js .rv.in{opacity:1;transform:none}
 <p class="kick"><b>2026–27</b>Admissions open · Tamil &amp; English medium</p>
 <h1>AROMA TRB Chemistry Coaching Centre<span>Dharmapuri · classroom and online</span></h1>
 <p>Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.</p>
-<div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="mock-test.html">Free mock test</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
+<div class="acts"><a class="btn gold" href="#contact">Join a batch</a><a class="btn" href="lab.html">Interactive lab</a><a class="btn" href="mock-test.html">Free mock test</a><a class="btn" href="https://wa.me/919786710501">WhatsApp 97867 10501</a></div>
 <div class="exams"><b>PG-TRB</b><b>UG-TRB</b><b>CSIR-NET</b><b>SET</b><b>GATE</b><b>NEET</b><b>JEE</b></div>
 </div>
 <div class="art"><span class="orbit"></span><svg class="flask" viewBox="0 0 400 340" role="img" aria-label="Conical flask with a bubbling gold solution beside a hexagon molecule">
@@ -402,6 +405,7 @@ html.js .rv.in{opacity:1;transform:none}
 <section class="band lab" id="lab"><div class="wrap">
 <p class="eye">Watch and learn</p><h2>Virtual lab videos</h2>
 <p class="lead">Animated lessons drawn live from real equations, from titration to crystal field theory. Play, pause or drag the timeline to any moment; captions explain each step.</p>
+<div class="labcta"><div><b>New: Interactive virtual lab</b><span>Change the variables yourself, watch live graphs, then test yourself. English + தமிழ்.</span></div><a class="btn gold" href="lab.html">Open interactive lab →</a></div>
 <div class="player">
 <div class="screen">
 <div class="cv"><canvas id="cv" aria-label="Lesson animation"></canvas></div>
@@ -490,7 +494,7 @@ html.js .rv.in{opacity:1;transform:none}
 </div></section>
 <footer class="foot"><div class="cols">
 <div><a class="logo" href="#top"><i>Ar</i>AROMA TRB</a><p>Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.</p></div>
-<div><h4>Explore</h4><ul><li><a href="#table">Periodic table</a></li><li><a href="#lab">Virtual lab</a></li><li><a href="mock-test.html">Mock test</a></li><li><a href="question-bank.html">Question bank</a></li><li><a href="#materials">Materials</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="#table">Periodic table</a></li><li><a href="#lab">Virtual lab</a></li><li><a href="lab.html">Interactive lab</a></li><li><a href="mock-test.html">Mock test</a></li><li><a href="question-bank.html">Question bank</a></li><li><a href="#materials">Materials</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+919786710501">97867 10501</a></li><li><a href="https://wa.me/919786710501">WhatsApp</a></li><li><a href="mailto:aravindan23oct@gmail.com">aravindan23oct@gmail.com</a></li><li>Dharmapuri, Tamil Nadu</li></ul></div>
 </div><div class="base"><span>© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri</span><span>Director: M. Aravindan</span></div></footer>
 <a class="fab" href="https://wa.me/919786710501" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
@@ -843,7 +847,7 @@ new MutationObserver(()=>{col();render()}).observe(document.documentElement,{att
 </script>
 <script>
 {
-const D={"Question bank":"வினா வங்கி","NEET / JEE Chemistry Question Bank · online practice":"NEET / JEE வேதியியல் வினா வங்கி · இணையப் பயிற்சி","200 MCQs · English + Tamil · answers and explanations":"200 வினாக்கள் · ஆங்கிலம் + தமிழ் · விடைகள், விளக்கங்கள்","NEET / JEE Chemistry Question Bank · PDF":"NEET / JEE வேதியியல் வினா வங்கி · PDF","English + Tamil · 62 pages · PDF · 0.8 MB":"ஆங்கிலம் + தமிழ் · 62 பக்கங்கள் · PDF · 0.8 MB","Explore":"ஆராய்க","Watch and learn":"பார்த்துக் கற்க","Calculate":"கணக்கிடுக","Practise":"பயிற்சி செய்க","What we teach":"நாங்கள் கற்பிப்பவை","Read and revise":"படித்து மீள்பார்வை","Enrol":"சேருங்கள்","Exams covered":"தேர்வுகள்","Interactive elements":"ஊடாடும் தனிமங்கள்","Animated lab lessons":"அசைவூட்டப் பாடங்கள்","Practice questions":"பயிற்சி வினாக்கள்","Mediums: Tamil, English":"வழிகள்: தமிழ், ஆங்கிலம்","Admissions open · Tamil & English medium":"சேர்க்கை நடைபெறுகிறது · தமிழ், ஆங்கில வழி","Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.":"தருமபுரியில் தேர்வை மையமாகக் கொண்ட வேதியியல் பயிற்சி, நேரடியாகவும் இணையத்திலும்.","WhatsApp":"WhatsApp","Dharmapuri, Tamil Nadu":"தருமபுரி, தமிழ்நாடு","Director: M. Aravindan":"இயக்குநர்: மு. அரவிந்தன்","© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri":"© 2026 அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி","Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
+const D={"New: Interactive virtual lab":"புதியது: ஊடாடும் மெய்நிகர் ஆய்வகம்","Change the variables yourself, watch live graphs, then test yourself. English + தமிழ்.":"மாறிகளை நீங்களே மாற்றி, நேரடி வரைபடங்களைப் பார்த்து, பின் உங்களைச் சோதியுங்கள். ஆங்கிலம் + தமிழ்.","Open interactive lab →":"ஊடாடும் ஆய்வகத்தைத் திற →","Interactive lab":"ஊடாடும் ஆய்வகம்","Question bank":"வினா வங்கி","NEET / JEE Chemistry Question Bank · online practice":"NEET / JEE வேதியியல் வினா வங்கி · இணையப் பயிற்சி","200 MCQs · English + Tamil · answers and explanations":"200 வினாக்கள் · ஆங்கிலம் + தமிழ் · விடைகள், விளக்கங்கள்","NEET / JEE Chemistry Question Bank · PDF":"NEET / JEE வேதியியல் வினா வங்கி · PDF","English + Tamil · 62 pages · PDF · 0.8 MB":"ஆங்கிலம் + தமிழ் · 62 பக்கங்கள் · PDF · 0.8 MB","Explore":"ஆராய்க","Watch and learn":"பார்த்துக் கற்க","Calculate":"கணக்கிடுக","Practise":"பயிற்சி செய்க","What we teach":"நாங்கள் கற்பிப்பவை","Read and revise":"படித்து மீள்பார்வை","Enrol":"சேருங்கள்","Exams covered":"தேர்வுகள்","Interactive elements":"ஊடாடும் தனிமங்கள்","Animated lab lessons":"அசைவூட்டப் பாடங்கள்","Practice questions":"பயிற்சி வினாக்கள்","Mediums: Tamil, English":"வழிகள்: தமிழ், ஆங்கிலம்","Admissions open · Tamil & English medium":"சேர்க்கை நடைபெறுகிறது · தமிழ், ஆங்கில வழி","Exam-focused chemistry coaching in Dharmapuri, Tamil Nadu, in the classroom and online.":"தருமபுரியில் தேர்வை மையமாகக் கொண்ட வேதியியல் பயிற்சி, நேரடியாகவும் இணையத்திலும்.","WhatsApp":"WhatsApp","Dharmapuri, Tamil Nadu":"தருமபுரி, தமிழ்நாடு","Director: M. Aravindan":"இயக்குநர்: மு. அரவிந்தன்","© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri":"© 2026 அரோமா TRB வேதியியல் பயிற்சி மையம், தருமபுரி","Periodic table":"தனிம அட்டவணை","Virtual lab":"மெய்நிகர் ஆய்வகம்","Tools":"கருவிகள்","Courses":"பயிற்சிகள்","Materials":"பாடக்குறிப்புகள்","Contact":"தொடர்பு","Mock test":"மாதிரித் தேர்வு",
 "AROMA TRB Chemistry Coaching Centre":"அரோமா TRB வேதியியல் பயிற்சி மையம்","Dharmapuri · classroom and online":"தருமபுரி · நேரடி மற்றும் இணைய வகுப்புகள்",
 "Exam-focused chemistry coaching by M. Aravindan, Director. Learn with an interactive periodic table, animated lab lessons, practice tools and regular test series.":"இயக்குநர் மு. அரவிந்தன் வழங்கும் தேர்வு நோக்கிலான வேதியியல் பயிற்சி. ஊடாடும் தனிம அட்டவணை, அசைவூட்ட ஆய்வகப் பாடங்கள், பயிற்சிக் கருவிகள், தொடர் தேர்வுகள்.",
 "Join a batch":"வகுப்பில் சேர","Free mock test":"இலவச மாதிரித் தேர்வு","Admissions open":"சேர்க்கை நடைபெறுகிறது",

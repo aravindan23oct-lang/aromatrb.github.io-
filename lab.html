@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Chemistry Virtual Lab – English + Tamil | AROMA TRB, Dharmapuri</title>
+<meta name="description" content="Free interactive chemistry virtual lab in English and Tamil: acid–base titration, gas laws, chemical kinetics, 3D atomic orbitals, crystal field theory, VSEPR shapes and valence bond theory. Change the variables, watch live graphs, then test yourself. AROMA TRB, Dharmapuri.">
+<link rel="canonical" href="https://www.aromatrb.in/lab.html">
+<meta property="og:title" content="Interactive Chemistry Virtual Lab – English + தமிழ்">
+<meta property="og:description" content="Seven hands-on chemistry simulations with live graphs and quick checks. AROMA TRB, Dharmapuri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1322);--soft:light-dark(#f4f7fd,#0f1a2e);--ink:light-dark(#141a26,#e9edf5);--mut:light-dark(#566079,#a3aec4);--line:light-dark(#dfe5f0,#26344f);--navy:#1F3864;--navy2:light-dark(#1F3864,#7fa2e0);--gold:#B8860B;--gold2:light-dark(#9a6f07,#e0b44a);--ok:light-dark(#1e8449,#3fbf74);--okbg:light-dark(#e6f6ec,#123222);--no:light-dark(#b03a2e,#ef6f62);--nobg:light-dark(#fdecea,#3a1714);--sh:0 1px 2px rgba(16,32,64,.06),0 10px 28px rgba(16,32,64,.09)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 Inter,"Noto Sans Tamil",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,"Noto Sans Tamil",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.15}
+a{color:inherit}
+button,select,input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,14px)}
+nav{position:sticky;top:0;z-index:20;background:rgba(19,38,74,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(243,210,122,.4)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f6dc8e,#B8860B);color:#16294f;font-style:normal;box-shadow:0 4px 14px rgba(184,134,11,.45)}
+nav a.l{padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;opacity:.88}
+nav a.l:hover{opacity:1;background:rgba(255,255,255,.1)}
+.seg{display:inline-flex;border:1px solid rgba(243,210,122,.6);border-radius:99px;overflow:hidden}
+.seg button{border:0;background:transparent;color:#fff;padding:7px 12px;font-size:13px;font-weight:600;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f3d27a;color:#16294f}
+.hero{background:radial-gradient(900px 400px at 90% 0%,rgba(243,210,122,.2),transparent 60%),linear-gradient(160deg,#102243,#1F3864 60%,#27497f);color:#fff;padding:28px 0 64px}
+.hero .kick{display:inline-block;background:rgba(243,210,122,.16);border:1px solid rgba(243,210,122,.5);color:#f3d27a;padding:4px 12px;border-radius:99px;font-weight:700;font-size:12.5px;letter-spacing:.06em;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,4vw,42px)}
+.hero h1 small{display:block;font-size:.55em;color:#f3d27a;margin-top:6px;font-family:"Noto Sans Tamil",Sora,sans-serif}
+.hero p{color:#dbe4f5;margin:10px 0 0;max-width:70ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:-44px;position:relative;scroll-snap-type:x proximity}
+.tab{flex:0 0 auto;scroll-snap-align:start;display:flex;gap:10px;align-items:center;border:0;border-radius:14px;padding:10px 14px;background:var(--bg);color:var(--ink);box-shadow:var(--sh);cursor:pointer;text-align:left;min-height:56px}
+.tab .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--soft);font:800 14px Sora,sans-serif;color:var(--navy2);flex:none}
+.tab b{display:block;font-size:14.5px}
+.tab small{display:block;font-size:12px;color:var(--mut);font-family:"Noto Sans Tamil",Inter,sans-serif}
+.tab[aria-selected=true]{background:linear-gradient(150deg,#1F3864,#2c5291);color:#fff}
+.tab[aria-selected=true] small{color:#f3d27a}
+.tab[aria-selected=true] .ic{background:#f3d27a;color:#16294f}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:10px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.cvbox{background:var(--bg);border-radius:20px;box-shadow:var(--sh);overflow:hidden;position:relative}
+.cvbox h2{font-size:20px;padding:14px 18px 0}
+.cvbox h2 small{font-size:14px;color:var(--mut);font-family:"Noto Sans Tamil",Inter,sans-serif;font-weight:600;margin-left:8px}
+.cv{position:relative;aspect-ratio:16/10;touch-action:none}
+@media(max-width:600px){.cv{aspect-ratio:4/4.6}}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{padding:10px 18px 14px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.panel{background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.ctl label output{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:700;white-space:nowrap}
+.ctl .lt{display:block;font-size:12.5px;color:var(--mut);font-weight:500;font-family:"Noto Sans Tamil",Inter,sans-serif}
+.ctl input[type=range]{width:100%;accent-color:#B8860B;height:30px;margin:2px 0 0}
+.ctl select{width:100%;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:0 10px;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:0 12px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
+.b:hover{border-color:var(--gold)}
+.b.pri{background:linear-gradient(135deg,#dcaa25,#B8860B);border:0;color:#fff}
+.read{background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 10px;font-size:14px}
+.read span{color:var(--mut)}
+.read span small{display:block;font-size:11.5px;font-family:"Noto Sans Tamil",Inter,sans-serif}
+.read b{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.read .big{font:800 20px Sora,sans-serif;color:var(--gold2)}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 30px}
+@media(max-width:900px){.learn{grid-template-columns:1fr}}
+.card{background:var(--bg);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.card h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#f6dc8e,#B8860B);color:#16294f;font-size:15px}
+.card h3 small{font-size:13px;color:var(--mut);font-family:"Noto Sans Tamil",Inter,sans-serif;font-weight:600}
+.tasks{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px}
+.tasks li{counter-increment:t;position:relative;padding:10px 12px 10px 44px;border-radius:12px;background:var(--soft);font-size:15px}
+.tasks li::before{content:counter(t);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/22px Inter;text-align:center}
+.tasks li .tt{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.qz{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.qz:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.qz p{margin:0;font-weight:600;font-size:15px}
+.qz p .tt{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media(max-width:520px){.qo{grid-template-columns:1fr}}
+.qo button{text-align:left;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:14px;min-height:42px}
+.qo button.ok{border-color:var(--ok);background:var(--okbg)}
+.qo button.no{border-color:var(--no);background:var(--nobg)}
+.qx{font-size:14px;margin-top:6px;border-left:3px solid var(--gold);padding-left:10px}
+.qx .tt{display:block;color:var(--mut)}
+.tt{font-family:"Noto Sans Tamil",Inter,sans-serif}
+body.en .tt,body.en .lt,body.en .tab small,body.en .read span small,body.en .cvbox h2 small,body.en .card h3 small{display:none}
+body.ta .en{display:none}
+body.ta .tt,body.ta .lt{color:var(--ink)!important;font-size:inherit!important;font-weight:inherit}
+footer{background:#0a1730;color:#b9c5dc;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#dbe4f5;text-decoration:none}
+:focus-visible{outline:3px solid #e0b44a;outline-offset:2px}
+@media(max-width:640px){nav a.l{display:none}}
+</style>
+</head>
+<body class="bi">
+<nav><div class="wrap">
+<a class="logo" href="/"><i>Ar</i>AROMA TRB</a>
+<a class="l" href="/">Home</a><a class="l" href="question-bank.html">Question bank</a><a class="l" href="mock-test.html">Mock test</a>
+<div class="seg" role="group" aria-label="Language"><button data-l="bi" aria-pressed="true">EN + தமிழ்</button><button data-l="en" aria-pressed="false">English</button><button data-l="ta" aria-pressed="false">தமிழ்</button></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div class="kick">INTERACTIVE · NEET · JEE · TRB</div>
+<h1>Chemistry Virtual Lab<small>வேதியியல் மெய்நிகர் ஆய்வகம்</small></h1>
+<p><span class="en">Change the variables yourself, watch the molecules and graphs respond, then try the tasks and the quick check below each lab.</span><span class="tt"> மாறிகளை நீங்களே மாற்றி, மூலக்கூறுகளும் வரைபடங்களும் எவ்வாறு மாறுகின்றன எனப் பாருங்கள்; பின் கீழே உள்ள பணிகளையும் சிறு தேர்வையும் முயலுங்கள்.</span></p>
+</div></header>
+<main class="wrap">
+<div class="tabs" id="tabs" role="tablist"></div>
+<section class="stage">
+<div class="cvbox"><h2 id="ttl"></h2><div class="cv" id="cvw"><canvas id="cv"></canvas></div><div class="hint" id="hint"></div></div>
+<aside class="panel"><div id="ctl" style="display:flex;flex-direction:column;gap:12px"></div><div class="read" id="read"></div></aside>
+</section>
+<section class="learn">
+<div class="card"><h3><i>✎</i>Try this <small>முயன்று பாருங்கள்</small></h3><ol class="tasks" id="tasks"></ol></div>
+<div class="card"><h3><i>?</i>Quick check <small>சிறு தேர்வு</small></h3><div id="quiz"></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 AROMA TRB Chemistry Coaching Centre, Dharmapuri · Director: M. Aravindan</span><span><a href="tel:+919786710501">97867 10501</a> · <a href="/">www.aromatrb.in</a></span></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const BI=(en,ta)=>`<span class="en">${en}</span>${ta?`<span class="tt"> ${ta}</span>`:''}`;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const cssv=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color};
+let C={};
+function col(){C={ink:cssv('--ink'),mut:cssv('--mut'),line:cssv('--line'),bg:cssv('--bg'),soft:cssv('--soft'),navy:cssv('--navy2'),gold:'#B8860B',gold2:cssv('--gold2'),ok:cssv('--ok'),no:cssv('--no')}}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const fs=n=>Math.max(12,n);
+function txt(s,x,y,o={}){cx.font=`${o.w||500} ${fs(o.s||14)}px Inter,"Noto Sans Tamil",sans-serif`;cx.fillStyle=o.c||C.ink;cx.textAlign=o.a||'left';cx.textBaseline='alphabetic';cx.fillText(s,x,y)}
+function nice(max){if(max<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(max))),f=max/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function ticks(a,b,n){const st=nice((b-a)/n);const out=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)out.push(+v.toPrecision(6));return out}
+const fmtN=v=>{const a=Math.abs(v);return a===0?'0':a>=1000?v.toFixed(0):a>=100?v.toFixed(0):a>=10?v.toFixed(1):a>=1?v.toFixed(2):a>=.01?v.toFixed(3):v.toExponential(1)};
+/* graph frame: returns mapping */
+function graph(x0,y0,w,h,xa,xb,ya,yb,xl,yl){cx.lineWidth=1;cx.strokeStyle=C.line;cx.beginPath();cx.moveTo(x0,y0-h);cx.lineTo(x0,y0);cx.lineTo(x0+w,y0);cx.stroke();
+ const X=v=>x0+(v-xa)/(xb-xa)*w,Y=v=>y0-(v-ya)/(yb-ya)*h;
+ const tf=v=>Number.isInteger(v)?String(v):fmtN(v);
+ ticks(xa,xb,w<260?3:5).forEach(v=>txt(tf(v),X(v),y0+16,{a:'center',c:C.mut,s:12}));
+ ticks(ya,yb,4).forEach(v=>{const y=Y(v);txt(tf(v),x0-6,y+4,{a:'right',c:C.mut,s:12});cx.globalAlpha=.45;cx.strokeStyle=C.line;cx.beginPath();cx.moveTo(x0,y);cx.lineTo(x0+w,y);cx.stroke();cx.globalAlpha=1});
+ txt(xl,x0+w,y0+32,{a:'right',c:C.mut,s:12,w:600});txt(yl,x0-4,y0-h-8,{c:C.mut,s:12,w:600});return{X,Y}}
+function plot(f,a,b,m,o={}){cx.strokeStyle=o.c||C.gold;cx.lineWidth=o.lw||3;if(o.dash)cx.setLineDash(o.dash);cx.beginPath();let on=false;const N=o.n||220;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x);if(!isFinite(y)){on=false;continue}const px=m.X(x),py=m.Y(y);on?cx.lineTo(px,py):cx.moveTo(px,py);on=true}cx.stroke();cx.setLineDash([])}
+function dot(x,y,r,c){cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function atom(x,y,r,fill,label,lc){cx.fillStyle=fill;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.25)';cx.lineWidth=1;cx.stroke();if(label)txt(label,x,y+Math.max(4,r*.32),{a:'center',w:700,s:Math.min(15,r*.9),c:lc||'#fff'})}
+function arr(x,y,h,up,c){cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=2;const a=up?y+h/2:y-h/2,b=up?y-h/2:y+h/2,d=up?6:-6;cx.beginPath();cx.moveTo(x,a);cx.lineTo(x,b);cx.stroke();cx.beginPath();cx.moveTo(x,b);cx.lineTo(x-4,b+d);cx.lineTo(x+4,b+d);cx.fill()}
+function P3(yaw,pitch,sc,ox,oy){const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);return(x,y,z)=>{const x1=x*ca+y*sa,y1=-x*sa+y*ca;return[ox+x1*sc,oy-(z*cp-y1*sp)*sc,z*sp+y1*cp]}}
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+const LABS=[];
+/* ===== 1. Titration ===== */
+(()=>{const Va=25,Kw=1e-14;
+const IND={php:['Phenolphthalein',8.2,10.0,[255,255,255,0],[225,40,140,.72],'colourless','pink','நிறமற்றது','இளஞ்சிவப்பு'],mo:['Methyl orange',3.1,4.4,[215,50,45,.7],[240,190,40,.7],'red','yellow','சிவப்பு','மஞ்சள்'],btb:['Bromothymol blue',6.0,7.6,[225,200,40,.7],[40,90,200,.7],'yellow','blue','மஞ்சள்','நீலம்']};
+function pHof(s,V){const Ka=s.acid==='w'?1.8e-5:1e7,Vt=Va+V,Ca=s.Ca*Va/Vt,Na=s.Cb*V/Vt;let lo=-15,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2,h=Math.pow(10,m),f=h+Na-Ca*Ka/(Ka+h)-Kw/h;f>0?hi=m:lo=m}return -(lo+hi)/2}
+function indCol(s,p){const d=IND[s.ind],k=clamp((p-d[1])/(d[2]-d[1]),0,1),a=d[3],b=d[4];return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k),k]}
+LABS.push({id:'titration',ic:'pH',en:'Acid–base titration',ta:'அமில–காரத் தரம்பார்த்தல்',
+init:{acid:'s',Ca:.1,Cb:.1,ind:'php',V:0,run:false,seen:false},
+hint:['Add NaOH drop by drop or press Auto. Watch where the curve jumps and when the indicator changes colour.','NaOH-ஐ துளி துளியாகச் சேர்க்கவும் அல்லது Auto அழுத்தவும். வளைவு எங்கு திடீரென உயர்கிறது, நிறங்காட்டி எப்போது நிறம் மாறுகிறது எனப் பாருங்கள்.'],
+ctl:[{t:'sel',k:'acid',en:'Acid in flask (25.0 mL)',ta:'குடுவையில் அமிலம்',o:[['s','HCl (strong acid)','வலிமையான அமிலம்'],['w','CH₃COOH (weak acid, Ka 1.8×10⁻⁵)','வலிமை குறைந்த அமிலம்']]},
+{t:'range',k:'Ca',en:'Acid concentration',ta:'அமிலச் செறிவு',min:.05,max:.2,step:.01,u:'M'},
+{t:'range',k:'Cb',en:'NaOH concentration',ta:'NaOH செறிவு',min:.05,max:.2,step:.01,u:'M'},
+{t:'sel',k:'ind',en:'Indicator',ta:'நிறங்காட்டி',o:[['php','Phenolphthalein (8.2–10.0)'],['mo','Methyl orange (3.1–4.4)'],['btb','Bromothymol blue (6.0–7.6)']]},
+{t:'range',k:'V',en:'NaOH added',ta:'சேர்த்த NaOH',min:0,max:50,step:.05,f:v=>v.toFixed(2)+' mL'},
+{t:'btns',b:[['+1 drop','+1 துளி',s=>{s.run=false;s.V=Math.min(50,+(s.V+.05).toFixed(2))}],['+1 mL','',s=>{s.run=false;s.V=Math.min(50,+(s.V+1).toFixed(2))}],['Auto ▶','தானியங்கி',s=>{if(s.V>=50)s.V=0;s.run=!s.run}],['Reset','மீட்டமை',s=>{s.run=false;s.V=0;s.seen=false}]]}],
+change(s,k){if(k!=='V')s.seen=false},
+tasks:[['Use HCl and phenolphthalein. Add NaOH until the flask just turns pink. How close is this to the equivalence volume?','HCl, பீனால்ஃப்தலீன் கொண்டு குடுவை இளஞ்சிவப்பாக மாறும் வரை NaOH சேர்க்கவும். இது சமான கனஅளவுக்கு எவ்வளவு அருகில் உள்ளது?'],
+['Switch to CH₃COOH. Why is the pH at equivalence above 7? Read the pH at half the equivalence volume and compare it with pKa = 4.74.','CH₃COOH-க்கு மாற்றுங்கள். சமான நிலையில் pH ஏன் 7-ஐ விட அதிகம்? பாதி சமான கனஅளவில் pH-ஐப் படித்து pKa = 4.74 உடன் ஒப்பிடுங்கள்.'],
+['With CH₃COOH, try methyl orange. At what volume does it change colour? Why is it a poor choice here?','CH₃COOH உடன் மெத்தில் ஆரஞ்சு பயன்படுத்துங்கள். எந்தக் கனஅளவில் நிறம் மாறுகிறது? இது ஏன் பொருத்தமற்றது?']],
+quiz:[['The pH at the equivalence point of CH₃COOH vs NaOH is','CH₃COOH – NaOH தரம்பார்த்தலில் சமான நிலை pH',['above 7','exactly 7','below 7'],'CH₃COO⁻ hydrolyses and gives OH⁻, so the solution is basic (about 8.7 at 0.1 M).','CH₃COO⁻ நீராற்பகுந்து OH⁻ தருவதால் கரைசல் காரத்தன்மை (0.1 M-இல் சுமார் 8.7).'],
+['At half-equivalence in a weak acid titration, pH equals','வலிமை குறைந்த அமிலத் தரம்பார்த்தலில் பாதி சமான நிலையில் pH சமம்',['pKa','7','14 − pKa','pKw'],'[HA] = [A⁻], so the Henderson equation gives pH = pKa.','[HA] = [A⁻]; ஹெண்டர்சன் சமன்பாட்டின்படி pH = pKa.'],
+['Which indicator is unsuitable for a weak acid vs strong base titration?','வலிமை குறைந்த அமிலம் – வலிமையான காரத் தரம்பார்த்தலுக்குப் பொருந்தாத நிறங்காட்டி',['Methyl orange','Phenolphthalein','Thymol blue'],'Methyl orange changes at pH 3.1–4.4, well before the steep rise (pH about 7–11).','மெத்தில் ஆரஞ்சு pH 3.1–4.4-இல் மாறுகிறது; செங்குத்தான உயர்வுக்கு (pH 7–11) முன்பே.']],
+draw(s,dt){const Veq=s.Ca*Va/s.Cb;if(s.run){s.V+=(Math.abs(s.V-Veq)<1.2?.6:3)*dt;if(s.V>=50){s.V=50;s.run=false}LABS[0].ctl[4]._sync&&LABS[0].ctl[4]._sync()}
+ if(s.V>=Veq)s.seen=true;const p=pHof(s,s.V),sm=W<560;
+ /* apparatus */
+ const ax=sm?W*.06:W*.05,top=H*.06,bh=H*.42,bx=ax+(sm?W*.2:W*.13);
+ cx.strokeStyle=C.ink;cx.lineWidth=2;cx.strokeRect(bx-9,top,18,bh);const lv=(1-s.V/50)*(bh-4);cx.fillStyle='rgba(120,160,230,.55)';cx.fillRect(bx-7,top+bh-2-lv,14,lv);
+ for(let k=0;k<=10;k++){cx.fillStyle=C.mut;cx.fillRect(bx-9,top+bh*k/10,k%5?5:9,1.2)}txt('0',bx+14,top+8,{s:12,c:C.mut});txt('50',bx+14,top+bh,{s:12,c:C.mut});
+ cx.fillStyle=C.gold;cx.fillRect(bx-13,top+bh+4,26,7);cx.strokeStyle=C.ink;cx.beginPath();cx.moveTo(bx,top+bh);cx.lineTo(bx,top+bh+24);cx.stroke();
+ const fy=top+bh+40,fb=H*.9,fw=sm?W*.17:W*.12;if(s.run){const d=(performance.now()/300)%1;dot(bx,top+bh+26+d*(fy-top-bh-10),3,'rgba(120,160,230,.9)')}
+ cx.beginPath();cx.moveTo(bx-9,fy);cx.lineTo(bx+9,fy);cx.lineTo(bx+9,fy+16);cx.lineTo(bx+fw,fb);cx.lineTo(bx-fw,fb);cx.lineTo(bx-9,fy+16);cx.closePath();cx.save();cx.clip();
+ const ly=fb-(fb-fy-16)*(.42+s.V/50*.22),c=indCol(s,p);cx.fillStyle='rgba(200,225,245,.45)';cx.fillRect(bx-fw,ly,fw*2,fb-ly);cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3]})`;cx.fillRect(bx-fw,ly,fw*2,fb-ly);cx.restore();
+ cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke();txt(`${s.V.toFixed(2)} mL`,bx,H*.97,{a:'center',w:700,s:14});
+ /* graph */
+ const gx=sm?W*.5:W*.38,gy=H*.86,gw=W-gx-W*.04,gh=H*.74,m=graph(gx,gy,gw,gh,0,50,0,14,'NaOH (mL)','pH');
+ const d=IND[s.ind];cx.fillStyle='rgba(184,134,11,.12)';cx.fillRect(gx,m.Y(d[2]),gw,m.Y(d[1])-m.Y(d[2]));txt(d[0],gx+gw-4,m.Y(d[2])-4,{a:'right',s:12,c:C.gold2,w:600});
+ plot(v=>pHof(s,v),0,s.V,m,{n:Math.max(20,Math.round(s.V*8))});dot(m.X(s.V),m.Y(p),6,C.navy);
+ if(s.seen){cx.setLineDash([4,4]);cx.strokeStyle=C.mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(m.X(Veq),gy);cx.lineTo(m.X(Veq),gy-gh);cx.stroke();cx.setLineDash([]);txt(`Veq ${Veq.toFixed(2)} mL`,m.X(Veq)+6,gy-gh+14,{s:12,w:700,c:C.ink})}
+ if(s.acid==='w'&&s.V>=Veq/2){const ph=pHof(s,Veq/2);dot(m.X(Veq/2),m.Y(ph),4,C.gold);txt(`½Veq: pH ${ph.toFixed(2)} ≈ pKa`,m.X(Veq/2)+8,m.Y(ph)+16,{s:12,c:C.mut})}
+ txt(`pH ${p.toFixed(2)}`,gx+gw,gy-gh-8,{a:'right',w:800,s:sm?18:22,c:C.gold2})},
+read(s){const Veq=s.Ca*Va/s.Cb,p=pHof(s,s.V),c=indCol(s,p),d=IND[s.ind],en=c[4]>.5?d[6]:d[5],ta=c[4]>.5?d[8]:d[7];
+ return[['pH','',p.toFixed(2),1],['[H⁺]','',Math.pow(10,-p).toExponential(2)+' M'],['Indicator colour','நிறங்காட்டி நிறம்',`${en} · ${ta}`],['Equivalence volume','சமான கனஅளவு',s.seen?Veq.toFixed(2)+' mL':'?'],['Equivalence pH','சமான நிலை pH',s.seen?pHof(s,Veq).toFixed(2):'?']]}})})();
+
+/* ===== 2. Gas laws ===== */
+(()=>{const R=.08206,GP=(()=>{const r=rnd(7);return Array.from({length:140},()=>{const a=r()*6.283;return{x:r(),y:r(),vx:Math.cos(a)*(.6+r()*.8),vy:Math.sin(a)*(.6+r()*.8)}})})();
+const Pof=(s,T,V)=>s.model==='r'?s.n*R*T/(V-s.n*.0427)-3.59*s.n*s.n/(V*V):s.n*R*T/V;
+LABS.push({id:'gas',ic:'PV',en:'Gas laws',ta:'வாயு விதிகள்',init:{T:300,V:22.4,n:1,model:'i',mode:'PV'},
+hint:['Change T, V and n. Molecules speed up when heated; a smaller box means more wall collisions, so higher pressure.','T, V, n-ஐ மாற்றுங்கள். வெப்பப்படுத்தினால் மூலக்கூறுகள் வேகமடையும்; சிறிய பெட்டியில் சுவர் மோதல்கள் அதிகம், எனவே அழுத்தம் அதிகம்.'],
+ctl:[{t:'range',k:'T',en:'Temperature',ta:'வெப்பநிலை',min:100,max:1000,step:10,u:'K'},{t:'range',k:'V',en:'Volume',ta:'கனஅளவு',min:2,max:50,step:.2,u:'L'},{t:'range',k:'n',en:'Amount of gas',ta:'வாயுவின் அளவு',min:.5,max:3,step:.1,u:'mol'},
+{t:'sel',k:'model',en:'Gas model',ta:'வாயு மாதிரி',o:[['i','Ideal gas (N₂)','நல்லியல்பு வாயு'],['r','Real gas, van der Waals (CO₂)','இயல்பு வாயு']]},
+{t:'sel',k:'mode',en:'Graph',ta:'வரைபடம்',o:[['PV','P vs V at this T (Boyle)','பாயில்'],['VT','V vs T at this P (Charles)','சார்லஸ்'],['PT','P vs T at this V (Gay-Lussac)','கே-லூசாக்']]},
+{t:'btns',b:[['STP: 273 K, 22.4 L, 1 mol','',s=>{s.T=273;s.V=22.4;s.n=1}],['Squeeze to 4 L','4 L-க்கு அழுத்து',s=>{s.V=4}]]}],
+tasks:[['Keep T fixed and halve V. What happens to P? Repeat once more and check P × V.','T-ஐ மாற்றாமல் V-ஐப் பாதியாக்குங்கள். P என்ன ஆகிறது? மீண்டும் செய்து P × V-ஐச் சரிபார்க்கவும்.'],
+['Choose "V vs T". Follow the dashed line down to V = 0. At what temperature does it meet the axis?','"V vs T" தேர்வு செய்யுங்கள். புள்ளிக்கோட்டை V = 0 வரை நீட்டுங்கள். அது எந்த வெப்பநிலையில் அச்சைத் தொடுகிறது?'],
+['Switch to the real gas, set T = 200 K and squeeze to 4 L. Is Z = PV/nRT above or below 1? Why?','இயல்பு வாயுவுக்கு மாற்றி T = 200 K, V = 4 L ஆக்குங்கள். Z = PV/nRT 1-ஐ விட அதிகமா குறைவா? ஏன்?']],
+quiz:[['At constant T and n, doubling the volume makes the pressure','மாறா T, n-இல் கனஅளவை இருமடங்காக்கினால் அழுத்தம்',['half','double','four times','unchanged'],'Boyle’s law: PV = constant, so P halves.','பாயில் விதி: PV = மாறிலி; P பாதியாகும்.'],
+['A real gas deviates most from ideal behaviour at','இயல்பு வாயு நல்லியல்பிலிருந்து அதிகம் விலகுவது',['high P and low T','low P and high T','low P only','high T only'],'At high P and low T, molecular volume and attractions become important.','அதிக P, குறைந்த T-இல் மூலக்கூறு கனஅளவும் ஈர்ப்பு விசைகளும் முக்கியமாகின்றன.'],
+['The rms speed of gas molecules is proportional to','வாயு மூலக்கூறுகளின் rms வேகம் விகிதமாக இருப்பது',['√T','T','T²','1/T'],'u_rms = √(3RT/M).','u_rms = √(3RT/M).']],
+draw(s,dt){const sm=W<560,M=s.model==='r'?.044:.028,P=Pof(s,s.T,s.V),N=Math.min(140,Math.round(s.n*40)),sp=.32*Math.sqrt(s.T/300)*dt;
+ const bx=W*.04,by=H*.12,bhh=H*(sm?.42:.7),fullW=sm?W*.9:W*.4,bw=fullW*(.2+.8*s.V/50);
+ cx.strokeStyle=C.ink;cx.lineWidth=3;cx.beginPath();cx.moveTo(bx+bw,by);cx.lineTo(bx,by);cx.lineTo(bx,by+bhh);cx.lineTo(bx+bw,by+bhh);cx.stroke();
+ cx.fillStyle=C.mut;cx.fillRect(bx+bw,by-6,8,bhh+12);cx.fillRect(bx+bw+8,by+bhh/2-3,fullW*.25,6);
+ const h=(s.T-100)/900;cx.fillStyle=`rgba(${Math.round(50+200*h)},${Math.round(110-40*h)},${Math.round(225-180*h)},.85)`;
+ const r=Math.max(2.5,Math.min(W,H)/170);for(let i=0;i<N;i++){const q=GP[i];q.x+=q.vx*sp*(50/s.V)*.6;q.y+=q.vy*sp*.6*(fullW/bhh)*.5;if(q.x<0){q.x=-q.x;q.vx*=-1}if(q.x>1){q.x=2-q.x;q.vx*=-1}if(q.y<0){q.y=-q.y;q.vy*=-1}if(q.y>1){q.y=2-q.y;q.vy*=-1}
+  dot(bx+r+q.x*(bw-2*r),by+r+q.y*(bhh-2*r),r,cx.fillStyle)}
+ txt(`P = ${P.toFixed(2)} atm`,bx,by-12,{w:800,s:sm?16:20,c:C.gold2});
+ const gx=sm?W*.14:W*.54,gy=sm?H*.94:H*.88,gw=sm?W*.8:W*.42,gh=sm?H*.34:H*.74;
+ if(s.mode==='PV'){const pm=nice(Math.max(Pof(s,s.T,2),P)*1.05),m=graph(gx,gy,gw,gh,0,50,0,pm,'V (L)','P (atm)');if(s.model==='r')plot(v=>s.n*R*s.T/v,2,50,m,{c:C.mut,lw:1.5,dash:[5,4]});plot(v=>Pof(s,s.T,v),2,50,m);dot(m.X(s.V),m.Y(P),6,C.navy)}
+ else if(s.mode==='VT'){const Vm=nice(s.n*R*1000/P*1.05),m=graph(gx,gy,gw,gh,0,1000,0,Vm,'T (K)','V (L)');plot(t=>s.n*R*t/P,0,100,m,{c:C.mut,lw:1.5,dash:[5,4]});plot(t=>s.n*R*t/P,100,1000,m);dot(m.X(s.T),m.Y(s.V),6,C.navy);txt('0 K',m.X(0)+4,gy-6,{s:12,c:C.mut})}
+ else{const pm=nice(Pof(s,1000,s.V)*1.05),m=graph(gx,gy,gw,gh,0,1000,0,pm,'T (K)','P (atm)');plot(t=>Pof(s,t,s.V),0,100,m,{c:C.mut,lw:1.5,dash:[5,4]});plot(t=>Pof(s,t,s.V),100,1000,m);dot(m.X(s.T),m.Y(P),6,C.navy)}},
+read(s){const M=s.model==='r'?.044:.028,P=Pof(s,s.T,s.V),Z=P*s.V/(s.n*R*s.T);return[['Pressure','அழுத்தம்',P.toFixed(2)+' atm',1],['P × V','',(P*s.V).toFixed(1)+' L atm'],['Z = PV/nRT','',Z.toFixed(3)],['u_rms','',Math.sqrt(3*8.314*s.T/M).toFixed(0)+' m/s'],['Mean KE per molecule','சராசரி இயக்க ஆற்றல்',(1.5*1.380649e-23*s.T).toExponential(2)+' J']]}})})();
+
+/* ===== 3. Kinetics ===== */
+(()=>{const PERM=(()=>{const r=rnd(42),a=[...Array(100).keys()];for(let i=99;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+const kT=s=>s.k*Math.exp(-s.Ea*1000/8.314*(1/s.T-1/300));
+const Aof=(s,t)=>{const k=kT(s);return s.ord===0?Math.max(0,s.A0-k*t):s.ord===1?s.A0*Math.exp(-k*t):s.A0/(1+s.A0*k*t)};
+const half=s=>{const k=kT(s);return s.ord===0?s.A0/(2*k):s.ord===1?Math.LN2/k:1/(k*s.A0)};
+const tmax=s=>{const k=kT(s);return s.ord===0?s.A0/k*1.15:s.ord===1?5*Math.LN2/k:7/(k*s.A0)};
+const ku=s=>s.ord===0?'M min⁻¹':s.ord===1?'min⁻¹':'M⁻¹ min⁻¹';
+LABS.push({id:'kinetics',ic:'k',en:'Chemical kinetics',ta:'வேதி வினைவேகவியல்',init:{ord:1,A0:1,k:.2,T:300,Ea:50,plot:'A',t:0,run:true},
+hint:['A → B with 100 molecules. Change the order, k and temperature, and switch the graph to find which plot is a straight line.','100 மூலக்கூறுகளுடன் A → B. வகை, k, வெப்பநிலையை மாற்றி, எந்த வரைபடம் நேர்கோடாகிறது எனக் கண்டறியுங்கள்.'],
+ctl:[{t:'sel',k:'ord',en:'Order of reaction',ta:'வினை வகை',o:[[0,'Zero order','பூஜ்ய வகை'],[1,'First order','முதல் வகை'],[2,'Second order','இரண்டாம் வகை']]},
+{t:'range',k:'A0',en:'Initial [A]₀',ta:'தொடக்கச் செறிவு',min:.2,max:2,step:.1,u:'M'},
+{t:'range',k:'k',en:'k at 300 K',ta:'300 K-இல் k',min:.02,max:1,log:true,f:v=>v.toFixed(3)},
+{t:'range',k:'T',en:'Temperature',ta:'வெப்பநிலை',min:280,max:360,step:1,u:'K'},
+{t:'range',k:'Ea',en:'Activation energy Ea',ta:'கிளர்வு ஆற்றல்',min:10,max:120,step:1,u:'kJ/mol'},
+{t:'sel',k:'plot',en:'Graph',ta:'வரைபடம்',o:[['A','[A] vs t'],['ln','ln[A] vs t'],['inv','1/[A] vs t']]},
+{t:'btns',b:[['▶ Run again','மீண்டும் இயக்கு',s=>{s.t=0;s.run=true}],['Pause','நிறுத்து',s=>{s.run=!s.run}]]}],
+change(s,k){if(k!=='plot'){s.t=0;s.run=true}},
+tasks:[['First order: switch the graph between [A], ln[A] and 1/[A]. Which one is straight? Now do the same for zero and second order.','முதல் வகை: [A], ln[A], 1/[A] வரைபடங்களை மாற்றிப் பாருங்கள். எது நேர்கோடு? பூஜ்ய, இரண்டாம் வகைக்கும் செய்யுங்கள்.'],
+['First order: change [A]₀ from 0.5 to 2 M. Does t½ change? Repeat for zero order.','முதல் வகையில் [A]₀-ஐ 0.5 முதல் 2 M வரை மாற்றுங்கள். t½ மாறுகிறதா? பூஜ்ய வகைக்கும் செய்யுங்கள்.'],
+['Set Ea = 50 kJ/mol and raise T from 300 K to 310 K. By what factor does k increase? Try Ea = 100 kJ/mol.','Ea = 50 kJ/mol வைத்து T-ஐ 300-இலிருந்து 310 K ஆக்குங்கள். k எத்தனை மடங்கு உயர்கிறது? Ea = 100-இல் முயலுங்கள்.']],
+quiz:[['Which plot is linear for a first-order reaction?','முதல் வகை வினைக்கு நேர்கோடாக இருக்கும் வரைபடம்',['ln[A] vs t','[A] vs t','1/[A] vs t','[A]² vs t'],'ln[A] = ln[A]₀ − kt, a straight line of slope −k.','ln[A] = ln[A]₀ − kt; சாய்வு −k கொண்ட நேர்கோடு.'],
+['For a zero-order reaction, when [A]₀ increases the half-life','பூஜ்ய வகை வினையில் [A]₀ அதிகரித்தால் அரைவாழ்வுக் காலம்',['increases','decreases','stays the same'],'t½ = [A]₀/2k is proportional to [A]₀.','t½ = [A]₀/2k — [A]₀-க்கு நேர்விகிதம்.'],
+['A reaction with a higher Ea is ___ sensitive to temperature','அதிக Ea கொண்ட வினை வெப்பநிலைக்கு ___ உணர்திறன் கொண்டது',['more','less','equally'],'From ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂), a larger Ea gives a larger change in k.','ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂); Ea பெரிதானால் k-இன் மாற்றம் அதிகம்.']],
+draw(s,dt){const sm=W<560,tm=tmax(s);if(s.run){s.t+=dt*tm/10;if(s.t>=tm){s.t=tm;s.run=false}}const A=Aof(s,s.t),left=Math.round(100*A/s.A0);
+ const gs=Math.min(sm?W*.075:W*.032,H*(sm?.032:.07)),gx0=W*.04,gy0=H*.12;for(let i=0;i<100;i++){const on=PERM.indexOf(i)<left;dot(gx0+(i%10+.5)*gs,gy0+(Math.floor(i/10)+.5)*gs,gs*.36,on?C.navy:C.gold)}
+ txt('● A',gx0,gy0-8,{c:C.navy,w:700,s:13});txt('● B',gx0+48,gy0-8,{c:C.gold,w:700,s:13});
+ const lin=(s.ord===0&&s.plot==='A')||(s.ord===1&&s.plot==='ln')||(s.ord===2&&s.plot==='inv');
+ const f=s.plot==='A'?(t=>Aof(s,t)):s.plot==='ln'?(t=>{const a=Aof(s,t);return a>1e-3?Math.log(a):NaN}):(t=>{const a=Aof(s,t);return a>1e-3?1/a:NaN});
+ let ya,yb;if(s.plot==='A'){ya=0;yb=s.A0}else{const v0=f(0),v1=f(tm*.999)||f(tm*.9);ya=Math.min(v0,v1);yb=Math.max(v0,v1)}const pad=(yb-ya)*.08||.1;
+ const gx=sm?W*.14:W*.42,gy=sm?H*.94:H*.86,gw=sm?W*.8:W*.54,gh=sm?H*.4:H*.72,m=graph(gx,gy,gw,gh,0,tm,ya-pad,yb+pad,'t (min)',s.plot==='A'?'[A] (M)':s.plot==='ln'?'ln[A]':'1/[A] (M⁻¹)');
+ plot(f,0,tm,m,{c:C.mut,lw:1.2,dash:[4,4]});plot(f,0,s.t,m);const y=f(s.t);if(isFinite(y))dot(m.X(s.t),m.Y(y),6,C.navy);
+ const th=half(s);if(th<tm){cx.strokeStyle=C.line;cx.lineWidth=1;cx.beginPath();cx.moveTo(m.X(th),gy);cx.lineTo(m.X(th),gy-gh);cx.stroke();txt('t½',m.X(th)+4,gy-gh+12,{s:12,c:C.mut})}
+ if(lin){cx.fillStyle=C.ok;cx.font='700 13px Inter';const w=cx.measureText('✓ straight line · நேர்கோடு').width+16;cx.globalAlpha=.15;cx.fillRect(gx+gw-w,gy-gh-26,w,22);cx.globalAlpha=1;txt('✓ straight line · நேர்கோடு',gx+gw-8,gy-gh-10,{a:'right',s:13,w:700,c:C.ok})}},
+read(s){const k=kT(s),A=Aof(s,s.t);return[['k at this T','இந்த T-இல் k',`${k.toPrecision(3)} ${ku(s)}`,1],['Half-life t½','அரைவாழ்வு',half(s).toPrecision(3)+' min'],['Time','நேரம்',s.t.toPrecision(3)+' min'],['[A] now','தற்போதைய [A]',A.toFixed(3)+' M'],['Rate = k[A]ⁿ','வினைவேகம்',(k*Math.pow(A,s.ord)).toPrecision(3)+' M/min'],['Reacted','வினைபுரிந்தது',(100*(1-A/s.A0)).toFixed(0)+' %']]}})})();
+
+/* ===== 4. Orbitals ===== */
+(()=>{const Rf={10:r=>Math.exp(-r),20:r=>(2-r)*Math.exp(-r/2),21:r=>r*Math.exp(-r/2),30:r=>(27-18*r+2*r*r)*Math.exp(-r/3),31:r=>r*(6-r)*Math.exp(-r/3),32:r=>r*r*Math.exp(-r/3)};
+const Yf={s:()=>1,pz:p=>p.z/p.r,px:p=>p.x/p.r,dz2:p=>(3*p.z*p.z-p.r*p.r)/(p.r*p.r),dxy:p=>p.x*p.y/(p.r*p.r),dx2y2:p=>(p.x*p.x-p.y*p.y)/(p.r*p.r),dxz:p=>p.x*p.z/(p.r*p.r)};
+const OB={'1s':[1,0,'s',4.5,[],'—'],'2s':[2,0,'s',11,[2],'—'],'2pz':[2,1,'pz',11,[],'xy plane'],'2px':[2,1,'px',11,[],'yz plane'],'3s':[3,0,'s',21,[1.902,7.098],'—'],'3pz':[3,1,'pz',20,[6],'xy plane'],
+'3dz2':[3,2,'dz2',19,[],'two cones at 54.7°'],'3dxy':[3,2,'dxy',19,[],'xz and yz planes'],'3dx2y2':[3,2,'dx2y2',19,[],'planes x = ±y'],'3dxz':[3,2,'dxz',19,[],'xy and yz planes']};
+const NAME={'1s':'1s','2s':'2s','2pz':'2pz','2px':'2px','3s':'3s','3pz':'3pz','3dz2':'3dz²','3dxy':'3dxy','3dx2y2':'3dx²−y²','3dxz':'3dxz'};
+const cache={};function pts(k){if(cache[k])return cache[k];const[n,l,y,R]=OB[k],rf=Rf[n*10+l],yf=Yf[y],r=rnd(17+n*7+y.length);const psi=(x,yy,z)=>{const p={x,y:yy,z,r:Math.hypot(x,yy,z)||1e-6};return rf(p.r)*yf(p)};
+ let mx=0;for(let i=0;i<20000;i++){const v=psi((r()*2-1)*R,(r()*2-1)*R,(r()*2-1)*R);mx=Math.max(mx,v*v)}const out=[];let g=0;while(out.length<2600&&g<9e5){g++;const x=(r()*2-1)*R,yy=(r()*2-1)*R,z=(r()*2-1)*R,v=psi(x,yy,z);if(r()*mx*.85<v*v)out.push([x,yy,z,v>=0])}return cache[k]=out}
+const P2=(s)=>{const[n,l]=OB[s.orb],rf=Rf[n*10+l];return r=>r*r*rf(r)**2};
+LABS.push({id:'orbitals',ic:'ψ',en:'Atomic orbitals 3D',ta:'அணு ஆர்பிட்டால்கள் 3D',init:{orb:'2pz',yaw:.6,pitch:.35,auto:true},
+hint:['Drag the cloud to rotate it. Gold and blue show the two signs (phases) of ψ. The graph shows where the electron is most likely to be found.','மேகத்தை இழுத்துச் சுழற்றுங்கள். பொன், நீலம் ψ-இன் இரு குறிகளைக் காட்டுகின்றன. வரைபடம் எலக்ட்ரான் அதிகம் காணப்படும் இடத்தைக் காட்டுகிறது.'],
+ctl:[{t:'sel',k:'orb',en:'Orbital',ta:'ஆர்பிட்டால்',o:Object.keys(OB).map(k=>[k,NAME[k]])},{t:'btns',b:[['Auto-rotate','தானாகச் சுழல்',s=>{s.auto=!s.auto}],['Top view','மேல் பார்வை',s=>{s.auto=false;s.pitch=1.5;s.yaw=0}],['Side view','பக்கப் பார்வை',s=>{s.auto=false;s.pitch=0;s.yaw=0}]]}],
+drag(s,dx,dy){s.auto=false;s.yaw+=dx*.01;s.pitch=clamp(s.pitch+dy*.01,-1.55,1.55)},
+tasks:[['Compare 1s, 2s and 3s. Count the radial nodes (gaps in the cloud and zeros on the graph). Check: radial nodes = n − l − 1.','1s, 2s, 3s-ஐ ஒப்பிடுங்கள். ஆர நிலைமுனைகளை எண்ணுங்கள். சரிபார்க்க: ஆர நிலைமுனைகள் = n − l − 1.'],
+['Open 2pz and use Side view. Where is the nodal plane? How many angular nodes does a p orbital have?','2pz-ஐத் திறந்து பக்கப் பார்வை பயன்படுத்துங்கள். நிலைமுனைத் தளம் எங்கே? p ஆர்பிட்டாலுக்கு எத்தனை கோண நிலைமுனைகள்?'],
+['Compare 3dxy and 3dx²−y² in Top view. One has lobes on the axes, the other between them. Which is which?','மேல் பார்வையில் 3dxy, 3dx²−y²-ஐ ஒப்பிடுங்கள். ஒன்றின் மடல்கள் அச்சுகளின் மேல், மற்றொன்றின் மடல்கள் அச்சுகளுக்கு இடையே. எது எது?']],
+quiz:[['Number of radial nodes in a 3s orbital','3s ஆர்பிட்டாலில் ஆர நிலைமுனைகளின் எண்ணிக்கை',['2','1','0','3'],'n − l − 1 = 3 − 0 − 1 = 2.','n − l − 1 = 3 − 0 − 1 = 2.'],
+['Number of angular nodes in any 3d orbital','எந்த 3d ஆர்பிட்டாலிலும் கோண நிலைமுனைகள்',['2','1','0','3'],'Angular nodes = l = 2.','கோண நிலைமுனைகள் = l = 2.'],
+['The 3dz² orbital has','3dz² ஆர்பிட்டாலில் உள்ளது',['two lobes along z and a ring in the xy plane','four lobes between the axes','four lobes along x and y','one spherical node'],'Its angular nodes are two cones at 54.7° to the z axis.','அதன் கோண நிலைமுனைகள் z அச்சுடன் 54.7°-இல் உள்ள இரு கூம்புகள்.']],
+draw(s,dt){if(s.auto)s.yaw+=dt*.5;const[n,l,,R,nodes]=OB[s.orb],wide=W>H*1.15,cw=wide?W*.6:W,chh=wide?H:H*.62,sc=Math.min(cw,chh)*.44/R,pr=P3(s.yaw,s.pitch,sc,cw/2,chh*.52);
+ cx.lineWidth=1.2;cx.strokeStyle=C.line;[['x',R,0,0],['y',0,R,0],['z',0,0,R]].forEach(([a,x,y,z])=>{const p0=pr(-x,-y,-z),p1=pr(x,y,z);cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();txt(a,p1[0]+5,p1[1]-4,{c:C.mut,s:13,w:700})});
+ const ps=pts(s.orb).map(p=>{const q=pr(p[0],p[1],p[2]);return[q[0],q[1],q[2],p[3]]}).sort((a,b)=>a[2]-b[2]);
+ ps.forEach(q=>{const a=.35+.35*clamp((q[2]/R+1)/2,0,1);cx.fillStyle=q[3]?`rgba(200,145,10,${a})`:`rgba(60,105,210,${a})`;cx.fillRect(q[0]-1.5,q[1]-1.5,3,3)});
+ dot(cw/2,chh*.52,3,C.ink);txt(NAME[s.orb],14,30,{w:800,s:26});txt('gold +ψ · blue −ψ',14,50,{s:12,c:C.mut});
+ const gx=wide?W*.66:W*.14,gy=wide?H*.8:H*.95,gw=wide?W*.3:W*.8,gh=wide?H*.5:H*.26,f=P2(s);let mx=0;for(let i=1;i<=200;i++)mx=Math.max(mx,f(R*1.2*i/200));
+ const m=graph(gx,gy,gw,gh,0,R*1.2,0,1,'r (a₀)','P(r) = r²R²');plot(r=>f(r)/mx,0,R*1.2,m,{n:300});
+ nodes.forEach(r=>{dot(m.X(r),gy,4,C.no);txt('node',m.X(r),gy-8,{a:'center',s:12,c:C.no})});
+ let rm=0,bm=0;for(let i=1;i<=400;i++){const r=R*1.2*i/400,v=f(r);if(v>bm){bm=v;rm=r}}txt(`most probable r ≈ ${rm.toFixed(1)} a₀`,gx,gy+48,{s:12,c:C.gold2,w:700})},
+read(s){const[n,l,,,nodes,ang]=OB[s.orb];return[['n, l','',`${n}, ${l}`,1],['Radial nodes (n − l − 1)','ஆர நிலைமுனைகள்',String(n-l-1)],['Angular nodes (l)','கோண நிலைமுனைகள்',String(l)],['Total nodes (n − 1)','மொத்த நிலைமுனைகள்',String(n-1)],['Angular node','கோண நிலைமுனை',ang],['Radial node at','ஆர நிலைமுனை',nodes.length?nodes.map(v=>v.toFixed(1)+' a₀').join(', '):'—']]}})})();
+
+/* ===== 5. Crystal field theory ===== */
+(()=>{const LIG=[['I⁻',11000],['Br⁻',12000],['Cl⁻',13000],['F⁻',15000],['OH⁻',16000],['H₂O',18000],['NH₃',22000],['en',23000],['NO₂⁻',25000],['CN⁻',30000],['CO',32000]];
+const ION=['','Ti³⁺','V³⁺','Cr³⁺','Mn³⁺','Fe³⁺','Co³⁺','Co²⁺','Ni²⁺','Cu²⁺','Zn²⁺'];
+const GEO={oct:{lv:[['xy',-.4],['xz',-.4],['yz',-.4],['z²',.6],['x²−y²',.6]],set:['t₂g','eg'],sz:[3,2],Dk:1},tet:{lv:[['z²',-.6],['x²−y²',-.6],['xy',.4],['xz',.4],['yz',.4]],set:['e','t₂'],sz:[2,3],Dk:4/9},sp:{lv:[['xz',-.514],['yz',-.514],['z²',-.428],['xy',.228],['x²−y²',1.228]],set:[],sz:[],Dk:1}};
+function solve(s){const g=GEO[s.geo],Do=LIG[s.lig][1],E=g.lv.map(l=>l[1]*Do*g.Dk),n=s.d;let best=null;
+ for(let c=0;c<243;c++){const o=[];let x=c,tot=0;for(let i=0;i<5;i++){o.push(x%3);tot+=x%3;x=Math.floor(x/3)}if(tot!==n)continue;const pairs=o.filter(v=>v===2).length,en=o.reduce((a,v,i)=>a+v*E[i],0)+pairs*s.P;
+  if(!best||en<best.en-1e-6||(Math.abs(en-best.en)<1e-6&&pairs<best.pairs))best={o,en,pairs}}
+ const un=best.o.filter(v=>v===1).length,cf=best.o.reduce((a,v,i)=>a+v*g.lv[i][1],0);return{...best,un,cf,E,Do,Dt:Do*g.Dk}}
+function wl2rgb(w){let r=0,g=0,b=0;if(w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else r=1;return[r,g,b].map(v=>Math.round(255*clamp(v,0,1)))}
+const CN=[[380,'violet','ஊதா'],[450,'blue','நீலம்'],[495,'green','பச்சை'],[570,'yellow','மஞ்சள்'],[590,'orange','ஆரஞ்சு'],[620,'red','சிவப்பு']];
+const cname=w=>{let r=CN[0];CN.forEach(c=>{if(w>=c[0])r=c});return r};
+const COMP={violet:['yellow','மஞ்சள்'],blue:['orange','ஆரஞ்சு'],green:['red / purple','சிவப்பு / ஊதா'],yellow:['violet','ஊதா'],orange:['blue','நீலம்'],red:['green / blue-green','பச்சை / நீலப்பச்சை']};
+function colorInfo(s,r){if(s.d===0||s.d===10)return null;const D=s.geo==='oct'?r.Do:s.geo==='tet'?r.Dt:r.Do;const w=1e7/D;return{w,D}}
+LABS.push({id:'cft',ic:'Δ',en:'Crystal field theory',ta:'படிகப்புலக் கொள்கை',init:{d:6,geo:'oct',lig:5,P:21000,yaw:.5},
+hint:['Pick the d-electron count, geometry and ligand. If Δ is bigger than the pairing energy P, electrons pair up (low spin).','d-எலக்ட்ரான் எண்ணிக்கை, வடிவம், ஈனியைத் தேர்வு செய்யுங்கள். Δ, இணையாக்க ஆற்றல் P-ஐ விடப் பெரிதானால் எலக்ட்ரான்கள் இணைகின்றன (குறை சுழற்சி).'],
+ctl:[{t:'sel',k:'d',en:'Metal ion (d electrons)',ta:'உலோக அயனி',o:ION.map((n,i)=>[i,`d${i}${n?' · '+n:''}`]).slice(1)},
+{t:'sel',k:'geo',en:'Geometry',ta:'வடிவம்',o:[['oct','Octahedral (6 ligands)','எண்முகி'],['tet','Tetrahedral (4 ligands)','நான்முகி'],['sp','Square planar (4 ligands)','சதுரத் தளம்']]},
+{t:'range',k:'lig',en:'Ligand (spectrochemical series)',ta:'ஈனி (நிறமாலை வேதித்தொடர்)',min:0,max:10,step:1,f:v=>LIG[v][0]},
+{t:'range',k:'P',en:'Pairing energy P',ta:'இணையாக்க ஆற்றல்',min:10000,max:30000,step:500,f:v=>v+' cm⁻¹'},
+{t:'btns',b:[['[CoF₆]³⁻','',s=>{s.d=6;s.geo='oct';s.lig=3}],['[Co(NH₃)₆]³⁺','',s=>{s.d=6;s.geo='oct';s.lig=6}],['[Ni(CN)₄]²⁻','',s=>{s.d=8;s.geo='sp';s.lig=9}],['[CoCl₄]²⁻','',s=>{s.d=7;s.geo='tet';s.lig=2}]]}],
+tasks:[['d⁶ octahedral: move the ligand slider from I⁻ to CO. At which ligand does it switch from high spin to low spin? Watch the magnetic moment.','d⁶ எண்முகி: ஈனி நழுவியை I⁻ முதல் CO வரை நகர்த்துங்கள். எந்த ஈனியில் உயர் சுழற்சியிலிருந்து குறை சுழற்சிக்கு மாறுகிறது? காந்தத் திருப்புத்திறனைப் பாருங்கள்.'],
+['Try d³ and d⁸ octahedral. Does the ligand ever change the number of unpaired electrons? Why only d⁴–d⁷?','d³, d⁸ எண்முகியை முயலுங்கள். ஈனி இணையாகா எலக்ட்ரான்களை மாற்றுகிறதா? ஏன் d⁴–d⁷-இல் மட்டும்?'],
+['Switch to tetrahedral with CN⁻. Is it ever low spin? Compare Δt with P.','CN⁻ உடன் நான்முகிக்கு மாற்றுங்கள். குறை சுழற்சி ஆகிறதா? Δt-ஐ P உடன் ஒப்பிடுங்கள்.']],
+quiz:[['A d⁶ octahedral complex is low spin when','d⁶ எண்முகி அணைவு குறை சுழற்சியாக இருப்பது',['Δo > P','Δo < P','Δo = 0','P = 0'],'Pairing in t₂g costs P but saves Δo per electron kept out of eg.','t₂g-இல் இணைவதற்கு P செலவு; ஆனால் eg-க்குச் செல்லாமல் Δo மிச்சம்.'],
+['Tetrahedral complexes are almost always high spin because','நான்முகி அணைவுகள் பெரும்பாலும் உயர் சுழற்சியாக இருக்கக் காரணம்',['Δt ≈ 4/9 Δo is small','their ligands are always strong field','they have no e set','P is zero'],'Δt rarely exceeds the pairing energy.','Δt அரிதாகவே இணையாக்க ஆற்றலை மிஞ்சும்.'],
+['A complex absorbs orange light (about 600 nm). It appears','ஒரு அணைவு ஆரஞ்சு ஒளியை (சுமார் 600 nm) உறிஞ்சுகிறது. அது தோன்றும் நிறம்',['blue','orange','red','colourless'],'We see the complementary colour of the light absorbed.','உறிஞ்சப்படும் ஒளியின் நிரப்பு நிறத்தையே நாம் காண்கிறோம்.']],
+draw(s,dt){s.yaw+=dt*.4;const r=solve(s),g=GEO[s.geo],sm=W<560;
+ const ex=W*.06,ew=sm?W*.86:W*.5,x0=ex+34,slot=(ew-40)/5,lw=slot*.62,yc=sm?H*.32:H*.5,sp=sm?H*.4:H*.62,E=g.lv.map(l=>l[1]),em=Math.max(...E.map(Math.abs))||1,Y=e=>yc-e/em*sp*.42*(s.geo==='tet'?.75:1);
+ cx.strokeStyle=C.mut;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ex,yc+sp*.5);cx.lineTo(ex,yc-sp*.5);cx.stroke();txt('E',ex-8,yc-sp*.5+4,{a:'right',c:C.mut,w:700});
+ cx.setLineDash([4,4]);cx.strokeStyle=C.line;cx.beginPath();cx.moveTo(x0,yc);cx.lineTo(x0+5*slot,yc);cx.stroke();cx.setLineDash([]);
+ g.lv.forEach((l,i)=>{const x=x0+slot*(i+.5),y=Y(l[1]);cx.strokeStyle=C.ink;cx.lineWidth=3;cx.beginPath();cx.moveTo(x-lw/2,y);cx.lineTo(x+lw/2,y);cx.stroke();txt(l[0],x,y+17,{a:'center',c:C.mut,s:12});
+  const o=r.o[i];if(o)arr(o===2?x-6:x,y-13,20,true,C.navy);if(o===2)arr(x+6,y-13,20,false,C.gold)});
+ if(g.set.length){const yT=Y(g.lv[0][1]),yE=Y(g.lv[4][1]);txt(g.set[0],x0+5*slot+6,yT+5,{w:700,s:13});txt(g.set[1],x0+5*slot+6,yE+5,{w:700,s:13});cx.strokeStyle=C.gold2;cx.lineWidth=2;cx.beginPath();cx.moveTo(x0-14,yT);cx.lineTo(x0-14,yE);cx.stroke();txt(s.geo==='oct'?'Δo':'Δt',x0-10,(yT+yE)/2+5,{w:800,s:14,c:C.gold2})}
+ const lx=sm?W*.25:W*.74,ly=sm?H*.8:H*.3,Rl=Math.min(W,H)*(sm?.12:.14),pr=P3(s.yaw,.4,Rl,lx,ly),s3=1/Math.sqrt(3);
+ const V=s.geo==='oct'?[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]:s.geo==='tet'?[[s3,s3,s3],[-s3,-s3,s3],[s3,-s3,-s3],[-s3,s3,-s3]]:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+ const P=V.map(v=>pr(...v)).sort((a,b)=>a[2]-b[2]);cx.strokeStyle=C.mut;cx.lineWidth=2;P.forEach(p=>{cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke()});
+ P.filter(p=>p[2]<0).forEach(p=>atom(p[0],p[1],Rl*.17,'#3c9a6e',''));atom(lx,ly,Rl*.26,'#1F3864','M');P.filter(p=>p[2]>=0).forEach(p=>atom(p[0],p[1],Rl*.17,'#3c9a6e',''));txt(LIG[s.lig][0],lx,ly+Rl+26,{a:'center',w:700,s:14});
+ const ci=colorInfo(s,r),sx=sm?W*.55:W*.62,sy=sm?H*.68:H*.62,sw=sm?W*.38:W*.32;
+ if(!ci){txt('d⁰ / d¹⁰: no d–d transition → colourless',sx,sy+20,{s:13,c:C.mut,w:600})}
+ else{const w=ci.w;txt(`absorbs λ ≈ ${w.toFixed(0)} nm`,sx,sy,{s:13,w:700});if(w>=380&&w<=750){const a=wl2rgb(w),cn=cname(w),cp=COMP[cn[1]];cx.fillStyle=`rgb(${a})`;cx.fillRect(sx,sy+8,sw*.4,26);
+   const comp=a.map(v=>255-v);cx.fillStyle=`rgb(${comp})`;cx.fillRect(sx+sw*.5,sy+8,sw*.5,48);cx.strokeStyle=C.line;cx.strokeRect(sx+sw*.5,sy+8,sw*.5,48);txt(`absorbed: ${cn[1]}`,sx,sy+52,{s:12,c:C.mut});txt(`appears ≈ ${cp[0]}`,sx,sy+72,{s:12,c:C.ink,w:600})}
+  else txt(w<380?'absorbs in UV → may look colourless/pale':'absorbs in IR → pale colour',sx,sy+26,{s:12,c:C.mut})}},
+read(s){const r=solve(s),g=GEO[s.geo],o=r.o;let cfg='';if(g.set.length){const a=g.sz[0],b=g.sz[1],n1=o.slice(0,a).reduce((x,y)=>x+y,0),n2=o.slice(a).reduce((x,y)=>x+y,0);cfg=`${g.set[0]}${n1?sup(n1):'⁰'} ${g.set[1]}${n2?sup(n2):'⁰'}`}else cfg=o.join(' ');
+ const D=s.geo==='oct'?r.Do:r.Dt,alt=s.geo!=='sp'&&s.d>=4&&s.d<=7?(D>s.P?['Low spin','குறை சுழற்சி']:['High spin','உயர் சுழற்சி']):['—',''];
+ return[['Configuration','அமைப்பு',cfg,1],[s.geo==='oct'?'Δo':s.geo==='tet'?'Δt (4/9 Δo)':'Δ (x²−y² − xy)','',D.toFixed(0)+' cm⁻¹'],['Pairing energy P','இணையாக்க ஆற்றல்',s.P+' cm⁻¹'],['Spin state','சுழற்சி நிலை',alt[0]+(alt[1]?' · '+alt[1]:'')],['Unpaired electrons','இணையாகா எலக்ட்ரான்கள்',String(r.un)],['μ (spin-only)','காந்தத் திருப்புத்திறன்',Math.sqrt(r.un*(r.un+2)).toFixed(2)+' BM'],['CFSE','',s.geo==='sp'?(r.cf).toFixed(2)+' Δo':(r.cf).toFixed(1)+(s.geo==='oct'?' Δo':' Δt')]]}});
+function sup(n){return String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}})();
+
+/* ===== 6. VSEPR ===== */
+(()=>{const s3=1/Math.sqrt(3),rr=Math.sqrt(8/9),TR=k=>[Math.cos(2.0944*k),Math.sin(2.0944*k),0],TU=k=>[rr*Math.cos(2.0944*k),rr*Math.sin(2.0944*k),-1/3],ax=[[0,0,1],[0,0,-1]];
+const M=[['BeCl₂','Be','Cl',[[1,0,0],[-1,0,0]],[],'Linear','180°','sp','Linear','நேர்கோடு'],['CO₂','C','O',[[1,0,0],[-1,0,0]],[],'Linear','180°','sp','Linear','நேர்கோடு'],
+['BF₃','B','F',[TR(0),TR(1),TR(2)],[],'Trigonal planar','120°','sp²','Trigonal planar','முக்கோணத் தளம்'],['SO₂','S','O',[TR(1),TR(2)],[TR(0)],'Bent','≈119°','sp²','Trigonal planar','வளைந்தது'],
+['CH₄','C','H',[[0,0,1],TU(0),TU(1),TU(2)],[],'Tetrahedral','109.5°','sp³','Tetrahedral','நான்முகி'],['NH₃','N','H',[TU(0),TU(1),TU(2)],[[0,0,1]],'Trigonal pyramidal','107°','sp³','Tetrahedral','முக்கோணப் பிரமிடு'],
+['H₂O','O','H',[[s3,-s3,-s3],[-s3,s3,-s3]],[[s3,s3,s3],[-s3,-s3,s3]],'Bent','104.5°','sp³','Tetrahedral','வளைந்தது'],
+['PCl₅','P','Cl',[...ax,TR(0),TR(1),TR(2)],[],'Trigonal bipyramidal','90°, 120°','sp³d','Trigonal bipyramidal','முக்கோண இருபிரமிடு'],
+['SF₄','S','F',[...ax,TR(1),TR(2)],[TR(0)],'See-saw','≈102°, 173°','sp³d','Trigonal bipyramidal','ஸீ-ஸா'],['ClF₃','Cl','F',[...ax,TR(0)],[TR(1),TR(2)],'T-shaped','≈87.5°','sp³d','Trigonal bipyramidal','T-வடிவம்'],
+['XeF₂','Xe','F',ax,[TR(0),TR(1),TR(2)],'Linear','180°','sp³d','Trigonal bipyramidal','நேர்கோடு'],['SF₆','S','F',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],...ax],[],'Octahedral','90°','sp³d²','Octahedral','எண்முகி'],
+['BrF₅','Br','F',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1]],[[0,0,-1]],'Square pyramidal','≈85°','sp³d²','Octahedral','சதுரப் பிரமிடு'],['XeF₄','Xe','F',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]],ax,'Square planar','90°','sp³d²','Octahedral','சதுரத் தளம்']];
+const LC={H:'#e8ecf3',Cl:'#3c9a6e',F:'#7ac36a',O:'#d9534f'};
+LABS.push({id:'vsepr',ic:'3D',en:'VSEPR shapes',ta:'VSEPR வடிவங்கள்',init:{m:5,yaw:.6,pitch:.3,auto:true,lp:true},
+hint:['Pick a molecule and drag it to rotate. Gold clouds are lone pairs: they repel more than bond pairs and squeeze the bond angles.','மூலக்கூறைத் தேர்வு செய்து இழுத்துச் சுழற்றுங்கள். பொன் மேகங்கள் தனி இணைகள்: அவை பிணைப்பு இணைகளை விட அதிகம் விலக்கிக் கோணங்களைக் குறைக்கின்றன.'],
+ctl:[{t:'sel',k:'m',en:'Molecule',ta:'மூலக்கூறு',o:M.map((m,i)=>[i,`${m[0]} · ${m[5]}`])},{t:'btns',b:[['Lone pairs on/off','தனி இணைகள்',s=>{s.lp=!s.lp}],['Auto-rotate','தானாகச் சுழல்',s=>{s.auto=!s.auto}],['◀ Prev','முந்தையது',s=>{s.m=(s.m+M.length-1)%M.length}],['Next ▶','அடுத்தது',s=>{s.m=(s.m+1)%M.length}]]}],
+drag(s,dx,dy){s.auto=false;s.yaw+=dx*.01;s.pitch=clamp(s.pitch+dy*.01,-1.55,1.55)},
+tasks:[['Step through CH₄ → NH₃ → H₂O. All have 4 electron pairs. Why does the bond angle fall from 109.5° to 104.5°?','CH₄ → NH₃ → H₂O வரிசையாகப் பாருங்கள். அனைத்திலும் 4 எலக்ட்ரான் இணைகள். பிணைப்புக் கோணம் ஏன் 109.5°-இலிருந்து 104.5°-ஆகக் குறைகிறது?'],
+['Look at SF₄, ClF₃ and XeF₂. Where do the lone pairs sit, axial or equatorial? Why?','SF₄, ClF₃, XeF₂-ஐப் பாருங்கள். தனி இணைகள் அச்சு நிலையிலா நடுவரை நிலையிலா உள்ளன? ஏன்?'],
+['Compare XeF₄ with SF₆. Both have 6 electron pairs. Turn lone pairs off: what shape remains?','XeF₄-ஐ SF₆ உடன் ஒப்பிடுங்கள். இரண்டிலும் 6 இணைகள். தனி இணைகளை மறைத்தால் எந்த வடிவம் மீதமிருக்கிறது?']],
+quiz:[['The shape of SF₄ is','SF₄-இன் வடிவம்',['See-saw','Tetrahedral','Square planar','Trigonal bipyramidal'],'4 bond pairs + 1 lone pair (sp³d); the lone pair is equatorial.','4 பிணைப்பு இணைகள் + 1 தனி இணை (sp³d); தனி இணை நடுவரை நிலையில்.'],
+['In a trigonal bipyramidal arrangement, lone pairs occupy','முக்கோண இருபிரமிடு அமைப்பில் தனி இணைகள் இருப்பது',['equatorial positions','axial positions','either, at random'],'Equatorial positions have fewer 90° repulsions.','நடுவரை நிலைகளில் 90° விலக்கங்கள் குறைவு.'],
+['Correct order of bond angle','பிணைப்புக் கோணத்தின் சரியான வரிசை',['CH₄ > NH₃ > H₂O','H₂O > NH₃ > CH₄','NH₃ > CH₄ > H₂O','all are equal'],'More lone pairs mean more repulsion on the bond pairs.','தனி இணைகள் அதிகமானால் பிணைப்பு இணைகள் மீது விலக்கம் அதிகம்.']],
+draw(s,dt){if(s.auto)s.yaw+=dt*.6;const m=M[s.m],sm=W<560,R=Math.min(W*(sm?.32:.26),H*.34),ox=sm?W*.5:W*.62,oy=sm?H*.42:H*.52,pr=P3(s.yaw,s.pitch,R,ox,oy);
+ const it=[];m[3].forEach(v=>it.push({p:pr(...v),b:1}));if(s.lp)m[4].forEach(v=>it.push({p:pr(...v.map(q=>q*.62)),b:0}));it.sort((a,b)=>a.p[2]-b.p[2]);
+ const back=it.filter(i=>i.p[2]<0),front=it.filter(i=>i.p[2]>=0);
+ const drawI=i=>{if(i.b){cx.strokeStyle=C.mut;cx.lineWidth=6;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(i.p[0],i.p[1]);cx.stroke();atom(i.p[0],i.p[1],m[2]==='H'?R*.12:R*.16,LC[m[2]]||'#3c9a6e',m[2],m[2]==='H'?'#1F3864':'#fff')}
+  else{const a=Math.atan2(i.p[1]-oy,i.p[0]-ox),d=Math.hypot(i.p[0]-ox,i.p[1]-oy);cx.save();cx.translate((ox+i.p[0])/2+Math.cos(a)*d*.15,(oy+i.p[1])/2+Math.sin(a)*d*.15);cx.rotate(a);cx.fillStyle='rgba(184,134,11,.38)';cx.beginPath();cx.ellipse(0,0,Math.max(d*.7,R*.2),R*.18,0,0,7);cx.fill();cx.restore();txt('••',i.p[0],i.p[1]+4,{a:'center',w:800,s:14,c:C.gold2})}};
+ back.forEach(drawI);atom(ox,oy,R*.2,'#1F3864',m[1]);front.forEach(drawI);
+ txt(m[0],W*.04,40,{w:800,s:sm?26:34});txt(m[5],W*.04,64,{s:15,w:600,c:C.gold2})},
+read(s){const m=M[s.m];return[['Shape','வடிவம்',`${m[5]}`,1],['','',m[9]],['Bond pairs','பிணைப்பு இணைகள்',String(m[3].length)],['Lone pairs','தனி இணைகள்',String(m[4].length)],['Steric number','மொத்த இணைகள்',String(m[3].length+m[4].length)],['Electron geometry','எலக்ட்ரான் வடிவம்',m[8]],['Hybridisation','இனக்கலப்பு',m[7]],['Bond angle','பிணைப்புக் கோணம்',m[6]]]}})})();
+
+/* ===== 7. Valence bond theory ===== */
+(()=>{const VB=[['CH₄','sp³',[['C ground state 2s² 2p²','C அடிநிலை',[['2s','2'],['2p','110']]],['Promote one 2s electron','ஒரு 2s எலக்ட்ரானை உயர்த்துதல்',[['2s','1'],['2p','111']]],['Mix: four sp³ hybrids','நான்கு sp³ கலப்பு ஆர்பிட்டால்கள்',[['sp³','1111']]],['4 σ bonds with H 1s','H 1s உடன் 4 σ பிணைப்புகள்',[['sp³','hhhh']]]],'Tetrahedral, 109.5°','நான்முகி'],
+['[Ni(CN)₄]²⁻','dsp²',[['Ni²⁺ [Ar] 3d⁸','',[['3d','22211'],['4s','0'],['4p','000']]],['Strong-field CN⁻ pairs the 3d electrons','வலிமையான புல CN⁻ 3d எலக்ட்ரான்களை இணைக்கிறது',[['3d','22220'],['4s','0'],['4p','000']]],['dsp²: four CN⁻ pairs donated','dsp²: நான்கு CN⁻ இணைகள்',[['3d','2222L'],['4s','L'],['4p','LL0']]]],'Square planar · diamagnetic · inner orbital','சதுரத் தளம் · டையா காந்தம்'],
+['[NiCl₄]²⁻','sp³',[['Ni²⁺ [Ar] 3d⁸','',[['3d','22211'],['4s','0'],['4p','000']]],['sp³: four Cl⁻ pairs donated (weak field, no pairing)','sp³: நான்கு Cl⁻ இணைகள்',[['3d','22211'],['4s','L'],['4p','LLL']]]],'Tetrahedral · 2 unpaired · μ = 2.83 BM','நான்முகி · பாரா காந்தம்'],
+['[Ni(CO)₄]','sp³',[['Ni(0) [Ar] 3d⁸ 4s²','',[['3d','22211'],['4s','2'],['4p','000']]],['CO pushes 4s electrons into 3d','CO, 4s எலக்ட்ரான்களை 3d-க்குத் தள்ளுகிறது',[['3d','22222'],['4s','0'],['4p','000']]],['sp³: four CO pairs donated','sp³: நான்கு CO இணைகள்',[['3d','22222'],['4s','L'],['4p','LLL']]]],'Tetrahedral · diamagnetic','நான்முகி · டையா காந்தம்'],
+['[CoF₆]³⁻','sp³d²',[['Co³⁺ [Ar] 3d⁶','',[['3d','21111'],['4s','0'],['4p','000'],['4d','00000']]],['sp³d²: six F⁻ pairs in outer orbitals','sp³d²: ஆறு F⁻ இணைகள் வெளி ஆர்பிட்டால்களில்',[['3d','21111'],['4s','L'],['4p','LLL'],['4d','LL000']]]],'Octahedral · outer orbital · 4 unpaired · μ = 4.90 BM','எண்முகி · வெளி ஆர்பிட்டால்'],
+['[Co(NH₃)₆]³⁺','d²sp³',[['Co³⁺ [Ar] 3d⁶','',[['3d','21111'],['4s','0'],['4p','000']]],['NH₃ pairs the 3d electrons','NH₃ 3d எலக்ட்ரான்களை இணைக்கிறது',[['3d','22200'],['4s','0'],['4p','000']]],['d²sp³: six NH₃ pairs donated','d²sp³: ஆறு NH₃ இணைகள்',[['3d','222LL'],['4s','L'],['4p','LLL']]]],'Octahedral · inner orbital · diamagnetic','எண்முகி · உள் ஆர்பிட்டால்'],
+['[Fe(CN)₆]³⁻','d²sp³',[['Fe³⁺ [Ar] 3d⁵','',[['3d','11111'],['4s','0'],['4p','000']]],['CN⁻ pairs four of the five electrons','CN⁻ நான்கு எலக்ட்ரான்களை இணைக்கிறது',[['3d','22100'],['4s','0'],['4p','000']]],['d²sp³: six CN⁻ pairs donated','d²sp³: ஆறு CN⁻ இணைகள்',[['3d','221LL'],['4s','L'],['4p','LLL']]]],'Octahedral · 1 unpaired · μ = 1.73 BM','எண்முகி · 1 இணையாகா எலக்ட்ரான்']];
+const un=r=>r[2].reduce((a,g)=>a+[...g[1]].filter(c=>c==='1').length,0);
+LABS.push({id:'vbt',ic:'VB',en:'Valence bond theory',ta:'இணைதிறன் பிணைப்புக் கொள்கை',init:{c:1,step:0,tm:0,auto:true},
+hint:['Choose a complex and press Next to build the box diagram step by step. Gold boxes hold electron pairs donated by ligands.','அணைவைத் தேர்வு செய்து Next அழுத்திப் பெட்டி வரைபடத்தைப் படிப்படியாக உருவாக்குங்கள். பொன் பெட்டிகளில் ஈனிகள் வழங்கும் எலக்ட்ரான் இணைகள்.'],
+ctl:[{t:'sel',k:'c',en:'Molecule / complex',ta:'மூலக்கூறு / அணைவு',o:VB.map((v,i)=>[i,`${v[0]} · ${v[1]}`])},{t:'btns',b:[['◀ Back','பின்',s=>{s.auto=false;s.step=Math.max(0,s.step-1)}],['Next ▶','அடுத்து',s=>{s.auto=false;s.step=Math.min(VB[s.c][2].length-1,s.step+1)}],['▶ Play all','அனைத்தும் இயக்கு',s=>{s.step=0;s.tm=0;s.auto=true}]]}],
+change(s){s.step=0;s.tm=0;s.auto=true},
+tasks:[['Compare [Ni(CN)₄]²⁻ with [NiCl₄]²⁻. Both are Ni²⁺ d⁸. Why is one square planar and diamagnetic, the other tetrahedral and paramagnetic?','[Ni(CN)₄]²⁻-ஐ [NiCl₄]²⁻ உடன் ஒப்பிடுங்கள். இரண்டும் Ni²⁺ d⁸. ஒன்று ஏன் சதுரத் தளம், டையா காந்தம்; மற்றொன்று நான்முகி, பாரா காந்தம்?'],
+['Compare [CoF₆]³⁻ with [Co(NH₃)₆]³⁺. Which uses inner 3d orbitals and which uses outer 4d? How does that change μ?','[CoF₆]³⁻, [Co(NH₃)₆]³⁺-ஐ ஒப்பிடுங்கள். எது உள் 3d, எது வெளி 4d ஆர்பிட்டால்களைப் பயன்படுத்துகிறது? μ எப்படி மாறுகிறது?'],
+['For each complex, count unpaired electrons in the last step and check μ = √(n(n + 2)) BM.','ஒவ்வொரு அணைவிலும் கடைசிப் படியில் இணையாகா எலக்ட்ரான்களை எண்ணி μ = √(n(n + 2)) BM-ஐச் சரிபார்க்கவும்.']],
+quiz:[['Hybridisation of Ni in [Ni(CN)₄]²⁻','[Ni(CN)₄]²⁻-இல் Ni-இன் இனக்கலப்பு',['dsp²','sp³','sp³d²','d²sp³'],'CN⁻ pairs the 3d electrons, freeing one 3d orbital for dsp².','CN⁻ 3d எலக்ட்ரான்களை இணைத்து dsp²-க்கு ஒரு 3d ஆர்பிட்டாலை விடுவிக்கிறது.'],
+['[CoF₆]³⁻ is an outer-orbital complex because it uses','[CoF₆]³⁻ வெளி ஆர்பிட்டால் அணைவு; ஏனெனில் அது பயன்படுத்துவது',['4d orbitals (sp³d²)','3d orbitals (d²sp³)','only the 4s orbital'],'Weak-field F⁻ does not pair the 3d electrons, so 4d orbitals are used.','வலிமை குறைந்த F⁻ 3d எலக்ட்ரான்களை இணைக்காததால் 4d ஆர்பிட்டால்கள் பயன்படுகின்றன.'],
+['Spin-only magnetic moment of [NiCl₄]²⁻','[NiCl₄]²⁻-இன் சுழற்சி-மட்டும் காந்தத் திருப்புத்திறன்',['2.83 BM','0 BM','1.73 BM','4.90 BM'],'Two unpaired electrons: √(2 × 4) = 2.83 BM.','இரண்டு இணையாகா எலக்ட்ரான்கள்: √8 = 2.83 BM.']],
+draw(s,dt){const v=VB[s.c],rows=v[2],sm=W<560;if(s.auto){s.tm+=dt;if(s.tm>2.2){s.tm=0;if(s.step<rows.length-1)s.step++;else s.auto=false}}
+ txt(`${v[0]} · ${v[1]}`,W*.04,32,{w:800,s:sm?20:26});txt('navy = metal/central electrons · gold = ligand pairs',W*.04,52,{s:12,c:C.mut});
+ const maxB=Math.max(...rows.map(r=>r[2].reduce((a,g)=>a+g[1].length,0))),ng=Math.max(...rows.map(r=>r[2].length)),top=H*.17,rh=(H*.66)/Math.max(3,rows.length),b=Math.min(rh*.42,(W*.92)/(maxB+ng*.8),40);
+ rows.forEach((r,i)=>{if(i>s.step)return;const y=top+rh*i+20,act=i===s.step;cx.globalAlpha=act?1:.55;txt(r[0],W*.04,y-6,{s:13,w:act?700:500,c:act?C.ink:C.mut});let x=W*.04;
+  r[2].forEach(([o,cs])=>{for(let j=0;j<cs.length;j++){const c=cs[j],bx=x+j*b;cx.strokeStyle=C.ink;cx.lineWidth=1.5;cx.strokeRect(bx,y,b,b);const mx=bx+b/2,my=y+b/2,h=b*.6;
+    if(c==='1')arr(mx,my,h,true,C.navy);if(c==='2'){arr(mx-b*.17,my,h,true,C.navy);arr(mx+b*.17,my,h,false,C.navy)}
+    if(c==='L'){cx.fillStyle='rgba(184,134,11,.2)';cx.fillRect(bx+1,y+1,b-2,b-2);arr(mx-b*.17,my,h,true,C.gold);arr(mx+b*.17,my,h,false,C.gold)}
+    if(c==='h'){arr(mx-b*.17,my,h,true,C.navy);arr(mx+b*.17,my,h,false,C.gold)}}
+   txt(o,x+cs.length*b/2,y+b+14,{a:'center',s:12,c:C.mut});x+=cs.length*b+b*.8});cx.globalAlpha=1});
+ if(s.step===rows.length-1)txt(v[3],W*.04,H*.95,{w:700,s:sm?13:16,c:C.gold2})},
+read(s){const v=VB[s.c],r=v[2][s.step],last=v[2][v[2].length-1],n=un(last);return[['Step','படி',`${s.step+1} / ${v[2].length}`,1],['Now','இப்போது',r[0].length>26?r[0].slice(0,26)+'…':r[0]],['Hybridisation','இனக்கலப்பு',v[1]],['Unpaired (final)','இணையாகா எலக்ட்ரான்கள்',String(n)],['μ (spin-only)','',Math.sqrt(n*(n+2)).toFixed(2)+' BM'],['Result','முடிவு',v[4]]]}})})();
+
+/* ---------- framework ---------- */
+let cur=0,lang='bi',S=LABS.map(l=>Object.assign({},l.init)),lastRead=0;
+try{const q=new URLSearchParams(location.search).get('lab');if(q){const i=LABS.findIndex(l=>l.id===q);if(i>=0)cur=i}}catch(e){}
+try{lang=localStorage.getItem('aroma_qb_lang')||(localStorage.getItem('aroma_lang')==='ta'?'ta':'bi')}catch(e){}
+function setLang(l){lang=l;document.body.className=l;document.documentElement.lang=l==='en'?'en':'ta';document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('aroma_qb_lang',l)}catch(e){}}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#tabs').innerHTML=LABS.map((l,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===cur}"><span class="ic">${l.ic}</span><span><b>${l.en}</b><small>${l.ta}</small></span></button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)select(+b.dataset.i)};
+function fmtOut(c,v){return c.f?c.f(v):(c.u?`${fmtN(v)} ${c.u}`:fmtN(v))}
+function buildCtl(){const l=LABS[cur],s=S[cur],box=$('#ctl');box.innerHTML='';
+ l.ctl.forEach(c=>{const d=document.createElement('div');d.className='ctl';
+  if(c.t==='range'){const toR=v=>c.log?Math.log10(v):v,fromR=r=>c.log?Math.pow(10,r):r;
+   d.innerHTML=`<label><span>${c.en}<span class="lt">${c.ta}</span></span><output></output></label><input type="range" min="${toR(c.min)}" max="${toR(c.max)}" step="${c.log?0.01:c.step}" aria-label="${esc(c.en)}">`;
+   const inp=d.querySelector('input'),out=d.querySelector('output');inp.value=toR(s[c.k]);out.textContent=fmtOut(c,s[c.k]);
+   inp.oninput=()=>{let v=fromR(+inp.value);if(!c.log&&c.step)v=Math.round(v/c.step)*c.step;s[c.k]=+v.toPrecision(6);out.textContent=fmtOut(c,s[c.k]);l.change&&l.change(s,c.k)};
+   c._sync=()=>{inp.value=toR(s[c.k]);out.textContent=fmtOut(c,s[c.k])}}
+  else if(c.t==='sel'){d.innerHTML=`<label><span>${c.en}<span class="lt">${c.ta}</span></span></label><select aria-label="${esc(c.en)}">${c.o.map(o=>`<option value="${o[0]}">${esc(o[1])}${o[2]?' · '+esc(o[2]):''}</option>`).join('')}</select>`;
+   const se=d.querySelector('select');se.value=s[c.k];se.onchange=()=>{s[c.k]=isNaN(+se.value)||se.value===''?se.value:+se.value;l.change&&l.change(s,c.k);buildRead(true)};c._sync=()=>{se.value=s[c.k]}}
+  else if(c.t==='btns'){d.className='btns';c.b.forEach(([en,ta,fn])=>{const b=document.createElement('button');b.className='b'+(en.startsWith('▶')||en.startsWith('Auto')?' pri':'');b.innerHTML=BI(en,ta);b.onclick=()=>{fn(s,l);syncAll();buildRead(true)};d.appendChild(b)})}
+  box.appendChild(d)})}
+function syncAll(){LABS[cur].ctl.forEach(c=>c._sync&&c._sync())}
+function buildRead(force){const now=performance.now();if(!force&&now-lastRead<120)return;lastRead=now;const r=LABS[cur].read(S[cur]);
+ $('#read').innerHTML=r.map(x=>`<span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span><b class="${x[3]?'big':''}">${x[2]}</b>`).join('')}
+function buildLearn(){const l=LABS[cur];$('#tasks').innerHTML=l.tasks.map(t=>`<li>${BI(t[0])}<span class="tt">${t[1]}</span></li>`).join('');
+ $('#quiz').innerHTML=l.quiz.map((q,qi)=>{const n=q[2].length,pos=(cur*2+qi)%n,opts=q[2].slice(1);opts.splice(pos,0,q[2][0]);
+  return `<div class="qz" data-a="${pos}"><p>${BI(q[0])}<span class="tt">${q[1]}</span></p><div class="qo">${opts.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="qx" hidden>${BI(q[3])}<span class="tt">${q[4]}</span></div></div>`}).join('')}
+$('#quiz').onclick=e=>{const b=e.target.closest('.qo button');if(!b)return;const z=b.closest('.qz');if(z.dataset.done)return;z.dataset.done=1;const a=+z.dataset.a;z.querySelectorAll('.qo button').forEach((x,k)=>{if(k===a)x.classList.add('ok');else if(x===b)x.classList.add('no');x.disabled=true});z.querySelector('.qx').hidden=false};
+function select(i){cur=i;document.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));const l=LABS[i];
+ $('#ttl').innerHTML=`${l.en}<small>${l.ta}</small>`;$('#hint').innerHTML=BI(l.hint[0])+`<span class="tt"> ${l.hint[1]}</span>`;
+ buildCtl();buildLearn();l.enter&&l.enter(S[i]);buildRead(true);try{history.replaceState(null,'','?lab='+l.id)}catch(e){}}
+/* canvas */
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;const d=window.devicePixelRatio||1;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);col()}
+new ResizeObserver(size).observe(cv);
+let last=0,vis=true;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(cv);
+function loop(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(vis&&W){cx.clearRect(0,0,W,H);LABS[cur].draw(S[cur],dt*(RM?.35:1));buildRead()}requestAnimationFrame(loop)}
+/* drag rotate */
+let drag=null;cv.addEventListener('pointerdown',e=>{if(!LABS[cur].drag)return;drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;LABS[cur].drag(S[cur],e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',col);
+setLang(['bi','en','ta'].includes(lang)?lang:'bi');select(cur);size();requestAnimationFrame(loop);
+}
+
+</script>
+</body>
+</html>

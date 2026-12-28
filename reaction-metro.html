@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction Metro | AROMA TRB Chemistry, Dharmapuri</title>
+<meta name="description" content="Free organic conversions game. Choose reagents and reach the target compound in the fewest steps. 12 aliphatic and aromatic missions.">
+<link rel="canonical" href="https://www.aromatrb.in/reaction-metro.html">
+<meta property="og:title" content="Reaction Metro | AROMA TRB Chemistry">
+<meta property="og:description" content="Free organic conversions game. Choose reagents and reach the target compound in the fewest steps. 12 aliphatic and aromatic missions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#1F3864;--deep:#142645;--gold:#f2c14e;--ink:#14213a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button{font:700 16px/1.3 Inter,system-ui,sans-serif;min-height:44px;border-radius:6px;border:2px solid #7f9bd0;background:transparent;color:#fff;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid #6bb7ff;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.site{background:#1F3864;border-bottom:3px solid #B8860B}.site div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.site a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.site a:first-child{font:700 17px Sora,sans-serif;margin-right:auto}.join{background:#fff;color:#14213a;padding-block:24px;margin-top:32px}.join+footer{margin-top:0}.join div{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.join p{max-width:56ch}.join a{background:#1F3864;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px}</style>
+<div class="site"><div class="w"><a href="index.html">AROMA TRB Chemistry</a><a href="games.html">All games</a></div></div>
+<style>
+header{background:var(--deep);padding-block:18px}
+h1{font-size:clamp(32px,5vw,46px)}header p{margin-top:6px;color:#dbe4f5;max-width:66ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:14px}nav button{flex:none}
+nav button[aria-current=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.go{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-bottom:14px}
+.go h2{font-size:clamp(23px,3.6vw,32px)}.go p{color:#dbe4f5;margin-top:4px}
+.n{font:700 46px/1 Sora,Inter,sans-serif;color:var(--gold);text-align:right;flex:none}.n small{display:block;font:15px/1.3 Inter,system-ui,sans-serif;color:#dbe4f5}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+#map{display:block;width:100%;background:#fff;border-radius:6px}
+</style>
+<header><div class="w"><h1>Reaction metro</h1><p>Compounds are stations, reagents are trains. Board the right reagents and reach the target in the fewest rides.</p></div></header>
+<main class="w"><nav id="nav" aria-label="Missions"></nav>
+<div class="go"><div><h2 id="ti"></h2><p id="sub"></p></div><div class="n"><span id="ct"></span><small>rides used</small></div></div>
+<style>
+.cols h3{font-size:22px;margin-bottom:10px}
+.tr{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border-color:#fff;margin-bottom:8px;padding:11px 14px;font-size:17px}
+.tr.no{background:#b9c4d9;border-color:#b9c4d9;opacity:1}.tr span{display:block;font-weight:400;color:#7c120c;font-size:16px}
+.tr.tip{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+#ver{background:var(--gold);color:var(--ink);border-radius:6px;padding:16px;margin-bottom:16px}#ver p{margin-top:8px}#ver button{margin-top:12px;background:var(--ink);border-color:var(--ink)}
+ol{list-style:none;margin:0;padding:0}li{border-left:8px solid;padding:4px 0 10px 12px}li b{display:block}
+footer{background:var(--deep);margin-top:32px;padding-block:20px;color:#dbe4f5;font-size:15px}
+</style>
+<div class="cols"><svg id="map" viewBox="0 0 400 410" role="img" aria-label="Map of compounds with the route travelled"></svg>
+<section><div id="ver" role="status" hidden></div><h3 id="at"></h3><div id="opts"></div>
+<div class="row"><button id="bk">Go back one stop</button><button id="hn">Hint (costs 1 ride)</button><button id="rs">Restart mission</button></div>
+<h3>Your route</h3><ol id="log"></ol></section></div></main>
+<section class="join"><div class="w"><p><b>Learn the method behind each mission.</b> Classroom coaching in Dharmapuri and online classes for PG-TRB, UG-TRB, CSIR-NET, SET, GATE, NEET and JEE.</p><a href="https://wa.me/919786710501?text=I%20played%20Reaction%20Metro%20and%20want%20to%20know%20about%20chemistry%20classes">WhatsApp 97867 10501</a></div></section>
+<footer><div class="w">Main products only; conditions are the standard textbook ones. AROMA TRB Chemistry Coaching Centre, Dharmapuri. Director: M. Aravindan</div></footer>
+<script>
+{
+const T={O:['Oxidation','#d3202a'],R:['Reduction','#1769c4'],S:['Substitution or acyl exchange','#a87400'],E:['Addition or elimination','#7b2fa0'],C:['Carbon chain or ring carbon changed','#0b7a55']};
+// station: id formula|name|col|row|decoy reagent|why it fails
+const parse=(n,e)=>{const N={},G=[];n.trim().split('\n').forEach(l=>{const[i,f,m,c,r,d,y]=l.split('|');N[i]={f,m,x:52+c*99,y:34+r*98,d,y2:y}});e.trim().split('\n').forEach(l=>{const[a,b,t,r]=l.split('|');G.push({a,b,t,r})});return{N,G}};
+const M=[parse(`
+c2|C₂H₆|ethane|0|0|Br₂ in CCl₄, dark|An alkane has no π bond, and there is no light to start radicals.
+en|C₂H₄|ethene|1|0|NaOH (aq)|A plain alkene is electron rich and does not react with OH⁻.
+yn|C₂H₂|ethyne|2|0|NaBH₄|NaBH₄ reduces C=O, not carbon–carbon triple bonds.
+cn|CH₃CN|ethanenitrile|3|0|NaBH₄|NaBH₄ is too mild to reduce a nitrile.
+br|C₂H₅Br|bromoethane|0|1|CuCN with H₂SO₄|Cyanide would be destroyed by acid. The usual reagent is alcoholic KCN.
+ol|C₂H₅OH|ethanol|1|1|NaBr (aq)|OH⁻ is a poor leaving group. Without acid or PBr₃ nothing happens.
+al|CH₃CHO|ethanal|2|1|Conc. NaOH (Cannizzaro)|Ethanal has α-H, so it undergoes aldol reaction instead of Cannizzaro.
+am|CH₃CONH₂|ethanamide|3|1|NaBH₄|NaBH₄ does not reduce amides. LiAlH₄ does.
+pn|C₂H₅CN|propanenitrile|0|2|NaBH₄|NaBH₄ is too mild to reduce a nitrile.
+ea|C₂H₅NH₂|ethanamine|1|2|NaBH₄|There is nothing here to reduce.
+ac|CH₃COOH|ethanoic acid|2|2|NaBH₄|NaBH₄ does not reduce carboxylic acids. LiAlH₄ does.
+cl|CH₃COCl|ethanoyl chloride|3|2|Tollens’ reagent|There is no aldehyde H to oxidise.
+pa|C₂H₅COOH|propanoic acid|0|3|NaBH₄|NaBH₄ does not reduce carboxylic acids.
+pr|C₃H₇NH₂|propan-1-amine|1|3|NaBH₄|There is nothing here to reduce.
+es|CH₃COOC₂H₅|ethyl ethanoate|2|3|Tollens’ reagent|An ester is not oxidised by Tollens’ reagent.
+ma|CH₃NH₂|methanamine|3|3|NaBH₄|There is nothing here to reduce.`,`
+yn|en|R|H₂, Lindlar catalyst
+yn|al|E|HgSO₄, dil. H₂SO₄, 333 K
+en|c2|R|H₂, Ni
+en|br|E|HBr
+en|ol|E|Conc. H₂SO₄, then H₂O, heat
+c2|br|S|Br₂, hν
+br|ol|S|KOH (aq)
+br|en|E|KOH (alc), heat
+br|pn|C|KCN (alc)
+br|ea|S|Excess NH₃ (alc), heat in sealed tube
+ol|en|E|Conc. H₂SO₄, 443 K
+ol|al|O|PCC, CH₂Cl₂
+ol|ac|O|K₂Cr₂O₇, H₂SO₄, reflux
+ol|br|S|PBr₃
+al|ol|R|NaBH₄
+al|ac|O|Tollens’ reagent, then H⁺
+al|c2|R|N₂H₄, KOH, glycol, heat
+ac|ol|R|LiAlH₄, then H₂O
+ac|cl|S|SOCl₂
+ac|es|S|C₂H₅OH, conc. H₂SO₄
+ac|am|S|NH₃, strong heat
+cl|al|R|H₂, Pd/BaSO₄
+cl|am|S|NH₃, cold
+cl|es|S|C₂H₅OH, pyridine
+es|ol|R|LiAlH₄, then H₂O
+es|ac|S|Dil. H₂SO₄, heat
+am|ma|C|Br₂, NaOH
+am|ea|R|LiAlH₄, then H₂O
+am|cn|E|P₂O₅, heat
+cn|ea|R|H₂, Ni
+cn|ac|S|H₃O⁺, heat
+cn|al|R|DIBAL-H, then H₂O
+ea|ol|S|NaNO₂, HCl
+pn|pa|S|H₃O⁺, heat
+pn|pr|R|H₂, Ni
+pa|ea|C|NaN₃, conc. H₂SO₄`),parse(`
+bz|C₆H₆|benzene|0|0|Br₂ in CCl₄, dark|Benzene keeps its aromaticity. Without a Lewis acid it does not react.
+no|C₆H₅NO₂|nitrobenzene|1|0|CH₃Cl, AlCl₃|The ring is strongly deactivated, so Friedel–Crafts fails.
+an|C₆H₅NH₂|aniline|2|0|CH₃Cl, AlCl₃|NH₂ binds AlCl₃ and deactivates the ring, so Friedel–Crafts fails.
+aa|C₆H₅NHCOCH₃|acetanilide|3|0|NaNO₂, HCl, 273 K|Diazotisation needs a free primary NH₂ group.
+tl|C₆H₅CH₃|toluene|0|1|NaBH₄|There is nothing here to reduce.
+cb|C₆H₅Cl|chlorobenzene|1|1|KOH (aq), room temperature|The C–Cl bond has partial double bond character. It needs 623 K and 300 atm.
+dz|C₆H₅N₂⁺Cl⁻|diazonium salt|2|1|KF (aq)|Fluorobenzene needs HBF₄, then heating (Balz–Schiemann).
+bx|p-BrC₆H₄NHCOCH₃|p-bromoacetanilide|3|1|NaNO₂, HCl, 273 K|Diazotisation needs a free primary NH₂ group.
+ap|C₆H₅COCH₃|acetophenone|0|2|Tollens’ reagent|A ketone is not oxidised by Tollens’ reagent.
+ph|C₆H₅OH|phenol|1|2|HBr, heat|The aryl C–O bond is too strong to be replaced by Br.
+nl|C₆H₅CN|benzonitrile|2|2|NaBH₄|NaBH₄ is too mild to reduce a nitrile.
+ba|p-BrC₆H₄NH₂|p-bromoaniline|3|2|NaBH₄|There is nothing here to reduce.
+hd|C₆H₅CHO|benzaldehyde|0|3|Fehling’s solution|Fehling’s solution does not oxidise aromatic aldehydes.
+bo|C₆H₅CH₂OH|benzyl alcohol|1|3|NaBH₄|There is nothing here to reduce.
+ca|C₆H₅COOH|benzoic acid|2|3|NaBH₄|NaBH₄ does not reduce carboxylic acids.
+io|C₆H₅I|iodobenzene|3|3|KOH (aq), room temperature|Aryl halides resist simple nucleophilic substitution.`,`
+bz|no|S|Conc. HNO₃, conc. H₂SO₄, 330 K
+bz|tl|C|CH₃Cl, anhyd. AlCl₃
+bz|ap|C|CH₃COCl, anhyd. AlCl₃
+bz|cb|S|Cl₂, FeCl₃
+bz|hd|C|CO, HCl, AlCl₃/CuCl
+no|an|R|Sn, HCl, then NaOH
+an|dz|S|NaNO₂, HCl, 273 K
+an|aa|S|(CH₃CO)₂O, pyridine
+aa|bx|S|Br₂, CH₃COOH
+aa|an|S|H₃O⁺, heat
+bx|ba|S|H₃O⁺, heat, then NaOH
+dz|ph|S|H₂O, warm
+dz|cb|S|CuCl, HCl
+dz|nl|C|CuCN, KCN
+dz|bz|R|H₃PO₂, H₂O
+dz|io|S|KI
+nl|ca|S|H₃O⁺, heat
+nl|hd|R|SnCl₂, HCl, then H₃O⁺
+tl|ca|O|KMnO₄, KOH, heat, then H⁺
+tl|hd|O|CrO₂Cl₂, then H₃O⁺
+hd|bo|R|NaBH₄
+hd|ca|O|KMnO₄, H⁺
+hd|tl|R|Zn–Hg, conc. HCl
+bo|hd|O|PCC, CH₂Cl₂
+bo|ca|O|KMnO₄, KOH, heat, then H⁺
+ca|bz|C|NaOH, CaO, heat
+ca|bo|R|LiAlH₄, then H₂O
+ca|an|C|NaN₃, conc. H₂SO₄
+ap|ca|C|I₂, NaOH, then H⁺
+ph|bz|R|Zn dust, heat
+cb|ph|S|NaOH, 623 K, 300 atm, then H⁺
+io|ca|C|Mg, dry ether, then CO₂, H₃O⁺`)];
+const Q=[[0,'en','ac'],[0,'br','pr'],[0,'yn','es'],[0,'ol','ma'],[0,'c2','pa'],[0,'ac','pa'],[1,'bz','ph'],[1,'tl','an'],[1,'no','io'],[1,'bz','nl'],[1,'an','bo'],[1,'bz','ba']];
+const $=i=>document.getElementById(i),KEY='reaction-metro-1';
+const nw=q=>({r:[],e:0,x:[],h:0,at:q[1]});
+let S={i:0,g:Q.map(nw)};
+function path(m,a,b){const P={[a]:[]},q=[a];while(q.length){const c=q.shift();if(c==b)return P[c];M[m].G.forEach((e,i)=>{if(e.a==c&&!P[e.b]){P[e.b]=[...P[c],i];q.push(e.b)}})}return null}
+const hash=t=>[...t].reduce((a,c)=>(a*31+c.codePointAt(0))%997,7);
+const used=g=>g.r.length+g.e;
+function draw(){
+ const[m,a,b]=Q[S.i],{N,G}=M[m],g=S.g[S.i],best=path(m,a,b).length,win=g.at==b;
+ const nav=$('nav');nav.innerHTML=Q.map((q,i)=>`<button data-n="${i}" aria-current="${i==S.i}">${q[0]?'Aromatic':'Aliphatic'} ${i%6+1}${S.g[i].at==q[2]?' ✓':''}</button>`).join('');
+ nav.scrollLeft=nav.children[S.i].offsetLeft-nav.offsetLeft-16;
+ $('ti').textContent=`${N[a].f} to ${N[b].f}`;$('sub').textContent=`Take ${N[a].m} to ${N[b].m}. Shortest route: ${best} rides.`;$('ct').textContent=used(g);
+ let s='';
+ g.r.forEach((i,k)=>{const e=G[i],p=N[e.a],q=N[e.b],dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy),o=Math.min(34,l*.2);
+  s+=`<path d="M${p.x} ${p.y}Q${(p.x+q.x)/2-dy/l*o} ${(p.y+q.y)/2+dx/l*o} ${q.x} ${q.y}" fill="none" stroke="${T[e.t][1]}" stroke-width="8" stroke-linecap="round"/>`});
+ for(const i in N){const n=N[i],on=i==g.at,t=i==b,v=i==a||g.r.some(k=>G[k].b==i),long=n.f.length>12;
+  if(t)s+=`<circle cx="${n.x}" cy="${n.y}" r="19" fill="#f2c14e"/>`;
+  s+=`<circle cx="${n.x}" cy="${n.y}" r="${on?13:9}" fill="${on?'#1F3864':'#fff'}" stroke="${v||t?'#1F3864':'#8493b0'}" stroke-width="4"/>`;
+  s+=`<text x="${n.x}" y="${n.y+35}" text-anchor="middle" font-size="13.5" font-weight="${on||t?700:400}" fill="#14213a" stroke="#fff" stroke-width="4" paint-order="stroke">${n.f.includes("NHCOCH₃")?n.f.replace("NHCOCH₃",`<tspan x="${n.x}" dy="16">NHCOCH₃</tspan>`):n.f}</text>`}
+ $('map').innerHTML=s;
+ $('at').textContent=win?'Arrived':`You are at ${N[g.at].m}`;
+ const out=G.map((e,i)=>({r:e.r,i,b:e.b})).filter(e=>G[e.i].a==g.at),op=[...out,{r:N[g.at].d,i:-1}].sort((x,y)=>hash(x.r)-hash(y.r)),nx=g.h&&path(m,g.at,b);
+ $('opts').innerHTML=win?'':op.map(o=>{const bad=o.i<0&&g.x.includes(g.at);return `<button class="tr${bad?' no':''}${nx&&o.i>=0&&nx[0]==o.i?' tip':''}" data-t="${o.i}"${bad?' disabled':''}>${o.r}${bad?`<span>No reaction as wanted. ${N[g.at].y2}</span>`:''}</button>`}).join('')+(path(m,g.at,b)?'':'<p>No train from here reaches the target. Go back one stop.</p>');
+ $('bk').disabled=win||!g.r.length;$('hn').disabled=win||g.h||!path(m,g.at,b);
+ $('log').innerHTML=g.r.map(i=>{const e=G[i];return `<li style="border-color:${T[e.t][1]}"><b>${N[e.a].f} → ${N[e.b].f}</b>${e.r}<br>${T[e.t][0]}</li>`}).join('')||'<li style="border-color:#7f9bd0">No rides yet. Pick a reagent above.</li>';
+ const v=$('ver');v.hidden=!win;
+ if(win){const x=used(g)-best;v.innerHTML=`<h3>${x?`Arrived with ${x} extra ride${x>1?'s':''}`:'Perfect route'}</h3>${x?`<p>One shortest route: ${N[a].f} ${path(m,a,b).map(i=>`→ (${G[i].r}) → ${N[G[i].b].f}`).join(' ')}</p>`:`<p>${best} rides, the fewest possible on this map.</p>`}${S.i<Q.length-1?`<button data-n="${S.i+1}">Next mission</button>`:''}`}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+document.addEventListener('click',ev=>{const k=ev.target.closest('button');if(!k)return;const q=Q[S.i],g=S.g[S.i],G=M[q[0]].G;
+ if(k.dataset.n)S.i=+k.dataset.n;
+ else if(k.dataset.t){const i=+k.dataset.t;if(i<0){g.x.push(g.at);g.e++}else{g.r.push(i);g.at=G[i].b;g.h=0}}
+ else if(k.id=='bk'){g.at=G[g.r.pop()].a;g.e+=1;g.h=0}
+ else if(k.id=='hn'){g.h=1;g.e++}
+ else if(k.id=='rs')S.g[S.i]=nw(q);
+ draw();if(k.dataset.n)$('nav').scrollIntoView()});
+const ok=s=>s&&Array.isArray(s.g)&&s.g.length==Q.length&&Q[s.i];
+const start=d=>{if(ok(d))S=d;else try{const l=JSON.parse(localStorage.getItem(KEY));if(ok(l))S=l}catch(e){}draw()};
+const go=()=>{const m=/^#mission-(\d+)$/.exec(location.hash);if(m&&S.g[m[1]-1]){S.i=m[1]-1;draw()}};
+start();go();addEventListener('hashchange',go);
+}
+</script></body></html>
